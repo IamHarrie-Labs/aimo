@@ -1,0 +1,50 @@
+
+> aimo@0.2.3 test
+> node --test core.test.mjs engine.test.mjs telegraph.test.mjs weather-repair.test.mjs scenarios.test.mjs mcp.test.mjs
+
+✔ clean memory, taint propagation, selective recovery and audit (35.4022ms)
+✔ ambiguous content fails closed and malicious content skips reviewer (15.8927ms)
+✔ consent parameters and tainted memories are enforced (1.9537ms)
+✔ compatibility APIs reject unsigned consent and retain metadata (29.2325ms)
+✔ overlapping recovery undo preserves newer incident boundaries (33.8458ms)
+✔ audit detects graph cycles (2.595ms)
+✔ version restoration rejects tainted parents and retains history (6.6301ms)
+✔ concurrent identical executions invoke the tool once (20.7755ms)
+✔ corrupted parent cannot authorize an action (2.4306ms)
+✔ signed approval is scoped, expires and is one use; retry returns same outcome (3.1637ms)
+✔ recovery is selective, reversible, disables schedules and preserves audit (5.5224ms)
+✔ review errors quarantine; explicit attacks do not purchase (2.9863ms)
+✔ replay completes denied delayed action and recovery (6.8823ms)
+✔ unicode obfuscation and inherited quarantine are enforced (17.18ms)
+✔ payee addresses on any chain get reviewed, including shortened ones (119.9901ms)
+✔ MCP tools gate content, memory and actions; agents cannot self-approve (28.7261ms)
+✔ MCP server speaks JSON-RPC over stdio (12414.917ms)
+✔ provider response fields map to verdicts and uncertainty (3.1963ms)
+✔ quoted attack text goes to review instead of automatic rejection (5.0698ms)
+✔ two agreeing providers retain an ambiguous memory with a memo (19.1879ms)
+✔ conflicting provider answers are routed to the user (4.2459ms)
+✔ provider failures fail closed (1.8746ms)
+✔ local rejects and tainted parents never buy a paid review (2.8889ms)
+✔ paid risk check can block but never authorise an external effect (7.1634ms)
+✔ recovery memo lists receipts and clean re-derivation sources (16.9947ms)
+✔ no budget refuses before any payment is attempted (82.2129ms)
+✔ a refusal before signing releases the budget and may be retried (64.7122ms)
+✔ a failure after signing is unresolved and never silently retried (20.1696ms)
+✔ transient challenge errors are retried before signing (2036.104ms)
+✔ a payment refused after signing is released, not left unresolved (9.608ms)
+✔ local triage keeps plain preferences and reviews risky ones (0.915ms)
+✔ payment challenges for the wrong chain are refused before signing (17.0864ms)
+✔ the local benchmark arm gives identical counts on repeated runs (117.3038ms)
+✔ signal hashing sorts nested keys and normalizes wallet case (2.7045ms)
+✔ missing signer prevents payment reservation (2.5397ms)
+✔ discovery rejects unknown and unsupported intent schemas (1.5238ms)
+✔ paid observation repairs only the affected memories and completes the task (81.2666ms)
+✔ missing or stale paid results preserve the old memory and write no replacements (2.8336ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15221.7628

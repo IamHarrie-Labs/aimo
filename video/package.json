@@ -1,0 +1,25 @@
+{
+  "name": "aimo-demo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "audio": "node scripts/audio.mjs public/audio",
+    "render": "remotion render AimoDemo ../output/video/aimo-demo.mp4 --codec h264 --crf 18",
+    "render:vertical": "remotion render AimoDemoVertical ../output/video/aimo-demo-vertical.mp4 --codec h264 --crf 18"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@remotion/media-utils": "^4.0.547",
+    "@remotion/noise": "^4.0.547",
+    "@remotion/paths": "^4.0.547",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

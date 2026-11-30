@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-11-25T02:28:16.093Z",
+  "createdAt": "2026-11-30T10:54:47.004Z",
   "node": "https://devnode.telegraphprotocol.com",
   "note": "Live node, throwaway signer, zero spend. Each case must stop before signing a payment.",
   "passed": 5,
@@ -12,7 +12,7 @@
       "error": "Daily budget exceeded",
       "purchaseState": [],
       "signedPayments": 0,
-      "latencyMs": 2709
+      "latencyMs": 4244
     },
     {
       "name": "price above per-request cap",
@@ -23,7 +23,7 @@
         "not-paid"
       ],
       "signedPayments": 0,
-      "latencyMs": 1829
+      "latencyMs": 1740
     },
     {
       "name": "payment to an unexpected receiver",
@@ -34,7 +34,7 @@
         "not-paid"
       ],
       "signedPayments": 0,
-      "latencyMs": 3911
+      "latencyMs": 3464
     },
     {
       "name": "intent with no live schema",
@@ -43,7 +43,7 @@
       "error": "Canonical Intent has no live providers",
       "purchaseState": [],
       "signedPayments": 0,
-      "latencyMs": 29369
+      "latencyMs": 30411
     },
     {
       "name": "provider unavailable during memory write",
