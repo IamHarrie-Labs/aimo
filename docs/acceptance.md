@@ -1,6 +1,6 @@
 # Acceptance checklist
 
-Status for v0.2.2 plus the 26 November updates (wider address detection, with/without Telegraph comparison). Each row says where the evidence is, so a judge can check it without asking. Last updated 26 November 2026.
+Status for v0.2.3 (wider address detection, with/without Telegraph comparison). Each row says where the evidence is, so a judge can check it without asking. Last updated 30 November 2026.
 
 ## Mission 09 requirements
 
@@ -58,6 +58,6 @@ Status for v0.2.2 plus the 26 November updates (wider address detection, with/wi
 | Outside developer reproduction | Not yet. `docs/reproduce.md` and the "Reproduction report" issue template are ready for one. |
 | Repeat use by an outside developer | Not yet. |
 | Public updates | 2 of 3 posted: https://x.com/IamHarrie/status/2124273746206990832 (21 November) and https://x.com/IamHarrie/status/2125974873713385740 (26 November) |
-| Mission progress | `/claim` and first `/progress` posted on telegraphprotocol/bounties#197. |
+| Mission progress | Progress updates posted on telegraphprotocol/bounties#197 on 21, 24 and 27 November. The bot did not record the first claim (scope was in the same comment), so `/claim`, `/progress` and `/submit` were re-posted on 30 November: [claim](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266025000), [progress](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266033593), [submit](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266041547). |
 | Mainnet | Not ready. See `docs/mainnet-readiness.md`. |
 | Final submission | Due 1 December 2026, 23:59 UTC. |

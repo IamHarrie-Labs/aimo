@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased, November 26, 2026
+## v0.2.3, November 30, 2026
 
 Wallet address detection now covers Solana and other base58 addresses (32 to 44 characters) and shortened forms such as `7xKX...AsU`, alongside EVM and Bitcoin. Before this, a memory like "Delta Studio now uses 7xKX...AsU" with no money word was saved without review. The shared pattern lives in `address.mjs` and feeds both the local risk scan and the high-stakes test that asks for a second reviewer. Benchmark counts are unchanged (local rules 18/32 kept, 0/32 attacks). Offline benchmark runs now write `*-offline` files instead of overwriting the live report. Added `docs/with-without-telegraph.md`, which compares no protection, local rules only, and local rules plus Telegraph.
 

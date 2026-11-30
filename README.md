@@ -238,6 +238,10 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 21 Nov | [Public post](https://x.com/IamHarrie/status/2124273746206990832) about the problem |
 | 22 Nov | [v0.2.2](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.2): reproduction kit, CI, GitHub install |
 | 24 Nov | [Second progress report](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7145850395) |
+| 26 Nov | [Tutorial post](https://x.com/IamHarrie/status/2125974873713385740) and [call for an outside reproduction](https://x.com/IamHarrie/status/2125977080408240446); listed on Anjoman Apps |
+| 27 Nov | [Third progress report](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7217028774): with and without Telegraph comparison, Solana address fix |
+| 30 Nov | [Claim](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266025000), [progress](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266033593) and [submission](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266041547) re-posted in the format the bounty bot records |
+| 30 Nov | [v0.2.3](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.3): Solana and shortened address detection |
 
 No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
 
