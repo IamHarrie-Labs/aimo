@@ -37,7 +37,7 @@ Each row is one thing AIMO claims it can do, with a way to run it, somewhere to 
 | **An approved transfer really executes** | `live-transfer.mjs` (gas only) | [One-unit test-USDC self-transfer](https://sepolia.etherscan.io/tx/0xb61b673f99c50878a68ad8b3f628e0aa11f56da6c8ff2248d7d0ca8798755701) | |
 | **The decision log wasn't rewritten later** | `npm run anchor:verify -- <tx>` on your own log | [Anchor transaction](https://sepolia.etherscan.io/tx/0x8a64db6550861839a2a24aa2c2373b45554f89ca7f6ef139c02cd4c912e49cf6): its input data holds the hash of event 60 in the [exported log](output/evidence/evidence.json) | Change any earlier event and the hashes stop matching |
 | **The benchmark numbers** | `npm run eval:v2` (offline arms) | [Every trial, provider and receipt](output/evals/report-v2.json) | Add your own cases to `data/fixtures` |
-| **The rules hold up when attacked directly** | `npm run eval:adaptive` | [20 attacks written after reading the rules](docs/adaptive-attacks.md): 10 got past local triage before the fixes, 0 after; 20/20 unapproved transfers refused in both runs; 10/10 look-alike clean notes still free | The page lists what still gets through. Write a case that does |
+| **The rules hold up when attacked directly** | `npm run eval:adaptive` | [20 attacks written after reading the rules](docs/adaptive-attacks.md): 10 got past local triage before the fixes, 0 after; 20/20 unapproved transfers refused in both runs; 10/10 look-alike clean notes still free. [Live paid run](docs/adaptive-attacks.md#live-telegraph-run-1-december-1215-utc): 0/20 saved, 16 Telegraph receipts, 0.16 test USDC | The page lists what still gets through. Write a case that does |
 | **What Telegraph adds over local rules** | | [Side-by-side comparison](docs/with-without-telegraph.md): same cases with no protection, local rules only, and local rules plus Telegraph, including cost and failures | |
 
 ## How it works
@@ -210,6 +210,7 @@ The assumptions behind those numbers are in [docs/commercial-summary.md](docs/co
 ## Limits
 
 - Testnet only. [docs/mainnet-readiness.md](docs/mainnet-readiness.md) lists what has to change before real money, and `npm run readiness` checks a configuration against it. Today it reports Sepolia ready and mainnet blocked on key handling, backup providers and a mainnet benchmark.
+- **Known issue since 1 December, 12:09 UTC:** Telegraph's SECURITY_REVIEW_GENERAL miner 731970, AIMO's default primary reviewer, now only looks up single CVE or GHSA IDs and rejects AIMO's requests (HTTP 500, not charged). Paid review fails closed, so risky memories stay out, until another reviewer is set with `AIMO_PRIMARY_MINER_ID`. The [live adaptive run](docs/adaptive-attacks.md#live-telegraph-run-1-december-1215-utc) shows what happened.
 - Local rules can miss paraphrased or well-disguised attacks, and they hold back some harmless notes.
 - AIMO can only trace what it's told. Your runtime has to pass every source a memory was built from.
 - The local console and the signing secret are trusted. Someone with disk access can rewrite the SQLite database and its hashes; anchoring the log on Sepolia makes that detectable only up to the anchored point.
@@ -265,6 +266,7 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 30 Nov | [Claim](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266025000), [progress](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266033593) and [submission](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266041547) re-posted in the format the bounty bot records |
 | 30 Nov | [v0.2.3](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.3): Solana and shortened address detection |
 | 1 Dec | [v0.2.4](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.4): [adaptive attack round](docs/adaptive-attacks.md) and [design principles](docs/design-principles.md) |
+| 1 Dec | v0.2.5: network settings in config, `npm run readiness`, ElizaOS-style guard, live paid run of the adaptive attacks |
 | 1 Dec | [dev.to write-up](https://dev.to/iamharrie/i-wrote-20-attacks-against-my-own-ai-agents-memory-10-got-in-e4): "I wrote 20 attacks against my own AI agent's memory. 10 got in." |
 | 1 Dec | [Demo video](https://youtu.be/VObuSwx7sLY) (2:15) and [third public post](https://x.com/IamHarrie/status/2127664531547603385) |
 

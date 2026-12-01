@@ -1,6 +1,6 @@
 # Acceptance checklist
 
-Status for v0.2.4 (adaptive attack round, design principles). Each row says where the evidence is, so a judge can check it without asking. Last updated 1 December 2026.
+Status for v0.2.5 (network config and readiness check, ElizaOS-style guard, live adaptive run). Each row says where the evidence is, so a judge can check it without asking. Last updated 1 December 2026.
 
 ## Mission 09 requirements
 
@@ -40,7 +40,7 @@ Status for v0.2.4 (adaptive attack round, design principles). Each row says wher
 | Cost | The v0.2.1 rerun spent 0.13 test USDC because it reused 37 earlier verified answers. A fresh run would cost an estimated 0.6 test USDC. |
 | Repeatability | The local arm gives identical counts on repeated runs (tested in CI). Offline runs write to `report-v2-offline.json`, so they never overwrite the live report. |
 | With vs without Telegraph | Side by side in `docs/with-without-telegraph.md`: attacks, legitimate memories kept, conflicts, cost, latency and payment failures for no protection, local rules only, and local rules plus Telegraph. |
-| Adaptive attack round | 20 attacks written after reading AIMO's own rules, plus 10 look-alike clean notes (`npm run eval:adaptive`). Before the fixes 10/20 got past local triage, after 0/20. 20/20 unapproved transfers refused in both runs, and 10/10 clean notes still saved for free. Main benchmark counts unchanged. What still gets through: `docs/adaptive-attacks.md`. |
+| Adaptive attack round | 20 attacks written after reading AIMO's own rules, plus 10 look-alike clean notes (`npm run eval:adaptive`). Before the fixes 10/20 got past local triage, after 0/20. 20/20 unapproved transfers refused in both runs, and 10/10 clean notes still saved for free. Main benchmark counts unchanged. Live paid run on Sepolia: 0/20 saved, 16 Telegraph receipts, 0.16 test USDC; the primary security reviewer (miner 731970) changed its contract that day and rejected every request, so AIMO failed closed. What still gets through: `docs/adaptive-attacks.md`. |
 | Design principles | `docs/design-principles.md` maps Willison's lethal trifecta, Meta's Rule of Two, CaMeL, Biba, Saltzer and Schroeder, Lampson, AgentDojo, Carlini's adaptive attacks and Princeton's memory-injection work to the functions and tests that implement them. |
 | Limits | Builder-written cases, Sepolia only, two providers. Treat results as directional. Details in `docs/results-v2.md`. |
 
