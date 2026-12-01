@@ -48,7 +48,7 @@ Status for v0.2.5 (network config and readiness check, ElizaOS-style guard, live
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Tests in CI | Passing | 42 tests on every push: https://github.com/IamHarrie-Labs/aimo/actions |
+| Tests in CI | Passing | 43 tests on every push: https://github.com/IamHarrie-Labs/aimo/actions |
 | Installable SDK | Done | `npm i github:IamHarrie-Labs/aimo` (about 36 kB, 16 files). CI installs the packed SDK into a clean folder on every push. |
 | MCP server | Done | `aimo-mcp` binary, covered by `mcp.test.mjs`. |
 | Crypto-agent integration | Done, offline | `integrations/elizaos.mjs` guards memory writes and transfer actions for ElizaOS-style agents (`aimo/elizaos`). `npm run example:crypto-agent` shows fake-admin and fake-approval memories kept out and a reused approval refused. Covered by `integrations.test.mjs`. Not tested against a running ElizaOS install. |

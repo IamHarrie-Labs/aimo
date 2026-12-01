@@ -6,7 +6,9 @@
 //   AIMO_NETWORK=mainnet npm run readiness
 // It never signs, pays or prints secrets.
 import { createPublicClient, http } from "viem";
+import { DatabaseSync } from "node:sqlite";
 import { loadNetwork } from "./network.mjs";
+import { telegraphReviewer } from "./reviewer.mjs";
 
 export async function readiness(env = process.env, { offline = false } = {}) {
   const rows = [];
@@ -127,10 +129,16 @@ export async function readiness(env = process.env, { offline = false } = {}) {
       ? "dual review: a second provider checks unsure or high-stakes notes"
       : "single provider only",
   );
+  const providers = telegraphReviewer(new DatabaseSync(":memory:"), {
+    ...env,
+    EVM_PRIVATE_KEY: undefined,
+  }).providers;
   add(
-    real ? "FAIL" : "WARN",
+    providers.primary.length > 1 ? "PASS" : real ? "FAIL" : "WARN",
     "Backup providers",
-    "no ranked fallback providers yet (docs/mainnet-readiness.md, Provider failover)",
+    providers.primary.length > 1
+      ? `primary reviewers tried in order: ${providers.primary.join(", ")}`
+      : `one primary reviewer (${providers.primary[0]}); add backups with AIMO_PRIMARY`,
   );
   add(
     real ? "FAIL" : "WARN",

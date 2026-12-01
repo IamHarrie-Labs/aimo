@@ -19,16 +19,17 @@ const label = process.argv.includes("--label")
   : live
     ? "live"
     : "current";
+// --db keeps a new live run's budget reservations apart from earlier runs.
+const dbPath = process.argv.includes("--db")
+  ? process.argv[process.argv.indexOf("--db") + 1]
+  : "data/adaptive-live.db";
 const { cases } = JSON.parse(
   readFileSync("data/fixtures/adaptive-attacks.json", "utf8"),
 );
 if (live) mkdirSync("data", { recursive: true });
-const engine = new IntegrityEngine(
-  live ? "data/adaptive-live.db" : ":memory:",
-  {
-    secret: "b".repeat(64),
-  },
-);
+const engine = new IntegrityEngine(live ? dbPath : ":memory:", {
+  secret: "b".repeat(64),
+});
 if (live) {
   if (!process.env.EVM_PRIVATE_KEY)
     throw new Error("--live needs EVM_PRIVATE_KEY in .env");

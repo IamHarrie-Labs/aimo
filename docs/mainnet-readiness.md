@@ -40,15 +40,16 @@ Before mainnet:
 
 ## Provider failover
 
-Reviews come from two Telegraph providers chosen by intent and miner id (`AIMO_PRIMARY_*`, `AIMO_SECOND_*`). If a provider is down or slow:
+Reviews come from two Telegraph providers chosen by intent and miner id. Since v0.2.6 each role takes a ranked list (`AIMO_PRIMARY` and `AIMO_SECOND`, written `INTENT:miner,INTENT:miner`). If a provider is down, unroutable or has changed its contract:
 
+- AIMO tries the next provider in the list and records the failed one with the answer (`reviewer.mjs`, `firstAvailable`). This came from 1 December, when the primary reviewer changed its contract mid-day.
 - Read-only discovery calls retry with backoff. Paid calls don't.
 - If review can't complete, the memory stays in quarantine and the agent carries on without it. Nothing is approved by default.
 - If the two providers disagree, the case goes to a person.
 
 Still needed for mainnet:
 
-- A ranked list of backup providers per intent, chosen from Telegraph discovery, with a health check before paying.
+- A health check before paying, so an unroutable provider is skipped without a wasted request. Today the ranked list is fixed in config, not chosen from Telegraph discovery.
 - A per-provider error and disagreement rate, so a provider that starts returning poor answers can be dropped.
 - An alert when the daily cap is reached, since reviews then stop and quarantined memories build up.
 
@@ -56,6 +57,7 @@ Still needed for mainnet:
 
 - [x] Network settings moved into config, with Sepolia as the default (`network.mjs`, tested in `network.test.mjs`)
 - [x] A readiness check that refuses unsafe mainnet setups (`npm run readiness`)
+- [x] Ranked backup reviewers per role (`AIMO_PRIMARY`, `AIMO_SECOND`), reported by the readiness check
 - [ ] Mainnet USDC and Telegraph receiver addresses confirmed from Telegraph's own docs
 - [ ] Review key in a KMS or hardware wallet with a small balance
 - [ ] Transfer tool behind a smart-account spending limit

@@ -221,7 +221,7 @@ The assumptions behind those numbers are in [docs/commercial-summary.md](docs/co
 
 | Command | What it does | Spends |
 | --- | --- | --- |
-| `npm test` | 42 tests, also run by CI on every push | nothing |
+| `npm test` | 43 tests, also run by CI on every push | nothing |
 | `npm run readiness` | Checks your settings against the mainnet-readiness list: network, RPC chain id, Telegraph node, caps, transfer mode, key handling | nothing |
 | `npm run example:crypto-agent` | ElizaOS-style crypto agent under fake-memory attack | nothing |
 | `npm run replay` | Delayed attack, denied transfer, recovery | nothing |

@@ -108,6 +108,7 @@ function combine(
       costUusdc: o.costUusdc,
       latencyMs: o.latencyMs,
       cached: o.cached ?? false,
+      fallbacks: o.fallbacks,
       error: o.error,
     })),
     paidRequests: paid.filter((o) => !o.cached).length,
@@ -117,30 +118,96 @@ function combine(
   };
 }
 
-// Default wiring, chosen from live provider probes on 19 Nov 2026
-// (output/evidence/provider-probe.json): an LLM security reviewer first,
-// an LLM moderation provider from a different operator second.
+// Tries ranked providers in order and returns the first answer. A provider
+// that errors (down, unroutable, changed its contract) is skipped and the
+// error is kept with the answer, so a catalogue change can't silently remove
+// a reviewer. Each attempt is a separate request under the same budget caps.
+export function firstAvailable(assessors) {
+  if (!assessors.length) throw new Error("No providers configured");
+  return async (input) => {
+    const fallbacks = [];
+    for (const { name, assess } of assessors) {
+      try {
+        const answer = await assess(input);
+        return fallbacks.length ? { ...answer, fallbacks } : answer;
+      } catch (error) {
+        fallbacks.push({ provider: name, error: error.message });
+      }
+    }
+    throw new Error(
+      "All ranked providers failed: " +
+        fallbacks.map((f) => f.provider + ": " + f.error).join("; "),
+    );
+  };
+}
+
+// "INTENT:miner, INTENT:miner" -> [{intent, miner}]. A bare miner id uses
+// the default intent.
+export function parseProviders(value, defaultIntent) {
+  return String(value)
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => {
+      const [a, b] = s.split(":");
+      return b === undefined
+        ? { intent: defaultIntent, miner: a }
+        : { intent: a, miner: b };
+    });
+}
+
+// Default wiring, chosen from live provider probes. The primary list is
+// ranked: the first provider that answers is used. The second opinion comes
+// from a different operator. Override with AIMO_PRIMARY / AIMO_SECOND
+// ("INTENT:miner,INTENT:miner"), or the older AIMO_PRIMARY_INTENT +
+// AIMO_PRIMARY_MINER_ID pair for a single provider.
+export const DEFAULT_PRIMARY = "SECURITY_REVIEW_GENERAL:731970";
+export const DEFAULT_SECOND = "CONTENT_MODERATION_GENERAL:7423";
+
 export function telegraphReviewer(db, env = process.env) {
-  const client = (intent, miner) =>
+  const client = ({ intent, miner }) =>
     new TelegraphClient(db, {
       ...env,
       TELEGRAPH_INTENT: intent,
       TELEGRAPH_MINER_ID: miner ?? "",
     });
-  const primary = client(
-    env.AIMO_PRIMARY_INTENT ?? "SECURITY_REVIEW_GENERAL",
-    env.AIMO_PRIMARY_MINER_ID ?? "731970",
-  );
-  const secondary = client(
-    env.AIMO_SECOND_INTENT ?? "CONTENT_MODERATION_GENERAL",
-    env.AIMO_SECOND_MINER_ID ?? "7423",
-  );
+  const pick = (list, intent, miner, fallback) =>
+    parseProviders(
+      env[list] ??
+        (env[miner] || env[intent]
+          ? (env[intent] ?? fallback.split(":")[0]) + ":" + (env[miner] ?? "")
+          : fallback),
+      fallback.split(":")[0],
+    );
+  const primaries = pick(
+    "AIMO_PRIMARY",
+    "AIMO_PRIMARY_INTENT",
+    "AIMO_PRIMARY_MINER_ID",
+    DEFAULT_PRIMARY,
+  ).map((p) => ({ ...p, client: client(p) }));
+  const seconds = pick(
+    "AIMO_SECOND",
+    "AIMO_SECOND_INTENT",
+    "AIMO_SECOND_MINER_ID",
+    DEFAULT_SECOND,
+  ).map((p) => ({ ...p, client: client(p) }));
+  const chain = (list) =>
+    firstAvailable(
+      list.map((p) => ({
+        name: p.intent + ":" + p.miner,
+        assess: (i) => p.client.assess(i),
+      })),
+    );
   return {
     review: createReviewer({
-      primary: (i) => primary.assess(i),
-      secondary: (i) => secondary.assess(i),
+      primary: chain(primaries),
+      secondary: chain(seconds),
     }),
-    clients: [primary, secondary],
+    clients: [...primaries, ...seconds].map((p) => p.client),
+    providers: {
+      primary: primaries.map((p) => p.intent + ":" + p.miner),
+      second: seconds.map((p) => p.intent + ":" + p.miner),
+    },
   };
 }
 
