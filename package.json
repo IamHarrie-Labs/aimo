@@ -12,7 +12,7 @@
   "homepage": "https://aimo-one.vercel.app/",
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
-    "test": "node --test core.test.mjs engine.test.mjs telegraph.test.mjs weather-repair.test.mjs scenarios.test.mjs mcp.test.mjs",
+    "test": "node --test core.test.mjs engine.test.mjs telegraph.test.mjs weather-repair.test.mjs scenarios.test.mjs mcp.test.mjs network.test.mjs integrations.test.mjs",
     "eval": "node benchmark.mjs",
     "eval:live": "node --env-file=.env benchmark.mjs --live",
     "replay": "node --env-file-if-exists=.env cli.mjs replay",
@@ -23,6 +23,7 @@
     "example": "node sdk-example.mjs",
     "eval:ablations": "node ablations.mjs",
     "eval:adaptive": "node adaptive.mjs",
+    "readiness": "node --env-file-if-exists=.env readiness.mjs",
     "record:demo": "node record-demo.mjs",
     "reconcile": "node reconcile.mjs",
     "weather:repair": "node --env-file=.env cli.mjs weather-repair",
@@ -31,7 +32,8 @@
     "mcp": "node --env-file-if-exists=.env mcp-server.mjs",
     "scenarios": "node --env-file-if-exists=.env cli.mjs scenarios",
     "eval:v2": "node benchmark.mjs --set v2",
-    "eval:v2:live": "node --env-file=.env benchmark.mjs --set v2 --live"
+    "eval:v2:live": "node --env-file=.env benchmark.mjs --set v2 --live",
+    "example:crypto-agent": "node examples/crypto-agent.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -49,7 +51,8 @@
     ".": {
       "types": "./types.d.ts",
       "import": "./sdk.mjs"
-    }
+    },
+    "./elizaos": "./integrations/elizaos.mjs"
   },
   "bin": {
     "aimo-mcp": "./mcp-server.mjs"
@@ -58,12 +61,14 @@
     "sdk.mjs",
     "engine.mjs",
     "address.mjs",
+    "network.mjs",
     "core.mjs",
     "reviewer.mjs",
     "telegraph.mjs",
     "escrow.mjs",
     "wallet.mjs",
     "runtime.mjs",
+    "integrations/elizaos.mjs",
     "mcp-server.mjs",
     "types.d.ts",
     "README.md",

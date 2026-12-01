@@ -2,9 +2,13 @@
 
 AIMO runs on Ethereum Sepolia with test USDC today. This note lists what is tied to the test network, what already holds up for real money, and what has to change before anyone points it at mainnet funds.
 
-**Status: not ready for mainnet.** The integrity checks and spend controls are network-independent. The network settings, key handling and provider choice are not.
+**Status: not ready for mainnet.** The integrity checks and spend controls are network-independent. Since v0.2.5 the network settings are too: they live in `network.mjs`. Key handling and provider choice are not ready yet.
 
-## What is hard-coded to Sepolia
+Run `npm run readiness` to check a configuration against this page. It never signs or pays. With the defaults it reports Sepolia ready. With `AIMO_NETWORK=mainnet` it refuses to load until `AIMO_ALLOW_MAINNET=yes`, `RPC_URL`, `TELEGRAPH_NODE` and `TELEGRAPH_RECEIVER` are set by hand, then fails on a raw private key in the environment, real transfers without a spending limit, missing backup providers and the missing mainnet benchmark.
+
+## What was hard-coded to Sepolia
+
+The first two rows are now done: `network.mjs` holds one profile per network, and `telegraph.mjs`, `wallet.mjs`, `anchor.mjs` and `fund-escrow.mjs` read the chain, token, receiver and RPC from it. The mainnet profile has Circle's USDC address and deliberately no receiver, node or RPC default.
 
 | Where | What | Change needed |
 | --- | --- | --- |
@@ -50,7 +54,8 @@ Still needed for mainnet:
 
 ## Before switching
 
-- [ ] Network settings moved into config, with Sepolia as the default
+- [x] Network settings moved into config, with Sepolia as the default (`network.mjs`, tested in `network.test.mjs`)
+- [x] A readiness check that refuses unsafe mainnet setups (`npm run readiness`)
 - [ ] Mainnet USDC and Telegraph receiver addresses confirmed from Telegraph's own docs
 - [ ] Review key in a KMS or hardware wallet with a small balance
 - [ ] Transfer tool behind a smart-account spending limit

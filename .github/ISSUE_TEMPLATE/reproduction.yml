@@ -12,7 +12,7 @@ body:
     attributes:
       label: What did you run?
       options:
-        - "Level 1: tests, replay and scenarios"
+        - "Level 1: tests, replay, scenarios and the adaptive attacks"
         - "Level 2: my own input (free)"
         - "Level 3: paid weather repair"
         - "I plugged AIMO into my own agent"

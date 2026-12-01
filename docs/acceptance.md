@@ -48,9 +48,11 @@ Status for v0.2.4 (adaptive attack round, design principles). Each row says wher
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Tests in CI | Passing | 39 tests on every push: https://github.com/IamHarrie-Labs/aimo/actions |
-| Installable SDK | Done | `npm i github:IamHarrie-Labs/aimo` (about 32 kB, 14 files). CI installs the packed SDK into a clean folder on every push. |
+| Tests in CI | Passing | 42 tests on every push: https://github.com/IamHarrie-Labs/aimo/actions |
+| Installable SDK | Done | `npm i github:IamHarrie-Labs/aimo` (about 36 kB, 16 files). CI installs the packed SDK into a clean folder on every push. |
 | MCP server | Done | `aimo-mcp` binary, covered by `mcp.test.mjs`. |
+| Crypto-agent integration | Done, offline | `integrations/elizaos.mjs` guards memory writes and transfer actions for ElizaOS-style agents (`aimo/elizaos`). `npm run example:crypto-agent` shows fake-admin and fake-approval memories kept out and a reused approval refused. Covered by `integrations.test.mjs`. Not tested against a running ElizaOS install. |
+| Mainnet readiness check | Done | `npm run readiness` checks the network profile, RPC chain id, Telegraph node, caps, transfer mode and key handling. Sepolia: ready. Mainnet: refuses to load until set by hand, then fails on raw keys, missing backup providers and the missing mainnet benchmark (`network.mjs`, `readiness.mjs`, `network.test.mjs`). |
 | Docs | Done | README, `docs/tutorial.md`, `docs/reproduce.md`, `docs/architecture.md`, `docs/reviewer-guide.md`, `docs/mainnet-readiness.md`. |
 | Public site | Live | https://aimo-one.vercel.app/ with a recorded walkthrough. It makes no live purchases. |
 

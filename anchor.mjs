@@ -10,7 +10,6 @@ import {
   hexToString,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { sepolia } from "viem/chains";
 import { NETWORK } from "./telegraph.mjs";
 
 const PREFIX = "AIMO-CHAIN-V1:";
@@ -23,12 +22,10 @@ export function parseAnchor(input) {
 }
 
 function clients(env) {
-  const transport = http(
-    env.SEPOLIA_RPC_URL ?? "https://ethereum-sepolia-rpc.publicnode.com",
-  );
+  const transport = http(env.RPC_URL ?? env.SEPOLIA_RPC_URL ?? NETWORK.rpc);
   return {
     transport,
-    rpc: createPublicClient({ chain: sepolia, transport }),
+    rpc: createPublicClient({ chain: NETWORK.viemChain, transport }),
   };
 }
 
@@ -42,7 +39,7 @@ export async function anchorChain(engine, env = process.env) {
   const { transport, rpc } = clients(env);
   if ((await rpc.getChainId()) !== NETWORK.chainId)
     throw new Error("RPC chain mismatch");
-  const wallet = createWalletClient({ account, chain: sepolia, transport });
+  const wallet = createWalletClient({ account, chain: NETWORK.viemChain, transport });
   const txHash = await wallet.sendTransaction({
     to: account.address,
     value: 0n,
@@ -60,7 +57,7 @@ export async function anchorChain(engine, env = process.env) {
     seq: head.seq,
     head: head.hash,
     txHash,
-    explorer: `https://sepolia.etherscan.io/tx/${txHash}`,
+    explorer: `${NETWORK.explorer}/tx/${txHash}`,
   };
 }
 

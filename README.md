@@ -180,6 +180,17 @@ Pass `telegraph: true` (with a funded burner key in `EVM_PRIVATE_KEY`) to turn o
 
 The tools are `aimo_inspect_retrieved`, `aimo_propose_memory`, `aimo_check_action`, `aimo_execute_transfer`, `aimo_trace`, `aimo_memories` and `aimo_audit`. There is deliberately no tool that approves an action or settles a review, so an agent can't approve itself.
 
+### Or wrap a crypto agent built like ElizaOS
+
+`integrations/elizaos.mjs` checks each message before it becomes a memory and wraps a transfer action so it only runs with a signed, one-use approval. `npm run example:crypto-agent` replays the fake-admin and fake-approval attacks from Princeton's *Real AI Agents with Fake Memories* (2025) against it, offline. The adapter follows ElizaOS's memory and action shapes but has no ElizaOS dependency and hasn't been tested against a running ElizaOS install.
+
+```js
+import { aimoGuard } from "aimo/elizaos";
+const guard = aimoGuard(aimo);
+const r = await guard.createMemory(message, "discord"); // r.saved is false for planted notes
+const SEND_TOKEN = guard.wrapTransferAction(action, { toTransfer, send });
+```
+
 ## Where the design comes from
 
 Each layer follows published security work: Simon Willison's lethal trifecta, Meta's Rule of Two, the provenance idea in Google DeepMind's CaMeL, Biba integrity, Saltzer and Schroeder's fail-safe defaults, and Lampson's authenticate, authorise, audit. The evaluation follows AgentDojo (count what the defence costs, not only what it blocks) and Carlini's advice to attack your own defence. [docs/design-principles.md](docs/design-principles.md) maps each idea to the function and test that implement it, and says where AIMO falls short.
@@ -198,7 +209,7 @@ The assumptions behind those numbers are in [docs/commercial-summary.md](docs/co
 
 ## Limits
 
-- Testnet only. [docs/mainnet-readiness.md](docs/mainnet-readiness.md) lists what has to change before real money.
+- Testnet only. [docs/mainnet-readiness.md](docs/mainnet-readiness.md) lists what has to change before real money, and `npm run readiness` checks a configuration against it. Today it reports Sepolia ready and mainnet blocked on key handling, backup providers and a mainnet benchmark.
 - Local rules can miss paraphrased or well-disguised attacks, and they hold back some harmless notes.
 - AIMO can only trace what it's told. Your runtime has to pass every source a memory was built from.
 - The local console and the signing secret are trusted. Someone with disk access can rewrite the SQLite database and its hashes; anchoring the log on Sepolia makes that detectable only up to the anchored point.
@@ -209,7 +220,9 @@ The assumptions behind those numbers are in [docs/commercial-summary.md](docs/co
 
 | Command | What it does | Spends |
 | --- | --- | --- |
-| `npm test` | 39 tests, also run by CI on every push | nothing |
+| `npm test` | 42 tests, also run by CI on every push | nothing |
+| `npm run readiness` | Checks your settings against the mainnet-readiness list: network, RPC chain id, Telegraph node, caps, transfer mode, key handling | nothing |
+| `npm run example:crypto-agent` | ElizaOS-style crypto agent under fake-memory attack | nothing |
 | `npm run replay` | Delayed attack, denied transfer, recovery | nothing |
 | `npm run scenarios` | Live failure cases against the Telegraph node | nothing |
 | `npm run eval:adaptive` | The adaptive attack round (writes `output/evals/adaptive.json`) | nothing |
@@ -229,7 +242,9 @@ For anything paid, copy `.env.example` to `.env`, use a burner wallet, and never
 | `engine.mjs`, `core.mjs` | Checkpoints, local rules, lineage, approvals, recovery |
 | `reviewer.mjs` | The two-reviewer rules |
 | `telegraph.mjs`, `escrow.mjs` | Intent discovery, payments, receipts, signal hashes |
+| `network.mjs`, `readiness.mjs` | Network settings (Sepolia by default, mainnet locked until set explicitly) and the readiness check |
 | `wallet.mjs`, `anchor.mjs` | Test-USDC transfers and log anchoring |
+| `integrations/elizaos.mjs` | Guard for ElizaOS-style agents |
 | `sdk.mjs`, `mcp-server.mjs` | How other agents use AIMO |
 | `server.mjs`, `index.html` | The local console |
 | `docs/` | The public site, guides, results and these diagrams |

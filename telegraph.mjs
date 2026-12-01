@@ -10,14 +10,11 @@ import {
   decodeEventLog,
   parseAbiItem,
 } from "viem";
-import { sepolia } from "viem/chains";
+import { loadNetwork } from "./network.mjs";
 import { hash } from "./core.mjs";
-export const NETWORK = {
-  chain: "eip155:11155111",
-  chainId: 11155111,
-  asset: "0xcc194e1a843B658526D0D5C431f670028582Ae17",
-  receiver: "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
-};
+// Chain, token, escrow receiver, RPC and node come from network.mjs
+// (Sepolia unless AIMO_NETWORK says otherwise).
+export const NETWORK = loadNetwork();
 function sorted(v) {
   if (Array.isArray(v)) return v.map(sorted);
   if (v && typeof v === "object")
@@ -166,7 +163,7 @@ export class TelegraphClient {
   constructor(db, env = process.env) {
     this.db = db;
     this.env = env;
-    this.node = env.TELEGRAPH_NODE ?? "https://devnode.telegraphprotocol.com";
+    this.node = env.TELEGRAPH_NODE ?? NETWORK.node;
     if (new URL(this.node).protocol !== "https:")
       throw new Error("Telegraph requires HTTPS");
     this.path =
@@ -183,10 +180,8 @@ export class TelegraphClient {
     if (env.EVM_PRIVATE_KEY) {
       this.account = privateKeyToAccount(env.EVM_PRIVATE_KEY);
       this.rpc = createPublicClient({
-        chain: sepolia,
-        transport: http(
-          env.SEPOLIA_RPC_URL ?? "https://ethereum-sepolia-rpc.publicnode.com",
-        ),
+        chain: NETWORK.viemChain,
+        transport: http(env.RPC_URL ?? env.SEPOLIA_RPC_URL ?? NETWORK.rpc),
       });
     }
   }
@@ -284,7 +279,7 @@ export class TelegraphClient {
     if (this.intent === "TRANSACTION_RISK_GENERAL")
       params = {
         transaction: JSON.stringify({
-          network: "Ethereum Sepolia testnet",
+          network: NETWORK.label,
           token: input.action?.resource,
           to: input.action?.destination,
           amount_atomic: input.action?.amount,

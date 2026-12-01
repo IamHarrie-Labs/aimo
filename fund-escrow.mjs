@@ -1,14 +1,13 @@
 import { createPublicClient, createWalletClient, http, parseAbi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { sepolia } from "viem/chains";
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { NETWORK } from "./telegraph.mjs";
 const account = privateKeyToAccount(process.env.EVM_PRIVATE_KEY);
 const transport = http(
-  process.env.SEPOLIA_RPC_URL ?? "https://ethereum-sepolia-rpc.publicnode.com",
+  process.env.RPC_URL ?? process.env.SEPOLIA_RPC_URL ?? NETWORK.rpc,
 );
-const client = createPublicClient({ chain: sepolia, transport });
-const wallet = createWalletClient({ chain: sepolia, transport, account });
+const client = createPublicClient({ chain: NETWORK.viemChain, transport });
+const wallet = createWalletClient({ chain: NETWORK.viemChain, transport, account });
 if ((await client.getChainId()) !== NETWORK.chainId)
   throw new Error("Wrong chain");
 const abi = parseAbi([

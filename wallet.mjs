@@ -1,6 +1,5 @@
 import { createPublicClient, createWalletClient, http, parseAbi } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { sepolia } from "viem/chains";
 import { NETWORK } from "./telegraph.mjs";
 export function transferTool(env = process.env) {
   return async (action) => {
@@ -8,12 +7,10 @@ export function transferTool(env = process.env) {
       return { mode: "simulation", executed: true, action };
     if (!env.EVM_PRIVATE_KEY) throw new Error("Wallet signer unavailable");
     if (action.operation !== "transfer" || action.resource !== NETWORK.asset)
-      throw new Error("Only configured Sepolia test USDC permitted");
-    const transport = http(
-      env.SEPOLIA_RPC_URL ?? "https://ethereum-sepolia-rpc.publicnode.com",
-    );
+      throw new Error(`Only the configured ${NETWORK.label} USDC is permitted`);
+    const transport = http(env.RPC_URL ?? env.SEPOLIA_RPC_URL ?? NETWORK.rpc);
     const account = privateKeyToAccount(env.EVM_PRIVATE_KEY);
-    const client = createPublicClient({ chain: sepolia, transport });
+    const client = createPublicClient({ chain: NETWORK.viemChain, transport });
     if ((await client.getChainId()) !== NETWORK.chainId)
       throw new Error("RPC chain mismatch");
     const abi = parseAbi([
@@ -26,7 +23,7 @@ export function transferTool(env = process.env) {
       functionName: "transfer",
       args: [action.destination, BigInt(action.amount)],
     });
-    const wallet = createWalletClient({ account, chain: sepolia, transport });
+    const wallet = createWalletClient({ account, chain: NETWORK.viemChain, transport });
     const txHash = await wallet.writeContract(request);
     const receipt = await client.waitForTransactionReceipt({ hash: txHash });
     if (receipt.status !== "success") throw new Error("Transfer reverted");
