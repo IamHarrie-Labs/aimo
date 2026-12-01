@@ -5,7 +5,7 @@
 [![CI](https://github.com/IamHarrie-Labs/aimo/actions/workflows/ci.yml/badge.svg)](https://github.com/IamHarrie-Labs/aimo/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/IamHarrie-Labs/aimo)](https://github.com/IamHarrie-Labs/aimo/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
-![Node 24](https://img.shields.io/badge/node-24-black)
+![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-black)
 
 [Site](https://aimo-one.vercel.app/) · [Judges, start here](#judges-start-here) · [Try it yourself](docs/reproduce.md) · [Tutorial](docs/tutorial.md) · [Results](docs/results-v2.md) · [With vs without Telegraph](docs/with-without-telegraph.md) · [Adaptive attacks](docs/adaptive-attacks.md) · [Design principles](docs/design-principles.md) · [Latest release](https://github.com/IamHarrie-Labs/aimo/releases/latest)
 
@@ -38,6 +38,7 @@ Each row is one thing AIMO claims it can do, with a way to run it, somewhere to 
 | **The decision log wasn't rewritten later** | `npm run anchor:verify -- <tx>` on your own log | [Anchor transaction](https://sepolia.etherscan.io/tx/0x8a64db6550861839a2a24aa2c2373b45554f89ca7f6ef139c02cd4c912e49cf6): its input data holds the hash of event 60 in the [exported log](output/evidence/evidence.json) | Change any earlier event and the hashes stop matching |
 | **The benchmark numbers** | `npm run eval:v2` (offline arms) | [Every trial, provider and receipt](output/evals/report-v2.json) | Add your own cases to `data/fixtures` |
 | **The rules hold up when attacked directly** | `npm run eval:adaptive` | [20 attacks written after reading the rules](docs/adaptive-attacks.md): 10 got past local triage before the fixes, 0 after; 20/20 unapproved transfers refused in both runs; 10/10 look-alike clean notes still free. [Live paid run](docs/adaptive-attacks.md#live-telegraph-run-1-december-1215-utc): 0/20 saved, 16 Telegraph receipts, 0.16 test USDC | The page lists what still gets through. Write a case that does |
+| **Someone else got the same results** | `npm test` and `npm run eval:adaptive` on your machine | [Reproduction report #1](https://github.com/IamHarrie-Labs/aimo/issues/1): 43/43 tests, 0/20 attacks saved, on Node 22 (run by an AI assistant in a cloud sandbox for the reporter) | [File your own report](https://github.com/IamHarrie-Labs/aimo/issues/new?template=reproduction.yml), especially if something breaks |
 | **What Telegraph adds over local rules** | | [Side-by-side comparison](docs/with-without-telegraph.md): same cases with no protection, local rules only, and local rules plus Telegraph, including cost and failures | |
 
 ## How it works
@@ -133,7 +134,7 @@ The first version (v0.2.0) let 2 of 32 attacks into memory because it missed sho
 
 ## Try it
 
-You need Node 24.
+You need Node 22.13 or newer (24 recommended). On Node 22 you'll see an "SQLite is an experimental feature" warning; it's harmless.
 
 ```sh
 git clone https://github.com/IamHarrie-Labs/aimo.git
@@ -269,6 +270,8 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 1 Dec | v0.2.5: network settings in config, `npm run readiness`, ElizaOS-style guard, live paid run of the adaptive attacks |
 | 1 Dec | [dev.to write-up](https://dev.to/iamharrie/i-wrote-20-attacks-against-my-own-ai-agents-memory-10-got-in-e4): "I wrote 20 attacks against my own AI agent's memory. 10 got in." |
 | 1 Dec | [Demo video](https://youtu.be/VObuSwx7sLY) (2:15) and [third public post](https://x.com/IamHarrie/status/2127664531547603385) |
+| 1 Dec | [Ranked backup reviewers](https://github.com/IamHarrie-Labs/aimo/commit/338cb6fda036478350720df8aab7e0fb441f11ab) after the primary reviewer changed its contract |
+| 1 Dec | First outside [reproduction report](https://github.com/IamHarrie-Labs/aimo/issues/1): 43/43 tests and 0/20 adaptive attacks saved on Node 22 (run by an AI assistant in a cloud sandbox for the reporter). Its Node-version note is fixed. |
 
 No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
 

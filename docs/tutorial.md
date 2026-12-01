@@ -41,7 +41,7 @@ These are my own test cases, so treat them as a direction, not proof. The full m
 
 ## Try it
 
-You need Node 24.
+You need Node 22.13 or newer (24 recommended). On Node 22 you'll see an "SQLite is an experimental feature" warning; it's harmless.
 
 ```sh
 git clone https://github.com/IamHarrie-Labs/aimo.git

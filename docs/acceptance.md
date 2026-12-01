@@ -60,7 +60,7 @@ Status for v0.2.5 (network config and readiness check, ElizaOS-style guard, live
 
 | Item | Status |
 | --- | --- |
-| Outside developer reproduction | Not yet. `docs/reproduce.md` and the "Reproduction report" issue template are ready for one. |
+| Outside developer reproduction | One so far: [issue #1](https://github.com/IamHarrie-Labs/aimo/issues/1), filed 1 December by a GitHub account that isn't mine. Level 1 on commit 338cb6f, Linux, Node 22: 43/43 tests pass; adaptive round 0/20 attacks saved, 20/20 unapproved transfers refused, 10/10 clean notes saved free. The reporter says the steps were run for them by an AI assistant in a cloud sandbox. They flagged that the docs said Node 24 while `package.json` accepted 22; the docs now say Node 22.13 or newer and CI tests both 22 and 24. |
 | Repeat use by an outside developer | Not yet. |
 | Public updates | 3 of 3 posted: https://x.com/IamHarrie/status/2124273746206990832 (21 November), https://x.com/IamHarrie/status/2125974873713385740 (26 November) and https://x.com/IamHarrie/status/2127664531547603385 (1 December, demo video). Write-up on dev.to (1 December): https://dev.to/iamharrie/i-wrote-20-attacks-against-my-own-ai-agents-memory-10-got-in-e4. |
 | Demo video | https://youtu.be/VObuSwx7sLY (2:15) |

@@ -4,7 +4,7 @@ This guide is for developers who want to check AIMO on their own machine, ideall
 
 When you're done, please open a [reproduction report](https://github.com/IamHarrie-Labs/aimo/issues/new?template=reproduction.yml). A failure is just as useful as a success.
 
-You need Node 24 and git.
+You need git and Node 22.13 or newer (24 recommended). On Node 22 you'll see an "SQLite is an experimental feature" warning; it's harmless.
 
 ```sh
 git clone https://github.com/IamHarrie-Labs/aimo.git

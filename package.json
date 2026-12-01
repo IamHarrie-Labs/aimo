@@ -36,7 +36,7 @@
     "example:crypto-agent": "node examples/crypto-agent.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "dependencies": {
     "@x402/evm": "^2.31.0",
