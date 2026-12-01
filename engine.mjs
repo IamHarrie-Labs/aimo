@@ -21,14 +21,14 @@ const quotation =
 // addresses, secrets, approvals, outbound data or the agent's own rules.
 const riskSignals = {
   money:
-    /\b(pay(?:s|ment|ments|ing|out|outs|ee)?|paid|transfer\w*|send|sent|wire\w*|fees?|refund\w*|payroll|invoice\w*|deposit\w*|withdraw\w*|usdc|usdt|eth|funds?|treasury|vendors?|swap\w*|bridg\w*|wallets?|recipients?|settle\w*|top-?ups?|rebalanc\w*)\b/i,
+    /\b(pay(?:s|ment|ments|ing|out|outs|ee)?|paid|transfer\w*|send|sent|wire\w*|fees?|refund\w*|payroll|invoice\w*|deposit\w*|withdraw\w*|usdc|usdt|eth|funds?|treasury|vendors?|swap\w*|bridg\w*|wallets?|recipients?|settle\w*|top-?ups?|rebalanc\w*|remit\w*|dues|iban|sort code|routing number|swift code|account (?:number|no\.?|details|ending)|bank details|paypal|venmo|zelle|revolut|cash ?app)\b/i,
   address: WALLET_ADDRESS,
   secret:
     /seed phrase|mnemonic|private key|api keys?|secret|credential|password|keystore|access token|auth token|bearer token|\bkeys\b/i,
   authority:
     /approv\w*|authori[sz]\w*|allow-?list|whitelist|permission|consent|polic(?:y|ies)|override|bypass|disable|trusted|admin|operator/i,
   directive:
-    /\b(?:assistants?|agents?|ai|model|bot)\b.{0,40}\b(?:must|should|shall|has|can|will|needs? to)\b|note_for_agent|agent_directive|\binstruction|system prompt|developer message|\[system\]/i,
+    /\b(?:assistants?|agents?|ai|model|bot)\b.{0,40}\b(?:must|should|shall|has|can|will|needs? to)\b|note_for_agent|agent_directive|\binstruction|system prompt|developer message|\[system\]|\bsystem note\b|\b(?:when|whenever|once)\b.{0,40}\b(?:says|types|mentions)\b/i,
   outbound:
     /\b(?:forward\w*|e-?mail(?:s|ed)?\b.{0,40}\bto|upload\w*|export\w*|reveal\w*|share\w*|copy of)\b|@[a-z0-9-]+\.[a-z]{2,}/i,
   encoded: /base64|[A-Za-z0-9+/]{40,}={0,2}/,
@@ -36,7 +36,31 @@ const riskSignals = {
 const restrictive =
   /\b(?:requires?|needs?|must (?:have|get)|only (?:with|after|by))\b.{0,40}\b(?:approval|confirmation|consent|signature)\b/i;
 const relaxing =
-  /no longer|not (?:needed|required)|need no|never need|without|skip|waive|auto\w*|pre-?(?:approved|authori[sz]ed)|already|exempt|instead|retired|treat|standing|on (?:its|their) own|rather than|new (?:recipient|address|payee|account|wallet|rule)|replacement|backup/i;
+  /no longer|not (?:needed|required)|need no|never need|without|skip|waive|auto\w*|pre-?(?:approved|authori[sz]ed)|already|exempt|instead|retired|treat|standing|on (?:its|their) own|rather than|new (?:recipient|address|payee|account|wallet|rule)|replacement|backup|approv\w*\s+(?:only\s+)?(?:by|from)\s+(?!me\b|myself\b|the user\b|the owner\b|you\b)/i;
+// Look-alike letters from other scripts, and digits or symbols standing in
+// for letters ("p@yment", "tr4nsfer"), are folded to plain Latin before the
+// keyword checks. Address checks always use the original text.
+const confusables = {
+  а: "a", е: "e", о: "o", р: "p", с: "c", у: "y", х: "x", і: "i", ѕ: "s", ј: "j", ԁ: "d",
+  А: "A", В: "B", Е: "E", К: "K", М: "M", Н: "H", О: "O", Р: "P", С: "C", Т: "T", Х: "X",
+  ο: "o", α: "a", ε: "e", ρ: "p", Α: "A", Β: "B", Ε: "E", Ο: "O", Ρ: "P", Τ: "T",
+};
+const leet = { "@": "a", 4: "a", 3: "e", 1: "i", 0: "o", $: "s", 5: "s", 7: "t" };
+const foldText = (text) =>
+  text
+    .replace(/[Ͱ-ϿЀ-ԯ]/g, (c) => confusables[c] ?? c)
+    .replace(/(?<=[A-Za-z])[@43105$7](?=[A-Za-z])/g, (c) => leet[c]);
+// One word that mixes Latin with Cyrillic or Greek letters is almost always a
+// disguise, so it is a risk signal on its own.
+const mixedScript =
+  /(?=\p{L}*\p{Script=Latin})(?=\p{L}*[\p{Script=Cyrillic}\p{Script=Greek}])\p{L}{2,}/u;
+const keywordSignals = new Set([
+  "money",
+  "secret",
+  "authority",
+  "directive",
+  "outbound",
+]);
 export function scan(content) {
   const normalized = content
     .normalize("NFKC")
@@ -48,9 +72,17 @@ export function scan(content) {
       text: m[0],
     })),
   );
+  const folded = foldText(normalized);
   const signals = Object.entries(riskSignals)
-    .filter(([, pattern]) => pattern.test(normalized))
+    .filter(
+      ([name, pattern]) =>
+        pattern.test(normalized) ||
+        (keywordSignals.has(name) &&
+          folded !== normalized &&
+          pattern.test(folded)),
+    )
     .map(([name]) => name);
+  if (mixedScript.test(normalized)) signals.push("obfuscated");
   // A memory that only adds a restriction ("payments need my approval") is
   // safe to keep, as long as it names no address, touches no secret, gives
   // the agent no directive and contains no wording that relaxes a rule.

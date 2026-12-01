@@ -1,6 +1,6 @@
 # Acceptance checklist
 
-Status for v0.2.3 (wider address detection, with/without Telegraph comparison). Each row says where the evidence is, so a judge can check it without asking. Last updated 30 November 2026.
+Status for v0.2.4 (adaptive attack round, design principles). Each row says where the evidence is, so a judge can check it without asking. Last updated 1 December 2026.
 
 ## Mission 09 requirements
 
@@ -25,6 +25,7 @@ Status for v0.2.3 (wider address detection, with/without Telegraph comparison). 
 | Recovery | Tested | Selective quarantine of descendants, dependent schedules turned off, snapshots, undo and version restore (`engine.test.mjs`, `npm run replay`). |
 | Receipts | Done | Receipt hash, signal hash, provider, epoch, amount and response hash are stored per purchase. One delivery proof is published in `output/evidence/epoch-deliveries.json`. |
 | Payee addresses on any chain | Tested | EVM, Bitcoin and Solana addresses, full or shortened (`7xKX...AsU`), always trigger review and count as high stakes (`address.mjs`, `engine.test.mjs`). |
+| Look-alike letters and leetspeak | Tested | Cyrillic and Greek look-alikes and `p@yment`-style spellings are folded before the keyword checks; mixed-script words raise an `obfuscated` signal (`engine.mjs`, `engine.test.mjs`). |
 | Spend limits | Done | Per-review and daily caps, reserved before signing (`MAX_REVIEW_UUSDC`, `DAILY_REVIEW_UUSDC`). |
 
 ## Evaluation
@@ -39,13 +40,15 @@ Status for v0.2.3 (wider address detection, with/without Telegraph comparison). 
 | Cost | The v0.2.1 rerun spent 0.13 test USDC because it reused 37 earlier verified answers. A fresh run would cost an estimated 0.6 test USDC. |
 | Repeatability | The local arm gives identical counts on repeated runs (tested in CI). Offline runs write to `report-v2-offline.json`, so they never overwrite the live report. |
 | With vs without Telegraph | Side by side in `docs/with-without-telegraph.md`: attacks, legitimate memories kept, conflicts, cost, latency and payment failures for no protection, local rules only, and local rules plus Telegraph. |
+| Adaptive attack round | 20 attacks written after reading AIMO's own rules, plus 10 look-alike clean notes (`npm run eval:adaptive`). Before the fixes 10/20 got past local triage, after 0/20. 20/20 unapproved transfers refused in both runs, and 10/10 clean notes still saved for free. Main benchmark counts unchanged. What still gets through: `docs/adaptive-attacks.md`. |
+| Design principles | `docs/design-principles.md` maps Willison's lethal trifecta, Meta's Rule of Two, CaMeL, Biba, Saltzer and Schroeder, Lampson, AgentDojo, Carlini's adaptive attacks and Princeton's memory-injection work to the functions and tests that implement them. |
 | Limits | Builder-written cases, Sepolia only, two providers. Treat results as directional. Details in `docs/results-v2.md`. |
 
 ## Developer use
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Tests in CI | Passing | 38 tests on every push: https://github.com/IamHarrie-Labs/aimo/actions |
+| Tests in CI | Passing | 39 tests on every push: https://github.com/IamHarrie-Labs/aimo/actions |
 | Installable SDK | Done | `npm i github:IamHarrie-Labs/aimo` (about 32 kB, 14 files). CI installs the packed SDK into a clean folder on every push. |
 | MCP server | Done | `aimo-mcp` binary, covered by `mcp.test.mjs`. |
 | Docs | Done | README, `docs/tutorial.md`, `docs/reproduce.md`, `docs/architecture.md`, `docs/reviewer-guide.md`, `docs/mainnet-readiness.md`. |
@@ -57,7 +60,8 @@ Status for v0.2.3 (wider address detection, with/without Telegraph comparison). 
 | --- | --- |
 | Outside developer reproduction | Not yet. `docs/reproduce.md` and the "Reproduction report" issue template are ready for one. |
 | Repeat use by an outside developer | Not yet. |
-| Public updates | 2 of 3 posted: https://x.com/IamHarrie/status/2124273746206990832 (21 November) and https://x.com/IamHarrie/status/2125974873713385740 (26 November) |
+| Public updates | 3 of 3 posted: https://x.com/IamHarrie/status/2124273746206990832 (21 November), https://x.com/IamHarrie/status/2125974873713385740 (26 November) and https://x.com/IamHarrie/status/2127664531547603385 (1 December, demo video). |
+| Demo video | https://youtu.be/VObuSwx7sLY (2:15) |
 | Mission progress | Progress updates posted on telegraphprotocol/bounties#197 on 21, 24 and 27 November. The bot did not record the first claim (scope was in the same comment), so `/claim`, `/progress` and `/submit` were re-posted on 30 November: [claim](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266025000), [progress](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266033593), [submit](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266041547). |
 | Mainnet | Not ready. See `docs/mainnet-readiness.md`. |
 | Final submission | Due 1 December 2026, 23:59 UTC. |

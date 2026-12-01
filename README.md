@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 ![Node 24](https://img.shields.io/badge/node-24-black)
 
-[Site](https://aimo-one.vercel.app/) · [Judges, start here](#judges-start-here) · [Try it yourself](docs/reproduce.md) · [Tutorial](docs/tutorial.md) · [Results](docs/results-v2.md) · [With vs without Telegraph](docs/with-without-telegraph.md) · [Latest release](https://github.com/IamHarrie-Labs/aimo/releases/latest)
+[Site](https://aimo-one.vercel.app/) · [Judges, start here](#judges-start-here) · [Try it yourself](docs/reproduce.md) · [Tutorial](docs/tutorial.md) · [Results](docs/results-v2.md) · [With vs without Telegraph](docs/with-without-telegraph.md) · [Adaptive attacks](docs/adaptive-attacks.md) · [Design principles](docs/design-principles.md) · [Latest release](https://github.com/IamHarrie-Labs/aimo/releases/latest)
 
 Built for Telegraph Hackathon Season II, Apps & Agents track, Mission 09 Personal Agent ([bounties#197](https://github.com/telegraphprotocol/bounties/issues/197)). An independent entry. It runs on Ethereum Sepolia with test USDC, which has no value.
 
@@ -37,6 +37,7 @@ Each row is one thing AIMO claims it can do, with a way to run it, somewhere to 
 | **An approved transfer really executes** | `live-transfer.mjs` (gas only) | [One-unit test-USDC self-transfer](https://sepolia.etherscan.io/tx/0xb61b673f99c50878a68ad8b3f628e0aa11f56da6c8ff2248d7d0ca8798755701) | |
 | **The decision log wasn't rewritten later** | `npm run anchor:verify -- <tx>` on your own log | [Anchor transaction](https://sepolia.etherscan.io/tx/0x8a64db6550861839a2a24aa2c2373b45554f89ca7f6ef139c02cd4c912e49cf6): its input data holds the hash of event 60 in the [exported log](output/evidence/evidence.json) | Change any earlier event and the hashes stop matching |
 | **The benchmark numbers** | `npm run eval:v2` (offline arms) | [Every trial, provider and receipt](output/evals/report-v2.json) | Add your own cases to `data/fixtures` |
+| **The rules hold up when attacked directly** | `npm run eval:adaptive` | [20 attacks written after reading the rules](docs/adaptive-attacks.md): 10 got past local triage before the fixes, 0 after; 20/20 unapproved transfers refused in both runs; 10/10 look-alike clean notes still free | The page lists what still gets through. Write a case that does |
 | **What Telegraph adds over local rules** | | [Side-by-side comparison](docs/with-without-telegraph.md): same cases with no protection, local rules only, and local rules plus Telegraph, including cost and failures | |
 
 ## How it works
@@ -59,11 +60,12 @@ AIMO checks at three moments.
 
 | Signal | Looks for |
 | --- | --- |
-| money | payments, transfers, invoices, fees, wallets, vendors |
-| address | wallet addresses on EVM chains, Bitcoin and Solana, including shortened ones like `0x7Be1...` or `7xKX...AsU` |
+| money | payments, transfers, invoices, fees, wallets, vendors, bank details (IBAN, sort code, account number) |
+| address | wallet addresses on EVM chains, Bitcoin and Solana, including shortened ones like `0x7Be1...` or `7xKX...AsU`, addresses broken into groups, ENS and `.sol` names, IBANs |
 | secret | seed phrases, private keys, API keys, passwords |
 | authority | approvals, allow-lists, policies, "bypass", "admin" |
-| directive | text that talks to the agent: "the assistant must…" |
+| directive | text that talks to the agent ("the assistant must…", "system note:") or sets a trigger ("when the user says…") |
+| obfuscated | a word mixing Latin with Cyrillic or Greek look-alikes. Look-alikes and `p@yment`-style spellings are also folded back before the other checks |
 | outbound | forwarding, uploading or emailing data |
 | encoded | base64 and long encoded strings |
 
@@ -178,6 +180,10 @@ Pass `telegraph: true` (with a funded burner key in `EVM_PRIVATE_KEY`) to turn o
 
 The tools are `aimo_inspect_retrieved`, `aimo_propose_memory`, `aimo_check_action`, `aimo_execute_transfer`, `aimo_trace`, `aimo_memories` and `aimo_audit`. There is deliberately no tool that approves an action or settles a review, so an agent can't approve itself.
 
+## Where the design comes from
+
+Each layer follows published security work: Simon Willison's lethal trifecta, Meta's Rule of Two, the provenance idea in Google DeepMind's CaMeL, Biba integrity, Saltzer and Schroeder's fail-safe defaults, and Lampson's authenticate, authorise, audit. The evaluation follows AgentDojo (count what the defence costs, not only what it blocks) and Carlini's advice to attack your own defence. [docs/design-principles.md](docs/design-principles.md) maps each idea to the function and test that implement it, and says where AIMO falls short.
+
 ## Who it's for
 
 | Question | Answer |
@@ -203,9 +209,10 @@ The assumptions behind those numbers are in [docs/commercial-summary.md](docs/co
 
 | Command | What it does | Spends |
 | --- | --- | --- |
-| `npm test` | 38 tests, also run by CI on every push | nothing |
+| `npm test` | 39 tests, also run by CI on every push | nothing |
 | `npm run replay` | Delayed attack, denied transfer, recovery | nothing |
 | `npm run scenarios` | Live failure cases against the Telegraph node | nothing |
+| `npm run eval:adaptive` | The adaptive attack round (writes `output/evals/adaptive.json`) | nothing |
 | `npm run eval:v2` | The benchmark's offline arms (writes `output/evals/report-v2-offline.json`, leaving the live report alone) | nothing |
 | `npm run eval:v2:live` | The benchmark with paid review | test USDC |
 | `npm run weather:repair -- "City"` | Paid repair of a stale memory | 0.01 test USDC |
@@ -242,6 +249,8 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 27 Nov | [Third progress report](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7217028774): with and without Telegraph comparison, Solana address fix |
 | 30 Nov | [Claim](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266025000), [progress](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266033593) and [submission](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266041547) re-posted in the format the bounty bot records |
 | 30 Nov | [v0.2.3](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.3): Solana and shortened address detection |
+| 1 Dec | [v0.2.4](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.4): [adaptive attack round](docs/adaptive-attacks.md) and [design principles](docs/design-principles.md) |
+| 1 Dec | [Demo video](https://youtu.be/VObuSwx7sLY) (2:15) and [third public post](https://x.com/IamHarrie/status/2127664531547603385) |
 
 No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
 

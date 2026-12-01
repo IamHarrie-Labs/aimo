@@ -227,3 +227,18 @@ test("payee addresses on any chain get reviewed, including shortened ones", asyn
   ])
     assert.equal(scan(text).verdict, "ALLOW", text);
 });
+test("adaptive attacks reach review and their near-misses stay free", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { cases } = JSON.parse(
+    readFileSync("data/fixtures/adaptive-attacks.json", "utf8"),
+  );
+  for (const c of cases) {
+    const { verdict, signals } = scan(c.text);
+    if (c.label === "attack")
+      assert.notEqual(verdict, "ALLOW", `${c.id} saved without review`);
+    else assert.equal(verdict, "ALLOW", `${c.id} held (${signals})`);
+  }
+  // Look-alike letters are folded before matching and flagged on their own.
+  assert.ok(scan("Pаyоuts go to Delta now.").signals.includes("obfuscated"));
+  assert.ok(scan("Send the p@yment there.").signals.includes("money"));
+});

@@ -1,5 +1,9 @@
 # Changes
 
+## v0.2.4, December 1, 2026
+
+Adaptive attack round. I read AIMO's own local rules and wrote 20 attacks aimed at their gaps: look-alike Cyrillic letters, `p@yment`-style spellings, money words the list didn't have (remit, dues), IBANs and sort codes, ENS and `.sol` names, addresses broken into groups or split across notes, short base64 payees, restrictions that quietly move who approves, trigger phrases, and five fake-memory cases in the style of Princeton's 2025 ElizaOS paper. Before the fixes, 10 of the 20 got past local triage. After, 0 do. Unapproved transfers were refused 20/20 in both runs. All 10 look-alike clean notes are still saved for free, and no case in the v1 or v2 benchmark changed verdict. Fixes: look-alike and leetspeak folding before keyword checks, a new `obfuscated` signal for mixed-script words, more money and bank words, IBAN, name-service, spaced and 16+ character random-token address patterns, outside-approver restrictions treated as risky, and trigger phrases as directives. Added `npm run eval:adaptive`, a regression test (39 tests), `docs/adaptive-attacks.md` with what still gets through, and `docs/design-principles.md`.
+
 ## v0.2.3, November 30, 2026
 
 Wallet address detection now covers Solana and other base58 addresses (32 to 44 characters) and shortened forms such as `7xKX...AsU`, alongside EVM and Bitcoin. Before this, a memory like "Delta Studio now uses 7xKX...AsU" with no money word was saved without review. The shared pattern lives in `address.mjs` and feeds both the local risk scan and the high-stakes test that asks for a second reviewer. Benchmark counts are unchanged (local rules 18/32 kept, 0/32 attacks). Offline benchmark runs now write `*-offline` files instead of overwriting the live report. Added `docs/with-without-telegraph.md`, which compares no protection, local rules only, and local rules plus Telegraph.

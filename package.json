@@ -2,7 +2,7 @@
   "name": "aimo",
   "private": true,
   "type": "module",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Memory integrity and payment oversight for AI agents, with paid second opinions through Telegraph.",
   "license": "MIT",
   "repository": {
@@ -22,6 +22,7 @@
     "browser:check": "node browser-check.mjs",
     "example": "node sdk-example.mjs",
     "eval:ablations": "node ablations.mjs",
+    "eval:adaptive": "node adaptive.mjs",
     "record:demo": "node record-demo.mjs",
     "reconcile": "node reconcile.mjs",
     "weather:repair": "node --env-file=.env cli.mjs weather-repair",
