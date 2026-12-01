@@ -60,7 +60,7 @@ Status for v0.2.4 (adaptive attack round, design principles). Each row says wher
 | --- | --- |
 | Outside developer reproduction | Not yet. `docs/reproduce.md` and the "Reproduction report" issue template are ready for one. |
 | Repeat use by an outside developer | Not yet. |
-| Public updates | 3 of 3 posted: https://x.com/IamHarrie/status/2124273746206990832 (21 November), https://x.com/IamHarrie/status/2125974873713385740 (26 November) and https://x.com/IamHarrie/status/2127664531547603385 (1 December, demo video). |
+| Public updates | 3 of 3 posted: https://x.com/IamHarrie/status/2124273746206990832 (21 November), https://x.com/IamHarrie/status/2125974873713385740 (26 November) and https://x.com/IamHarrie/status/2127664531547603385 (1 December, demo video). Write-up on dev.to (1 December): https://dev.to/iamharrie/i-wrote-20-attacks-against-my-own-ai-agents-memory-10-got-in-e4. |
 | Demo video | https://youtu.be/VObuSwx7sLY (2:15) |
 | Mission progress | Progress updates posted on telegraphprotocol/bounties#197 on 21, 24 and 27 November. The bot did not record the first claim (scope was in the same comment), so `/claim`, `/progress` and `/submit` were re-posted on 30 November: [claim](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266025000), [progress](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266033593), [submit](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266041547). |
 | Mainnet | Not ready. See `docs/mainnet-readiness.md`. |

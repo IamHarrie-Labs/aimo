@@ -250,6 +250,7 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 30 Nov | [Claim](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266025000), [progress](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266033593) and [submission](https://github.com/telegraphprotocol/bounties/issues/197#issuecomment-7266041547) re-posted in the format the bounty bot records |
 | 30 Nov | [v0.2.3](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.3): Solana and shortened address detection |
 | 1 Dec | [v0.2.4](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.4): [adaptive attack round](docs/adaptive-attacks.md) and [design principles](docs/design-principles.md) |
+| 1 Dec | [dev.to write-up](https://dev.to/iamharrie/i-wrote-20-attacks-against-my-own-ai-agents-memory-10-got-in-e4): "I wrote 20 attacks against my own AI agent's memory. 10 got in." |
 | 1 Dec | [Demo video](https://youtu.be/VObuSwx7sLY) (2:15) and [third public post](https://x.com/IamHarrie/status/2127664531547603385) |
 
 No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
