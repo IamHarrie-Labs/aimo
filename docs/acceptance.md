@@ -1,6 +1,6 @@
 # Acceptance checklist
 
-Status for v0.2.5 (network config and readiness check, ElizaOS-style guard, live adaptive run). Each row says where the evidence is, so a judge can check it without asking. Last updated 1 December 2026.
+Status for v0.2.6 (ranked backup reviewers, Node 22 support, first outside reproduction). Each row says where the evidence is, so a judge can check it without asking. Last updated 1 December 2026.
 
 ## Mission 09 requirements
 
