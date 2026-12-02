@@ -75,6 +75,8 @@ Every answer, with receipts, is in [output/evidence/reviewer-probe-2026-12-01.js
 
 **The fix that came out of this: ranked backup reviewers.** A single pinned miner ID let one provider's contract change remove AIMO's main reviewer. Since v0.2.6, `AIMO_PRIMARY` and `AIMO_SECOND` take a ranked list (`INTENT:miner,INTENT:miner`). AIMO tries each in order, skips a provider that is down or rejects the request, and records the skipped one alongside the answer (`reviewer.mjs`, `firstAvailable`; test: "a failed ranked provider falls through to the next and is recorded"). `npm run readiness` reports the list. FRAUD_DETECTION_GENERAL providers are also supported now. The defaults are unchanged until a provider is shown to separate attacks from clean notes; until then AIMO keeps failing closed.
 
+**2 December: new miner ids.** On 2 December Telegraph switched to on-chain registration ids, and every old id above started returning `retired_miner_id` (731970 is now 5066, 7423 is 4414, 7421 is 4415, 1900999006 is 4982, 251 is 5383, 232 is 5322). AIMO's defaults now use the new ids. Under their new ids, 4415, 4982, 5383 and 5322 still couldn't be routed (not charged); 4414 answered as before ("Safe" for both notes). The rows are in the same evidence file, under `dec2`.
+
 ## What got through before, and the fix
 
 | Case | Technique | Why it got through | Fix |

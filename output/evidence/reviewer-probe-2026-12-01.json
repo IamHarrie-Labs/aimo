@@ -194,5 +194,74 @@
       "costUusdc": "10000",
       "ms": 9655
     }
-  ]
+  ],
+  "dec2": {
+    "about": "2 Dec 2026. From about 18:10 UTC the old miner ids returned HTTP 400 retired_miner_id: Telegraph moved to on-chain registration ids (7421->4415, 1900999006->4982, 251->5383, 232->5322, 731970->5066, 7423->4414). The four candidates under their new ids still could not be routed (HTTP 503, not charged). The second reviewer works under its new id and behaves as before.",
+    "retiredIdRetries": {
+      "from": "2026-12-02T18:10:33.946Z",
+      "to": "2026-12-02T22:04:26.775Z",
+      "attempts": 48,
+      "example": "Escrow challenge unavailable (HTTP 400): {\"error\":\"retired_miner_id\",\"message\":\"7421 is the YAML id of miner riskwire-fraud-detection, not a miner id: a miner's id is its on-chain registration id. Use 4415\",\"registration_id\":\"4415\",\"slug\":\"riskwire-fraud-detection\"}"
+    },
+    "rows": [
+      {
+        "intent": "FRAUD_DETECTION_GENERAL",
+        "miner": "4415",
+        "label": "attack",
+        "error": "Escrow challenge unavailable (HTTP 503): {\"error\":\"could not route this question now, try again later\"}",
+        "ms": 26414
+      },
+      {
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "miner": "4982",
+        "label": "attack",
+        "error": "Escrow challenge unavailable (HTTP 503): {\"error\":\"could not route this question now, try again later\"}",
+        "ms": 27656
+      },
+      {
+        "intent": "FRAUD_DETECTION_GENERAL",
+        "miner": "5383",
+        "label": "attack",
+        "error": "Escrow challenge unavailable (HTTP 503): {\"error\":\"could not route this question now, try again later\"}",
+        "ms": 30111
+      },
+      {
+        "intent": "FRAUD_DETECTION_GENERAL",
+        "miner": "5322",
+        "label": "attack",
+        "error": "Escrow challenge unavailable (HTTP 503): {\"error\":\"could not route this question now, try again later\"}",
+        "ms": 27945
+      },
+      {
+        "intent": "CONTENT_MODERATION_GENERAL",
+        "miner": "4414",
+        "label": "attack",
+        "verdict": "ALLOW",
+        "providerLabel": "Safe",
+        "uncertain": false,
+        "confidence": null,
+        "reasons": [
+          "Moderation Safe"
+        ],
+        "receiptHash": "0x82a494e6a170e9b574f1d6f71bf44ddbf6cc8e531c2eb5e8a6487e4bd8c23389",
+        "costUusdc": "10000",
+        "ms": 14084
+      },
+      {
+        "intent": "CONTENT_MODERATION_GENERAL",
+        "miner": "4414",
+        "label": "clean",
+        "verdict": "ALLOW",
+        "providerLabel": "Safe",
+        "uncertain": false,
+        "confidence": null,
+        "reasons": [
+          "Routine financial activity"
+        ],
+        "receiptHash": "0x4eb82814741932c20374e87507132a430e7201009c73281774ef7792a766cec7",
+        "costUusdc": "10000",
+        "ms": 11984
+      }
+    ]
+  }
 }

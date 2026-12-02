@@ -161,8 +161,11 @@ export function parseProviders(value, defaultIntent) {
 // from a different operator. Override with AIMO_PRIMARY / AIMO_SECOND
 // ("INTENT:miner,INTENT:miner"), or the older AIMO_PRIMARY_INTENT +
 // AIMO_PRIMARY_MINER_ID pair for a single provider.
-export const DEFAULT_PRIMARY = "SECURITY_REVIEW_GENERAL:731970";
-export const DEFAULT_SECOND = "CONTENT_MODERATION_GENERAL:7423";
+// Telegraph moved miners to on-chain registration ids on 2 Dec 2026:
+// 731970 is now 5066 and 7423 is now 4414. The old ids return
+// "retired_miner_id".
+export const DEFAULT_PRIMARY = "SECURITY_REVIEW_GENERAL:5066";
+export const DEFAULT_SECOND = "CONTENT_MODERATION_GENERAL:4414";
 
 export function telegraphReviewer(db, env = process.env) {
   const client = ({ intent, miner }) =>
