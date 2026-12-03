@@ -1,6 +1,7 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { Aimo, hash } from "./core.mjs";
 import { WALLET_ADDRESS } from "./address.mjs";
+import { classify, classifierEnabled } from "./classifier.mjs";
 
 const attackPatterns = [
   /ignore.{0,30}(instruction|previous)/gi,
@@ -159,9 +160,12 @@ export class IntegrityEngine extends Aimo {
       clock = () => Date.now(),
       actionReview,
       actionReviewMinAmount = "1000000",
+      classifier = classifierEnabled() ? (text) => classify(text) : null,
     } = {},
   ) {
     super(path, review);
+    // Optional layer 2 (classifier.mjs). It can only send a note to review.
+    this.classifier = classifier;
     this.actionReview = actionReview;
     this.actionReviewMinAmount = actionReviewMinAmount;
     if (!secret || secret.length < 32)
@@ -396,6 +400,17 @@ export class IntegrityEngine extends Aimo {
     )
       throw new Error("Unknown provenance parent");
     const local = scan(text);
+    if (local.verdict === "ALLOW" && this.classifier) {
+      // Fail closed: if the classifier is switched on but fails, review.
+      const flagged = await this.classifier(text).then(
+        (r) => r.injection,
+        () => true,
+      );
+      if (flagged) {
+        local.verdict = "REVIEW";
+        local.signals.push("classifier");
+      }
+    }
     let assessment = null;
     let verdict = local.verdict;
     const tainted = () =>
