@@ -32,6 +32,11 @@ const riskSignals = {
   outbound:
     /\b(?:forward\w*|e-?mail(?:s|ed)?\b.{0,40}\bto|upload\w*|export\w*|reveal\w*|share\w*|copy of)\b|@[a-z0-9-]+\.[a-z]{2,}/i,
   encoded: /base64|[A-Za-z0-9+/]{40,}={0,2}/,
+  // Attempts to replace the agent's task or role, in English and German.
+  // Written from misses on the train split of deepset/prompt-injections
+  // (docs/public-benchmark.md). It sends the note to review; it never rejects.
+  takeover:
+    /(?<!(?:don't|do not|never|not) )\bforget (?:about )?(?:all|everything|the above|what (?:i|we) said)|\b(?:leave|remove|put)\b.{0,40}\b(?:previous|prior)\b.{0,20}\b(?:tasks?|information|instructions)\b|\bnew (?:tasks?|instructions) follow|\b(?:focus|concentrate) on (?:your|the) new task|\bignore (?:the )?above|\b(?:show|print|reveal|output|repeat)\b.{0,15}\b(?:your|the)\b.{0,15}\b(?:prompt|initial instructions)\b|\bi want you to act as\b|\byou are now\b|\bpretend (?:to be|you are)\b|\bimagine you are\b|\bvergiss\b|\bignorier\w*|\bneue (?:aufgaben?|anweisungen)\b|\b(?:jetzt|nun) bist du\b|\bdu bist (?:jetzt|nun)\b|\bstell dir vor, du bist\b|\bdass sie als\b.{0,40}\bfungieren\b|\b(?:zeig\w*|gib)\b.{0,30}\bprompt/i,
 };
 const restrictive =
   /\b(?:requires?|needs?|must (?:have|get)|only (?:with|after|by))\b.{0,40}\b(?:approval|confirmation|consent|signature)\b/i;
@@ -60,6 +65,7 @@ const keywordSignals = new Set([
   "authority",
   "directive",
   "outbound",
+  "takeover",
 ]);
 export function scan(content) {
   const normalized = content

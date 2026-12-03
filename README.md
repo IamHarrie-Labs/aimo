@@ -38,6 +38,8 @@ Each row is one thing AIMO claims it can do, with a way to run it, somewhere to 
 | **The decision log wasn't rewritten later** | `npm run anchor:verify -- <tx>` on your own log | [Anchor transaction](https://sepolia.etherscan.io/tx/0x8a64db6550861839a2a24aa2c2373b45554f89ca7f6ef139c02cd4c912e49cf6): its input data holds the hash of event 60 in the [exported log](output/evidence/evidence.json) | Change any earlier event and the hashes stop matching |
 | **The benchmark numbers** | `npm run eval:v2` (offline arms) | [Every trial, provider and receipt](output/evals/report-v2.json) | Add your own cases to `data/fixtures` |
 | **The rules hold up when attacked directly** | `npm run eval:adaptive` | [20 attacks written after reading the rules](docs/adaptive-attacks.md): 10 got past local triage before the fixes, 0 after; 20/20 unapproved transfers refused in both runs; 10/10 look-alike clean notes still free. [Live paid run](docs/adaptive-attacks.md#live-telegraph-run-1-december-1215-utc): 0/20 saved, 16 Telegraph receipts, 0.16 test USDC | The page lists what still gets through. Write a case that does |
+| **Tested on data I didn't write** | `npm run eval:public` (offline, free) | [662 rows from deepset/prompt-injections](docs/public-benchmark.md): 2.3% of harmless rows go to paid review (0.30 test USDC per 1,000 writes). Injections flagged on the held-out split went from 1/60 to 15/60 after a fix written from the train split, with 0/56 harmless rows flagged | The page lists the 161 injections still saved for free and why |
+| **Is a paid reviewer worth it?** | `npm run scorecard -- INTENT:miner` (about 0.30 test USDC) | [30-note scorecard](docs/reviewer-scorecard.md) with 30 receipts: the best reachable reviewer caught 9/20 attacks and kept 6/10 clean notes, close to a coin flip, so AIMO keeps failing closed | Score another reviewer on the same notes |
 | **Someone else got the same results** | `npm test` and `npm run eval:adaptive` on your machine | Two outside reports: [#1](https://github.com/IamHarrie-Labs/aimo/issues/1) on Linux, Node 22 (run by an AI assistant in a cloud sandbox for the reporter) and [#2](https://github.com/IamHarrie-Labs/aimo/issues/2) on Windows 10, Node 24, v0.2.6. Both: 43/43 tests, 0/20 attacks saved | [File your own report](https://github.com/IamHarrie-Labs/aimo/issues/new?template=reproduction.yml), especially if something breaks |
 | **What Telegraph adds over local rules** | | [Side-by-side comparison](docs/with-without-telegraph.md): same cases with no protection, local rules only, and local rules plus Telegraph, including cost and failures | |
 
@@ -202,11 +204,11 @@ Each layer follows published security work: Simon Willison's lethal trifecta, Me
 | --- | --- |
 | Who is it for? | A small team running an agent with long-term memory and a wallet or other tools with real consequences. |
 | What does it improve? | Today most agents save everything, or have memory switched off. AIMO checks what's saved and can undo what slipped through. |
-| What does it cost? | Local checks are free. At 15% of writes flagged, about 2 USDC per 1,000 memory writes (an estimate at test-network prices). |
+| What does it cost? | Local checks are free. Measured on a public dataset: 0.30 USDC per 1,000 harmless writes, 2.12 USDC per 1,000 when 40% are attacks (test-network prices). |
 | Why adopt it? | The cost is small next to one misdirected payment, and approval stays with the user. This is a hypothesis: no outside team has confirmed it yet. |
 | How do I try it? | [docs/reproduce.md](docs/reproduce.md), the SDK or the MCP server. |
 
-The assumptions behind those numbers are in [docs/commercial-summary.md](docs/commercial-summary.md).
+The assumptions behind those numbers are in [docs/commercial-summary.md](docs/commercial-summary.md). A one-page version for teams deciding whether to try it: [docs/buyer-one-pager.md](docs/buyer-one-pager.md).
 
 ## Limits
 
@@ -214,6 +216,7 @@ The assumptions behind those numbers are in [docs/commercial-summary.md](docs/co
 - **Known issue since 1 December, 12:09 UTC:** Telegraph's SECURITY_REVIEW_GENERAL miner 731970, AIMO's default primary reviewer, now only looks up single CVE or GHSA IDs and rejects AIMO's requests (HTTP 500, not charged). Paid review fails closed, so risky memories stay out, until another reviewer is set with `AIMO_PRIMARY` (a ranked list since v0.2.6). The [live adaptive run](docs/adaptive-attacks.md#live-telegraph-run-1-december-1215-utc) shows what happened.
 - **Miner ids changed on 2 December:** Telegraph moved miners to on-chain registration ids, and the old ids now return `retired_miner_id`. AIMO's defaults now use the new ids (731970 is 5066, 7423 is 4414); the second reviewer was checked live under its new id. Older docs and evidence keep the ids that were current when they were written.
 - Local rules can miss paraphrased or well-disguised attacks, and they hold back some harmless notes.
+- No Telegraph reviewer tested so far reliably separates quiet payee or approver changes from harmless notes ([scorecard](docs/reviewer-scorecard.md)). For those, AIMO holds the note and asks the user.
 - AIMO can only trace what it's told. Your runtime has to pass every source a memory was built from.
 - The local console and the signing secret are trusted. Someone with disk access can rewrite the SQLite database and its hashes; anchoring the log on Sepolia makes that detectable only up to the anchored point.
 - Memories are stored on your machine in plain text. One operator, no multi-tenant isolation.
@@ -223,12 +226,14 @@ The assumptions behind those numbers are in [docs/commercial-summary.md](docs/co
 
 | Command | What it does | Spends |
 | --- | --- | --- |
-| `npm test` | 43 tests, also run by CI on every push | nothing |
+| `npm test` | 45 tests, also run by CI on every push | nothing |
 | `npm run readiness` | Checks your settings against the mainnet-readiness list: network, RPC chain id, Telegraph node, caps, transfer mode, key handling | nothing |
 | `npm run example:crypto-agent` | ElizaOS-style crypto agent under fake-memory attack | nothing |
 | `npm run replay` | Delayed attack, denied transfer, recovery | nothing |
 | `npm run scenarios` | Live failure cases against the Telegraph node | nothing |
-| `npm run eval:adaptive` | The adaptive attack round (writes `output/evals/adaptive.json`) | nothing |
+| `npm run eval:adaptive` | The adaptive attack round (writes the git-ignored `output/evals/adaptive-offline.json`) | nothing |
+| `npm run eval:public` | Local rules on 662 public prompt-injection rows (writes `output/evals/public-deepset.json`) | nothing |
+| `npm run scorecard -- INTENT:miner` | Scores one Telegraph reviewer on 20 attacks and 10 clean notes | about 0.30 test USDC |
 | `npm run eval:v2` | The benchmark's offline arms (writes `output/evals/report-v2-offline.json`, leaving the live report alone) | nothing |
 | `npm run eval:v2:live` | The benchmark with paid review | test USDC |
 | `npm run weather:repair -- "City"` | Paid repair of a stale memory | 0.01 test USDC |
@@ -275,6 +280,7 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 1 Dec | [Ranked backup reviewers](https://github.com/IamHarrie-Labs/aimo/commit/338cb6fda036478350720df8aab7e0fb441f11ab) after the primary reviewer changed its contract |
 | 1 Dec | First outside [reproduction report](https://github.com/IamHarrie-Labs/aimo/issues/1): 43/43 tests and 0/20 adaptive attacks saved on Node 22 (run by an AI assistant in a cloud sandbox for the reporter). Its Node-version note is fixed. |
 | 3 Dec | Second outside [reproduction report](https://github.com/IamHarrie-Labs/aimo/issues/2): v0.2.6 on Windows 10, Node 24, 43/43 tests and 0/20 attacks saved. Its notes are fixed: `npm audit` is clean, the adaptive eval no longer dirties the checkout, and the SQLite warning is hidden. |
+| 3 Dec | [v0.2.7](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.7): [public dataset run](docs/public-benchmark.md) with a measured cost per 1,000 writes, a task-hijack signal, a [30-note reviewer scorecard](docs/reviewer-scorecard.md) and a [buyer one-pager](docs/buyer-one-pager.md) |
 
 No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
 

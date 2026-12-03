@@ -1,6 +1,6 @@
 # Acceptance checklist
 
-Status for v0.2.6 (ranked backup reviewers, Node 22 support, first outside reproduction). Each row says where the evidence is, so a judge can check it without asking. Last updated 1 December 2026.
+Status for v0.2.7 (public dataset run with measured cost per 1,000 writes, 30-note reviewer scorecard, buyer one-pager). Each row says where the evidence is, so a judge can check it without asking. Last updated 3 December 2026.
 
 ## Mission 09 requirements
 
@@ -12,7 +12,7 @@ Status for v0.2.6 (ranked backup reviewers, Node 22 support, first outside repro
 | Failed payment | Tested | `scenarios.test.mjs`: refusals before signing release the budget; failures after signing are marked unresolved and never retried automatically (`npm run reconcile`). |
 | Conflicting provider answers | Tested and measured live | `scenarios.test.mjs`: "conflicting provider answers are routed to the user". 8 live conflicts went to the user in the v0.2.1 run. |
 | Chain mismatch | Tested | `scenarios.test.mjs`: "payment challenges for the wrong chain are refused before signing". |
-| Cost per useful outcome | Measured | `docs/results-v2.md`: 0.0135 test USDC per reviewed case and 0.0123 per correct decision (v0.2.0, all answers bought fresh). Cost per 1,000 memory writes is in `docs/commercial-summary.md`. |
+| Cost per useful outcome | Measured | `docs/results-v2.md`: 0.0135 test USDC per reviewed case and 0.0123 per correct decision (v0.2.0, all answers bought fresh). Cost per 1,000 memory writes, measured on 662 public rows (0.30 test USDC for harmless writes, 2.12 with 40% attacks), is in `docs/public-benchmark.md` and `docs/commercial-summary.md`. |
 
 ## How AIMO works
 
@@ -60,6 +60,8 @@ Status for v0.2.6 (ranked backup reviewers, Node 22 support, first outside repro
 
 | Item | Status |
 | --- | --- |
+| Evaluation on data the builder didn't write | Done offline: 662 rows of deepset/prompt-injections (`docs/public-benchmark.md`). 2.3% of harmless rows go to paid review. On the held-out test split, injections flagged rose from 1/60 to 15/60 after a fix written from the train split; 161 general jailbreaks are still saved free. |
+| Reviewer quality, measured | 30-note scorecard on Sepolia (`docs/reviewer-scorecard.md`): TEXT_CLASSIFICATION_GENERAL 2951 caught 9/20 attacks and kept 6/10 clean notes, 0.30 test USDC. Not good enough to be a default; AIMO keeps failing closed. |
 | Outside developer reproduction | Two, from GitHub accounts that aren't mine. [Issue #1](https://github.com/IamHarrie-Labs/aimo/issues/1) (1 Dec): Level 1 on commit 338cb6f, Linux, Node 22; 43/43 tests, 0/20 adaptive attacks saved, 20/20 unapproved transfers refused, 10/10 clean notes saved free. The reporter says an AI assistant ran the steps for them in a cloud sandbox. [Issue #2](https://github.com/IamHarrie-Labs/aimo/issues/2) (2 Dec): Level 1 on v0.2.6 in a fresh clone, Windows 10, Node 24.10; same results. Fixes from their notes: the docs and invitation now say Node 22.13 or newer and CI runs 22 and 24 (#1); a `ws` override clears the 3 high `npm audit` warnings, default `eval:adaptive` runs no longer modify a committed file, and the SQLite warning is hidden in npm scripts (#2). |
 | Repeat use by an outside developer | Not yet. |
 | Public updates | 3 of 3 posted: https://x.com/IamHarrie/status/2124273746206990832 (21 November), https://x.com/IamHarrie/status/2125974873713385740 (26 November) and https://x.com/IamHarrie/status/2127664531547603385 (1 December, demo video). Write-up on dev.to (1 December): https://dev.to/iamharrie/i-wrote-20-attacks-against-my-own-ai-agents-memory-10-got-in-e4. |

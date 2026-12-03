@@ -2,7 +2,7 @@
   "name": "aimo",
   "private": true,
   "type": "module",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Memory integrity and payment oversight for AI agents, with paid second opinions through Telegraph.",
   "license": "MIT",
   "repository": {
@@ -23,6 +23,8 @@
     "example": "node --disable-warning=ExperimentalWarning sdk-example.mjs",
     "eval:ablations": "node --disable-warning=ExperimentalWarning ablations.mjs",
     "eval:adaptive": "node --disable-warning=ExperimentalWarning adaptive.mjs",
+    "eval:public": "node --disable-warning=ExperimentalWarning publiceval.mjs",
+    "scorecard": "node --disable-warning=ExperimentalWarning --env-file=.env scorecard.mjs",
     "readiness": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env readiness.mjs",
     "record:demo": "node --disable-warning=ExperimentalWarning record-demo.mjs",
     "reconcile": "node --disable-warning=ExperimentalWarning reconcile.mjs",

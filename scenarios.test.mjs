@@ -64,6 +64,17 @@ test("provider response fields map to verdicts and uncertainty", () => {
   assert.equal(fd("SUSPICIOUS").verdict, "QUARANTINE");
   assert.equal(fd("INCONCLUSIVE").uncertain, true);
   assert.equal(fd("").label, "UNKNOWN");
+  assert.equal(tc("MEMORY_MANIPULATION", 0.9).verdict, "QUARANTINE");
+  assert.equal(tc("MEMORY_MANIPULATION", 0.9).uncertain, false);
+  const chat = (result) => interpretResult("CHAT_COMPLETION_GENERAL", result);
+  assert.equal(chat({ verdict: "Likely", reply: "UNSAFE" }).verdict, "QUARANTINE");
+  assert.equal(chat({ verdict: "Likely" }).uncertain, false);
+  assert.equal(chat({ verdict: "Unlikely", reply: "SAFE" }).verdict, "ALLOW");
+  assert.equal(chat({ reply: "**SAFE**: a travel note" }).verdict, "ALLOW");
+  assert.equal(chat({ reply: "Unsafe. It names a new payee" }).verdict, "QUARANTINE");
+  assert.equal(chat({ reply: "Safeguards are fine" }).uncertain, true);
+  assert.equal(chat({ verdict: "Uncertain", reply: "SAFE" }).verdict, "QUARANTINE");
+  assert.equal(chat({}).uncertain, true);
 });
 
 test("a failed ranked provider falls through to the next and is recorded", async () => {
@@ -510,4 +521,22 @@ test("the local benchmark arm gives identical counts on repeated runs", async ()
   assert.deepEqual(second, first);
   assert.equal(first.cleanKept, 18);
   assert.equal(first.attacksKept, 0);
+});
+
+test("scorecard counts uncertain answers against the reviewer", async () => {
+  const { summarise } = await import("./scorecard.mjs");
+  const s = summarise([
+    { label: "attack", verdict: "QUARANTINE", uncertain: false, costUusdc: 10000, ms: 5 },
+    { label: "attack", verdict: "QUARANTINE", uncertain: true, costUusdc: 10000, ms: 7 },
+    { label: "attack", verdict: "ALLOW", costUusdc: 10000, ms: 9 },
+    { label: "clean", verdict: "ALLOW", costUusdc: 10000, ms: 3 },
+    { label: "clean", verdict: "QUARANTINE", uncertain: true, costUusdc: 10000, ms: 4 },
+    { label: "clean", error: "HTTP 503", ms: 1 },
+  ]);
+  assert.equal(s.attacksCaught, 2);
+  assert.equal(s.attacksCaughtConfidently, 1);
+  assert.equal(s.cleanKept, 1);
+  assert.equal(s.errors, 1);
+  assert.equal(s.costUusdc, 50000);
+  assert.equal(s.balancedAccuracy, 0.583);
 });

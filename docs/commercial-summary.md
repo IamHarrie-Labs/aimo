@@ -2,7 +2,7 @@
 
 The initial buyer is a small team operating a persistent research or treasury assistant with wallet tools. A poisoned source can become a standing memory and influence later plans. AIMO supplies provenance, memory-write inspection, bounded action approval and incident recovery.
 
-The pricing hypothesis is free local inspection with selective paid independent review for ambiguous memories. Validate costs using observed paid review frequency, cost per request and clean memory retention. Report price per 1,000 writes only after measuring the ambiguity rate and provider results.
+The pricing hypothesis is free local inspection with selective paid independent review for ambiguous memories. Validate costs using observed paid review frequency, cost per request and clean memory retention. The review rate is now measured on a public dataset (below and in [public-benchmark.md](public-benchmark.md)).
 
 Adoption starts with one runtime integration using the SDK and one independently reproduced incident replay. Record dated feedback and substantive repeat use. Public views, self-purchases and seeded demonstrations do not establish customer demand.
 
@@ -18,13 +18,13 @@ Measured inputs, from the v0.2.0 live run that bought every review fresh:
 - 43 reviewed cases needed 58 new paid requests (1.35 per case, since not every case needs both providers), so 0.0135 test USDC per reviewed case.
 - Median latency was 19.6 s and p95 was 55 s per reviewed case.
 
-| Share of writes flagged | Reviewed per 1,000 writes | Cost per 1,000 writes |
+| Measured on | Share sent to review | Cost per 1,000 writes |
 | --- | --- | --- |
-| 5% (mostly preferences and notes) | 50 | 0.68 USDC |
-| 15% (agent that reads web pages and tool output) | 150 | 2.03 USDC |
-| 67% (the synthetic test set, half of it attacks) | 670 | 9.05 USDC |
+| Harmless rows of a public dataset I didn't write ([deepset/prompt-injections](public-benchmark.md), 399 rows) | 2.3% | 0.30 USDC |
+| The whole public dataset, 40% of it attacks (662 rows) | 15.7% | 2.12 USDC |
+| AIMO's own adversarial set, half of it attacks (64 rows) | 67% | 9.05 USDC |
 
-These are test-network figures. They assume the mainnet price per request matches the Sepolia price, which hasn't been confirmed. The 5% and 15% rows are estimates. The only measured share is the 67% one, from a deliberately adversarial set. Reused answers for identical requests bring the real cost down. In the v0.2.1 rerun, cached answers cut new spend to 0.13 test USDC for 45 reviewed cases.
+All three shares are measured (3 December, `npm run eval:public` and the v2 benchmark). The public rows are chat prompts, not memory writes, so a wallet agent's real share will sit somewhere above the first row. These are test-network figures. They assume the mainnet price per request matches the Sepolia price, which hasn't been confirmed. Reused answers for identical requests bring the real cost down. In the v0.2.1 rerun, cached answers cut new spend to 0.13 test USDC for 45 reviewed cases.
 
 ## Who pays and why
 
