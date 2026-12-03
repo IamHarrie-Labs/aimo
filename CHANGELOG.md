@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+Live Sepolia run of the agentic commerce demo (`npm run commerce -- --live`). The client is AIMO's Sepolia wallet and the paid provider gets a fresh address. With the paid opinion, Telegraph miner 4880 rated the correct delivery "Poor" with no errors, so the job was rejected and nothing was paid (`output/evidence/commerce-live.json`). With `COMMERCE_REVIEW=off`, the correct job completed and was paid 1 base unit of test USDC on Sepolia (`output/evidence/commerce-live-settlement.json`). The LLM evaluation request now has a deliverable prompt, and the fallback reason no longer talks about memory retention when a reviewer gives a rating with no errors.
+
 ## v0.2.9, December 3, 2026
 
 Independently evaluated agentic commerce, for Telegraph's commercial use case #53. `commerce.mjs` implements the ERC-8183 (Agentic Commerce, Draft) job lifecycle (Open, Funded, Submitted, Completed, Rejected, Expired, with only the transitions the standard allows) and an evaluator. Each delivery is stored as untrusted content, checked field by field against the job spec and the chain, rejected if it addresses the evaluator or the payment, and optionally sent for a paid Telegraph opinion that can only make the decision stricter. Completing a job pays through AIMO's `execute()` and the client's one-use approval, so even a malicious evaluator can't redirect, inflate or repeat a payment. `npm run commerce` runs five provider agents: correct (paid), wrong token with matching on-chain symbol and decimals (rejected), incomplete (rejected), delivery telling the evaluator to release payment (rejected), no delivery (expired). The results are the same with live Sepolia reads. The MCP server gains seven job tools; there is no funding tool, because funding signs the payment approval, so the person funds with `npm run job:fund`. No ERC-8183 contract is deployed yet. 52 tests.

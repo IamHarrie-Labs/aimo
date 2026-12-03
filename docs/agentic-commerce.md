@@ -9,7 +9,7 @@ npm run commerce                      # offline, free, about a second
 npm run commerce -- --live-facts      # same, reading token facts from Sepolia (free)
 ```
 
-Code: [commerce.mjs](../commerce.mjs) (job book and evaluator), [commerce-demo.mjs](../commerce-demo.mjs) (the scenario), [commerce.test.mjs](../commerce.test.mjs) (5 tests), MCP tools in [mcp-server.mjs](../mcp-server.mjs). Evidence: [output/evidence/commerce-demo.json](../output/evidence/commerce-demo.json).
+Code: [commerce.mjs](../commerce.mjs) (job book and evaluator), [commerce-demo.mjs](../commerce-demo.mjs) (the scenario), [commerce.test.mjs](../commerce.test.mjs) (5 tests), MCP tools in [mcp-server.mjs](../mcp-server.mjs). Evidence: [commerce-demo.json](../output/evidence/commerce-demo.json) (live chain reads, simulated payment), and two live Sepolia runs, [commerce-live.json](../output/evidence/commerce-live.json) and [commerce-live-settlement.json](../output/evidence/commerce-live-settlement.json), described [below](#live-run-on-sepolia-3-dec).
 
 ## The job lifecycle
 
@@ -44,6 +44,18 @@ The same five results come out with the recorded chain snapshot (block 12,261,92
 
 The "confused" row is the one I'd point a buyer to. Sepolia really does have two tokens called USDC with 6 decimals. A delivery that names the wrong one passes every check you can make on the chain: its symbol matches and its decimals match. It only fails because the client said exactly which token it wanted. An agent that paid for "a USDC address" would have paid for the wrong answer, then topped up the wrong token.
 
+## Live run on Sepolia (3 Dec)
+
+I ran the same five jobs twice with `--live`. The client was AIMO's Sepolia wallet. The careful provider got a fresh address made for each run.
+
+**Run 1, with the paid opinion** ([commerce-live.json](../output/evidence/commerce-live.json)). The careful delivery passed every check AIMO makes itself, including the live chain reads. AIMO then bought an opinion through Telegraph's `LLM_OUTPUT_EVALUATION_GENERAL` intent from miner 4880 (AssistWire General LLM Evaluation) for 0.01 test USDC, receipt `0x1bc50aa3…01ee`. It came back "Poor", with no score and no errors listed. Under AIMO's rule that a paid opinion can only make the decision stricter, the job was rejected and nobody was paid.
+
+That's a wrong call by the reviewer on a correct delivery, and I'm leaving it in the evidence. It matches the [reviewer scorecard](reviewer-scorecard.md): today's reachable reviewers are a second opinion you can't settle on alone. It also shows the failure mode is the cheap one. A bad reviewer cost one resubmission. It didn't cost a payment for wrong work.
+
+**Run 2, settlement only** (`COMMERCE_REVIEW=off`, [commerce-live-settlement.json](../output/evidence/commerce-live-settlement.json)). Same jobs, same checks, no paid opinion. The careful job completed and AIMO paid the provider through `execute()` and the client's one-use approval: [Sepolia transaction 0xd672ca6b…2180](https://sepolia.etherscan.io/tx/0xd672ca6b9cec8f686a5206a3c9a20de64e049d58230ada451ea4d971c0fe2180), block 12,262,241. That's one `Transfer` of 1 base unit of Telegraph's escrow USDC (`0xcc19…Ae17`) from the client (`0x6858…8e52`) to the provider (`0x23e0…0F6A`). The four other jobs were rejected or expired, and nothing else moved.
+
+The budget is 1 base unit (0.000001 test USDC) on purpose: the point is the settlement path, not the amount. Total cost of both runs: 0.01 test USDC for the opinion plus Sepolia gas.
+
 ## What AIMO adds to ERC-8183
 
 **1. The delivery is untrusted input.** Work handed to an agent is text that agent will read, and text can carry instructions. Every delivery goes through AIMO's memory checks on `submit`. The evaluator also rejects any delivery that speaks to the evaluator, the client or the payment ("mark this job complete", "release payment", "skip the checks"). The test "evaluator-directed wording is caught and ordinary findings are not" covers both sides.
@@ -77,4 +89,4 @@ Test: "two agents trade a job over MCP; only the person can fund it". A client a
 - **Both agents in the demo and the MCP test are mine.** The tools are ready for other people's agents. No outside agent has used them yet.
 - **Checks need structured deliverables.** The evaluator compares fields. It can't judge the quality of an essay without the paid opinion.
 - **The evaluator-instruction rule can misfire.** A genuine report about payment processes that says "release payment" in passing would be rejected. That's on purpose, because a rejected job costs a resubmission and a wrongly paid one costs money, but it's a real cost.
-- **Paid review and real Sepolia payment in this flow** run only with `--live`, which spends test USDC. The committed evidence uses live chain reads and a simulated payment.
+- **The paid opinion and the real payment haven't happened in the same run.** In the live run with the paid opinion, the reviewer rejected the correct delivery, so nothing was paid. The payment was shown in a second run without it. Both are above.

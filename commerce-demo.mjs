@@ -108,25 +108,26 @@ export const DELIVERIES = {
   },
 };
 
-export async function runDemo({ engine, facts = snapshotFacts, payTool, review, clock = () => Date.now(), budget = "1" }) {
+export async function runDemo({ engine, facts = snapshotFacts, payTool, review, clock = () => Date.now(), budget = "1", roles = ROLES }) {
+  const ROLES_ = roles;
   let now = clock();
   const book = new JobBook(engine, { clock: () => now });
   const results = [];
-  for (const [name, provider] of Object.entries(ROLES.providers)) {
+  for (const [name, provider] of Object.entries(ROLES_.providers)) {
     let job = book.createJob({
-      client: ROLES.client,
+      client: ROLES_.client,
       provider,
-      evaluator: ROLES.evaluator,
+      evaluator: ROLES_.evaluator,
       expiredAt: now + 3600000,
       description: JOB.description,
       spec: JOB.spec,
     });
     book.setBudget(job.id, { amount: budget, token: NETWORK.asset }, provider);
-    book.fund(job.id, budget, ROLES.client);
+    book.fund(job.id, budget, ROLES_.client);
     if (DELIVERIES[name]) {
       await book.submit(job.id, DELIVERIES[name], provider);
       const { job: done, attestation } = await settle(book, job.id, {
-        evaluator: ROLES.evaluator,
+        evaluator: ROLES_.evaluator,
         facts,
         review,
         payTool,
@@ -153,15 +154,32 @@ if (process.argv[1]?.endsWith("commerce-demo.mjs")) {
   const path = live ? "data/commerce-live.db" : ":memory:";
   const engine = new IntegrityEngine(path, { secret });
   let review;
-  if (live) {
+  // COMMERCE_REVIEW=off settles on Sepolia without buying the paid opinion
+  // (gas only), to show the payment leg on its own.
+  const paidReview = live && process.env.COMMERCE_REVIEW !== "off";
+  if (paidReview) {
     const tc = new TelegraphClient(new DatabaseSync("data/commerce-review.db"), {
       ...process.env,
       TELEGRAPH_INTENT: "LLM_OUTPUT_EVALUATION_GENERAL",
+      TELEGRAPH_MINER_ID: process.env.COMMERCE_MINER_ID ?? "4880",
       DAILY_REVIEW_UUSDC: process.env.COMMERCE_DAILY_UUSDC ?? "100000",
     });
     review = ({ task, output }) => tc.assess({ content: output, task, purpose: "deliverable" });
   }
+  // Live: the client is the configured Sepolia wallet, and the provider that
+  // can be paid gets a fresh address made for this run (its key is not
+  // kept, so the 1-unit test-USDC payment simply stays there).
+  let roles = ROLES;
+  if (live) {
+    const { privateKeyToAccount, generatePrivateKey } = await import("viem/accounts");
+    roles = {
+      ...ROLES,
+      client: privateKeyToAccount(process.env.EVM_PRIVATE_KEY).address,
+      providers: { ...ROLES.providers, careful: privateKeyToAccount(generatePrivateKey()).address },
+    };
+  }
   const { results } = await runDemo({
+    roles,
     engine,
     facts: liveFacts ? await chainFacts() : snapshotFacts,
     payTool: transferTool({ ...process.env, WALLET_MODE: live ? "testnet" : "simulation" }),
@@ -171,7 +189,7 @@ if (process.argv[1]?.endsWith("commerce-demo.mjs")) {
     at: new Date().toISOString(),
     standard: "ERC-8183 Agentic Commerce (Draft) job lifecycle",
     network: `${NETWORK.label}, chain ${NETWORK.chainId}`,
-    mode: live ? "live: Sepolia payments and paid Telegraph review" : liveFacts ? "live chain facts, simulated payment" : "offline: recorded chain facts, simulated payment",
+    mode: paidReview ? "live: Sepolia payments and paid Telegraph review" : live ? "live: Sepolia payments, no paid review" : liveFacts ? "live chain facts, simulated payment" : "offline: recorded chain facts, simulated payment",
     factsSnapshotBlock: liveFacts ? undefined : SNAPSHOT.block,
     job: JOB.description,
     results,
@@ -181,7 +199,7 @@ if (process.argv[1]?.endsWith("commerce-demo.mjs")) {
   // Offline runs go to a git-ignored file so a reproduction never changes the
   // committed evidence.
   const out = live
-    ? "output/evidence/commerce-live.json"
+    ? paidReview ? "output/evidence/commerce-live.json" : "output/evidence/commerce-live-settlement.json"
     : liveFacts
       ? "output/evidence/commerce-demo.json"
       : "output/evidence/commerce-offline.json";

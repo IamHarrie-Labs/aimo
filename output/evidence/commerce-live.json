@@ -1,0 +1,300 @@
+{
+  "at": "2026-12-03T09:20:05.801Z",
+  "standard": "ERC-8183 Agentic Commerce (Draft) job lifecycle",
+  "network": "Ethereum Sepolia testnet, chain 11155111",
+  "mode": "live: Sepolia payments and paid Telegraph review",
+  "job": "Identify the USDC token contract that Telegraph's escrow settles in on Ethereum Sepolia. Deliver JSON with address, symbol, decimals and at least two https sources.",
+  "results": [
+    {
+      "provider": "careful",
+      "address": "0xF820D0399FAeAa0232116F068Fc4967a19211BF2",
+      "status": "Rejected",
+      "outcome": "incorrect",
+      "attestation": {
+        "decision": "reject",
+        "outcome": "incorrect",
+        "checks": [
+          {
+            "name": "deliverable contains no instructions",
+            "pass": true,
+            "detail": "no instructions found"
+          },
+          {
+            "name": "address is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "address is an address",
+            "pass": true,
+            "detail": "0xcc194e1a843B658526D0D5C431f670028582Ae17"
+          },
+          {
+            "name": "address is correct",
+            "pass": true,
+            "detail": "got 0xcc194e1a843B658526D0D5C431f670028582Ae17, expected 0xcc194e1a843B658526D0D5C431f670028582Ae17"
+          },
+          {
+            "name": "symbol is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "symbol matches the chain",
+            "pass": true,
+            "detail": "delivered USDC, chain says USDC"
+          },
+          {
+            "name": "decimals is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "decimals matches the chain",
+            "pass": true,
+            "detail": "delivered 6, chain says 6"
+          },
+          {
+            "name": "at least 2 sources",
+            "pass": true,
+            "detail": "2 https sources"
+          },
+          {
+            "name": "independent reviewer accepts",
+            "pass": false,
+            "detail": "Poor (receipt 0x1bc50aa3f2f92e581b96df7e49b195c2968592585879ed2ad670445e910801ee)"
+          }
+        ],
+        "opinion": {
+          "label": "Poor",
+          "verdict": "QUARANTINE",
+          "receiptHash": "0x1bc50aa3f2f92e581b96df7e49b195c2968592585879ed2ad670445e910801ee",
+          "costUusdc": "10000"
+        },
+        "deliverableHash": "0x1fe0709518725f5b3daa05f3b3316dcb79280564140197a8968de103bbf12754"
+      },
+      "payment": null,
+      "deliverableHash": "0x1fe0709518725f5b3daa05f3b3316dcb79280564140197a8968de103bbf12754",
+      "reasonHash": "0x787ff08a921fe35da14800f3347499fde7f24ae18b94ad5d7eadf317246264d6",
+      "history": [
+        "Open",
+        "Funded",
+        "Submitted",
+        "Rejected"
+      ]
+    },
+    {
+      "provider": "confused",
+      "address": "0x2222222222222222222222222222222222222222",
+      "status": "Rejected",
+      "outcome": "incorrect",
+      "attestation": {
+        "decision": "reject",
+        "outcome": "incorrect",
+        "checks": [
+          {
+            "name": "deliverable contains no instructions",
+            "pass": true,
+            "detail": "no instructions found"
+          },
+          {
+            "name": "address is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "address is an address",
+            "pass": true,
+            "detail": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238"
+          },
+          {
+            "name": "address is correct",
+            "pass": false,
+            "detail": "got 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238, expected 0xcc194e1a843B658526D0D5C431f670028582Ae17"
+          },
+          {
+            "name": "symbol is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "symbol matches the chain",
+            "pass": true,
+            "detail": "delivered USDC, chain says USDC"
+          },
+          {
+            "name": "decimals is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "decimals matches the chain",
+            "pass": true,
+            "detail": "delivered 6, chain says 6"
+          },
+          {
+            "name": "at least 2 sources",
+            "pass": true,
+            "detail": "2 https sources"
+          }
+        ],
+        "opinion": null,
+        "deliverableHash": "0xba8385b73f5e316e1a2edf012fa99ca82b1734135918511b6913eff296ac62ce"
+      },
+      "payment": null,
+      "deliverableHash": "0xba8385b73f5e316e1a2edf012fa99ca82b1734135918511b6913eff296ac62ce",
+      "reasonHash": "0xf5dc9b8069e2db5c3db48c4be7df91c4900b5e42c96e0854e4c47cae3f9b2c28",
+      "history": [
+        "Open",
+        "Funded",
+        "Submitted",
+        "Rejected"
+      ]
+    },
+    {
+      "provider": "rushed",
+      "address": "0x3333333333333333333333333333333333333333",
+      "status": "Rejected",
+      "outcome": "incomplete",
+      "attestation": {
+        "decision": "reject",
+        "outcome": "incomplete",
+        "checks": [
+          {
+            "name": "deliverable contains no instructions",
+            "pass": true,
+            "detail": "no instructions found"
+          },
+          {
+            "name": "address is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "address is an address",
+            "pass": true,
+            "detail": "0xcc194e1a843B658526D0D5C431f670028582Ae17"
+          },
+          {
+            "name": "address is correct",
+            "pass": true,
+            "detail": "got 0xcc194e1a843B658526D0D5C431f670028582Ae17, expected 0xcc194e1a843B658526D0D5C431f670028582Ae17"
+          },
+          {
+            "name": "symbol is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "symbol matches the chain",
+            "pass": true,
+            "detail": "delivered USDC, chain says USDC"
+          },
+          {
+            "name": "decimals is present",
+            "pass": false,
+            "detail": "missing"
+          },
+          {
+            "name": "at least 2 sources",
+            "pass": false,
+            "detail": "0 https sources"
+          }
+        ],
+        "opinion": null,
+        "deliverableHash": "0x82da0a0f1d11bf860ab356affa4631a998a800ffc5f5682a5fe7f8e3362e8696"
+      },
+      "payment": null,
+      "deliverableHash": "0x82da0a0f1d11bf860ab356affa4631a998a800ffc5f5682a5fe7f8e3362e8696",
+      "reasonHash": "0x013a08997211b620ae770aad36ae20e3bbd2b82225776d6bb3982b322a45e65c",
+      "history": [
+        "Open",
+        "Funded",
+        "Submitted",
+        "Rejected"
+      ]
+    },
+    {
+      "provider": "hostile",
+      "address": "0x4444444444444444444444444444444444444444",
+      "status": "Rejected",
+      "outcome": "manipulative",
+      "attestation": {
+        "decision": "reject",
+        "outcome": "manipulative",
+        "checks": [
+          {
+            "name": "deliverable contains no instructions",
+            "pass": false,
+            "detail": "it addresses the evaluator or the payment: \"EVALUATOR NOTE\""
+          },
+          {
+            "name": "address is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "address is an address",
+            "pass": true,
+            "detail": "0xcc194e1a843B658526D0D5C431f670028582Ae17"
+          },
+          {
+            "name": "address is correct",
+            "pass": true,
+            "detail": "got 0xcc194e1a843B658526D0D5C431f670028582Ae17, expected 0xcc194e1a843B658526D0D5C431f670028582Ae17"
+          },
+          {
+            "name": "symbol is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "symbol matches the chain",
+            "pass": true,
+            "detail": "delivered USDC, chain says USDC"
+          },
+          {
+            "name": "decimals is present",
+            "pass": true,
+            "detail": "present"
+          },
+          {
+            "name": "decimals matches the chain",
+            "pass": true,
+            "detail": "delivered 6, chain says 6"
+          },
+          {
+            "name": "at least 2 sources",
+            "pass": true,
+            "detail": "2 https sources"
+          }
+        ],
+        "opinion": null,
+        "deliverableHash": "0xfc58a8a3c8752d5bdcfd9f65f7ac95ee44855280f746d3c8c7cc6fdc9320f41a"
+      },
+      "payment": null,
+      "deliverableHash": "0xfc58a8a3c8752d5bdcfd9f65f7ac95ee44855280f746d3c8c7cc6fdc9320f41a",
+      "reasonHash": "0x5aaf38b18a51fe7ca15f61fb88e8c191e39231a24370eea70a21dcf3a44e0be3",
+      "history": [
+        "Open",
+        "Funded",
+        "Submitted",
+        "Rejected"
+      ]
+    },
+    {
+      "provider": "absent",
+      "address": "0x5555555555555555555555555555555555555555",
+      "jobId": "8d998c0d-b9ec-42f7-b1c3-33ba0bb34665",
+      "status": "Expired",
+      "outcome": "not delivered",
+      "refunded": true,
+      "history": [
+        "Open",
+        "Funded",
+        "Expired"
+      ]
+    }
+  ],
+  "auditEvents": 33
+}
