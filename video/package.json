@@ -6,7 +6,9 @@
     "studio": "remotion studio",
     "audio": "node scripts/audio.mjs public/audio",
     "render": "remotion render AimoDemo ../output/video/aimo-demo.mp4 --codec h264 --crf 18",
-    "render:vertical": "remotion render AimoDemoVertical ../output/video/aimo-demo-vertical.mp4 --codec h264 --crf 18"
+    "render:vertical": "remotion render AimoDemoVertical ../output/video/aimo-demo-vertical.mp4 --codec h264 --crf 18",
+    "audio:commerce": "node scripts/audio2.mjs public/audio2",
+    "render:commerce": "remotion render AimoCommerce ../output/video/aimo-commerce.mp4 --codec h264 --crf 18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.547",

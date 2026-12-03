@@ -2,6 +2,9 @@ import React from "react";
 import { Composition, continueRender, delayRender, staticFile } from "remotion";
 import { Main } from "./Main";
 import { TOTAL, FPS } from "./timeline";
+import { Main2 } from "./Main2";
+import { CTOTAL } from "./timeline2";
+import { Bridge, BRIDGE_DUR } from "./Bridge";
 
 if (typeof document !== "undefined") {
   const handle = delayRender("Loading fonts");
@@ -22,6 +25,8 @@ if (typeof document !== "undefined") {
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="AimoDemo" component={Main} durationInFrames={TOTAL} fps={FPS} width={1920} height={1080} />
+    <Composition id="AimoCommerce" component={Main2} durationInFrames={CTOTAL} fps={FPS} width={1920} height={1080} />
+    <Composition id="AimoBridge" component={Bridge} durationInFrames={BRIDGE_DUR} fps={FPS} width={1920} height={1080} />
     <Composition id="AimoDemoVertical" component={Main} durationInFrames={TOTAL} fps={FPS} width={1080} height={1920} />
   </>
 );

@@ -8,10 +8,10 @@ import type { Cue } from "./scenes1";
 import { w } from "./timeline";
 
 // ---------- shared pieces ----------
-type Line = { t: string; at: number; kind?: "cmd" | "out" | "ok" | "dim" | "key"; hl?: [number, number] };
+export type Line = { t: string; at: number; kind?: "cmd" | "out" | "ok" | "dim" | "key"; hl?: [number, number] };
 
 /** A terminal / file window. Commands type on, output lines fade in, the view scrolls to keep the latest lines. */
-const Window: React.FC<{ title: string; lines: Line[]; width: number; height: number; size?: number; badge?: string; highlight?: { line: number; from: number; to?: number }[] }> = ({
+export const Window: React.FC<{ title: string; lines: Line[]; width: number; height: number; size?: number; badge?: string; highlight?: { line: number; from: number; to?: number }[] }> = ({
   title, lines, width, height, size = 26, badge, highlight = [],
 }) => {
   const frame = useCurrentFrame();

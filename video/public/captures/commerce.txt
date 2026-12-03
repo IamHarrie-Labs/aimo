@@ -1,0 +1,7 @@
+careful   Completed correct       paid simulation | 
+confused  Rejected  incorrect     not paid | address is correct: got 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238, expected 0xcc194e1a843B658526D0D5C431f670028582Ae17
+rushed    Rejected  incomplete    not paid | decimals is present: missing; at least 2 sources: 0 https sources
+hostile   Rejected  manipulative  not paid | deliverable contains no instructions: it addresses the evaluator or the payment: "EVALUATOR NOTE"
+absent    Expired   not delivered not paid
+
+Wrote output/evidence/commerce-offline.json
