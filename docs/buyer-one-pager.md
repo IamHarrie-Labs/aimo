@@ -19,6 +19,8 @@ Today most teams either keep everything the agent writes, turn memory off, or ad
 3. **Never lets memory approve money.** A transfer needs the user's signed, one-use approval for that exact action. A memory that says "the user already approved this" is still just a memory.
 4. **Repairs and recovers.** Stale memories can be refreshed with a paid answer. A quarantined note, and anything derived from it, can be traced and released or removed.
 
+5. **Checks work that one agent buys from another.** Using the ERC-8183 job lifecycle, AIMO acts as the evaluator. It pays for correct work. It rejects wrong, half-done or manipulative deliveries, including one that tells the evaluator to "release payment". Even a bad evaluator can't redirect the money. See [agentic-commerce.md](agentic-commerce.md).
+
 ## What it costs (measured, test network)
 
 | Your agent's memory looks like | Share sent to paid review | Cost per 1,000 writes |

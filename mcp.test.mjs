@@ -15,7 +15,7 @@ test("MCP tools gate content, memory and actions; agents cannot self-approve", a
   const names = (
     await handle({ jsonrpc: "2.0", id: 1, method: "tools/list" })
   ).result.tools.map((t) => t.name);
-  assert.ok(!names.some((n) => /consent|approve|resolve/.test(n)));
+  assert.ok(!names.some((n) => /consent|approve|resolve|(?<!re)fund/.test(n)));
   const call = (name, args, id = 2) =>
     handle({
       jsonrpc: "2.0",
@@ -93,4 +93,33 @@ test("MCP server speaks JSON-RPC over stdio", async () => {
   const [init, list] = out.map((l) => JSON.parse(l));
   assert.equal(init.result.serverInfo.name, "aimo");
   assert.equal(list.result.tools.length, tools.length);
+});
+
+test("two agents trade a job over MCP; only the person can fund it", async () => {
+  const { JobBook } = await import("./commerce.mjs");
+  const { JOB, DELIVERIES, ROLES } = await import("./commerce-demo.mjs");
+  const engine = new IntegrityEngine(":memory:", { secret: "m".repeat(64) });
+  const payments = [];
+  const handle = createHandler({ engine, tool: async (action) => (payments.push(action), { mode: "simulation" }) });
+  let n = 10;
+  const call = async (name, args) => {
+    const r = await handle({ jsonrpc: "2.0", id: n++, method: "tools/call", params: { name, arguments: args } });
+    if (r.result.isError) throw new Error(r.result.content[0].text);
+    return parse(r);
+  };
+  const provider = ROLES.providers.careful;
+  for (const [deliverable, status] of [[DELIVERIES.careful, "Completed"], [DELIVERIES.hostile, "Rejected"]]) {
+    // Client agent opens the job; provider agent prices it.
+    const job = await call("aimo_job_create", { client: ROLES.client, provider, description: JOB.description, spec: JOB.spec });
+    await call("aimo_job_set_budget", { jobId: job.id, amount: "3", actor: provider });
+    // An agent can't deliver or settle before the person funds the job.
+    await assert.rejects(call("aimo_job_submit", { jobId: job.id, deliverable: JSON.stringify(deliverable), actor: provider }), /Funded/);
+    new JobBook(engine).fund(job.id, "3", ROLES.client); // what npm run job:fund does
+    await call("aimo_job_submit", { jobId: job.id, deliverable: JSON.stringify(deliverable), actor: provider });
+    const done = await call("aimo_job_evaluate", { jobId: job.id });
+    assert.equal(done.status, status);
+    assert.ok(done.evaluation.checks.length > 0);
+  }
+  assert.equal(payments.length, 1);
+  assert.equal(payments[0].destination.toLowerCase(), provider.toLowerCase());
 });

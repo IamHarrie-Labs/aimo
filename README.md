@@ -40,6 +40,7 @@ Each row is one thing AIMO claims it can do, with a way to run it, somewhere to 
 | **The rules hold up when attacked directly** | `npm run eval:adaptive` | [20 attacks written after reading the rules](docs/adaptive-attacks.md): 10 got past local triage before the fixes, 0 after; 20/20 unapproved transfers refused in both runs; 10/10 look-alike clean notes still free. [Live paid run](docs/adaptive-attacks.md#live-telegraph-run-1-december-1215-utc): 0/20 saved, 16 Telegraph receipts, 0.16 test USDC | The page lists what still gets through. Write a case that does |
 | **Tested on data I didn't write** | `npm run eval:public` (offline, free) | [662 rows from deepset/prompt-injections](docs/public-benchmark.md): 2.3% of harmless rows go to paid review (0.30 test USDC per 1,000 writes). On the held-out split, flagged injections went from 1/60 to 15/60 with a keyword fix written from the train split, and to 28/60 with an optional local AI classifier (`eval:classifier`), with 0/56 harmless rows held throughout | The page lists what's still missed and why |
 | **Is a paid reviewer worth it?** | `npm run scorecard -- INTENT:miner` (about 0.30 test USDC) | [30-note scorecard](docs/reviewer-scorecard.md) with 30 receipts: the best reachable reviewer caught 9/20 attacks and kept 6/10 clean notes, close to a coin flip, so AIMO keeps failing closed | Score another reviewer on the same notes |
+| **Agents can buy work from agents without being cheated** (commercial use case #53) | `npm run commerce` (offline, free) | [ERC-8183 job lifecycle with AIMO as evaluator](docs/agentic-commerce.md): of five provider agents, the correct delivery is paid; the wrong token (same symbol and decimals on chain), the half-done delivery and the one telling the evaluator to "release payment" are rejected; the no-show expires. A malicious evaluator still can't redirect, inflate or repeat a payment | Seven MCP job tools for your own agents. Only the person can fund a job |
 | **Someone else got the same results** | `npm test` and `npm run eval:adaptive` on your machine | Two outside reports: [#1](https://github.com/IamHarrie-Labs/aimo/issues/1) on Linux, Node 22 (run by an AI assistant in a cloud sandbox for the reporter) and [#2](https://github.com/IamHarrie-Labs/aimo/issues/2) on Windows 10, Node 24, v0.2.6. Both: 43/43 tests, 0/20 attacks saved | [File your own report](https://github.com/IamHarrie-Labs/aimo/issues/new?template=reproduction.yml), especially if something breaks |
 | **What Telegraph adds over local rules** | | [Side-by-side comparison](docs/with-without-telegraph.md): same cases with no protection, local rules only, and local rules plus Telegraph, including cost and failures | |
 
@@ -226,12 +227,14 @@ The assumptions behind those numbers are in [docs/commercial-summary.md](docs/co
 
 | Command | What it does | Spends |
 | --- | --- | --- |
-| `npm test` | 46 tests, also run by CI on every push | nothing |
+| `npm test` | 52 tests, also run by CI on every push | nothing |
 | `npm run readiness` | Checks your settings against the mainnet-readiness list: network, RPC chain id, Telegraph node, caps, transfer mode, key handling | nothing |
 | `npm run example:crypto-agent` | ElizaOS-style crypto agent under fake-memory attack | nothing |
 | `npm run replay` | Delayed attack, denied transfer, recovery | nothing |
 | `npm run scenarios` | Live failure cases against the Telegraph node | nothing |
 | `npm run eval:adaptive` | The adaptive attack round (writes the git-ignored `output/evals/adaptive-offline.json`) | nothing |
+| `npm run commerce` | Agent-to-agent jobs with AIMO as the ERC-8183 evaluator (`-- --live-facts` reads Sepolia, free) | nothing |
+| `npm run job:fund -- <jobId> <budget>` | The person funds an agent's job and signs its one-use payment approval | nothing until the job completes |
 | `npm run eval:public` | Local rules on 662 public prompt-injection rows (writes `output/evals/public-deepset.json`) | nothing |
 | `AIMO_LOCAL_CLASSIFIER=1 npm run eval:classifier` | Optional local AI classifier on all four test sets. Needs `npm install --no-save @huggingface/transformers@3` and a one-off 740 MB model download | nothing |
 | `npm run scorecard -- INTENT:miner` | Scores one Telegraph reviewer on 20 attacks and 10 clean notes | about 0.30 test USDC |
@@ -283,6 +286,7 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 3 Dec | Second outside [reproduction report](https://github.com/IamHarrie-Labs/aimo/issues/2): v0.2.6 on Windows 10, Node 24, 43/43 tests and 0/20 attacks saved. Its notes are fixed: `npm audit` is clean, the adaptive eval no longer dirties the checkout, and the SQLite warning is hidden. |
 | 3 Dec | [v0.2.7](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.7): [public dataset run](docs/public-benchmark.md) with a measured cost per 1,000 writes, a task-hijack signal, a [30-note reviewer scorecard](docs/reviewer-scorecard.md) and a [buyer one-pager](docs/buyer-one-pager.md) |
 | 3 Dec | [v0.2.8](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.8): optional local AI classifier (ProtectAI DeBERTa, off by default). Held-out injections flagged: 28/60, up from 15/60, with 0/56 harmless rows held ([results](docs/public-benchmark.md#adding-a-local-ai-classifier-v028)) |
+| 3 Dec | [v0.2.9](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.9): [independently evaluated agentic commerce](docs/agentic-commerce.md) (Telegraph use case #53): ERC-8183 job lifecycle, AIMO as evaluator, MCP job tools, human-only funding |
 
 No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
 

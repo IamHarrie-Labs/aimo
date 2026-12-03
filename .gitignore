@@ -11,3 +11,4 @@ test-results/
 output/*.zip
 .vercel
 output/evals/*-offline.*
+output/evidence/*-offline.*

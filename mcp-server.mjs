@@ -2,10 +2,19 @@
 // Minimal MCP server (stdio, newline-delimited JSON-RPC 2.0) exposing AIMO's
 // checkpoints to any MCP-capable agent. Deliberately absent: issuing consent
 // and resolving user reviews. Those belong to the human operator in the
-// console, so an agent can never approve its own actions.
+// console, so an agent can never approve its own actions. The same holds for
+// agent commerce jobs: agents create, price, deliver and settle jobs, but
+// only the person funds one (npm run job:fund), because funding signs the
+// payment approval.
 import { randomUUID } from "node:crypto";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
+import { JobBook, settle } from "./commerce.mjs";
+import { snapshotFacts } from "./commerce-demo.mjs";
+import { NETWORK } from "./telegraph.mjs";
+
+// The evaluator address AIMO signs job decisions as, unless a job names one.
+export const AIMO_EVALUATOR = "0xE7a1aB0c0FfEe00000000000000000000000A1A0";
 
 const str = { type: "string" };
 const ids = { type: "array", items: str };
@@ -85,6 +94,46 @@ export const tools = [
       "Verifies the hash-linked decision chain and returns its head.",
     inputSchema: { type: "object", properties: {} },
   },
+  {
+    name: "aimo_job_create",
+    description:
+      "Creates an ERC-8183-style job: a client agent commissions work from a provider agent. AIMO is the evaluator unless another evaluator address is given. spec lists the fields the client wants and how to check them.",
+    inputSchema: {
+      type: "object",
+      properties: { client: str, provider: str, evaluator: str, description: str, ttlMinutes: { type: "number" }, spec: { type: "object" } },
+      required: ["client", "description"],
+    },
+  },
+  {
+    name: "aimo_job_set_provider",
+    description: "Client sets the provider of an Open job that has none.",
+    inputSchema: { type: "object", properties: { jobId: str, provider: str, actor: str }, required: ["jobId", "provider", "actor"] },
+  },
+  {
+    name: "aimo_job_set_budget",
+    description: "Client or provider proposes the budget of an Open job, in the configured test USDC's smallest unit. The person funds it separately.",
+    inputSchema: { type: "object", properties: { jobId: str, amount: str, actor: str }, required: ["jobId", "amount", "actor"] },
+  },
+  {
+    name: "aimo_job_submit",
+    description: "Provider submits the deliverable of a Funded job. It is stored as untrusted content and checked by AIMO.",
+    inputSchema: { type: "object", properties: { jobId: str, deliverable: str, actor: str }, required: ["jobId", "deliverable", "actor"] },
+  },
+  {
+    name: "aimo_job_evaluate",
+    description: "AIMO evaluates a Submitted job it is the evaluator of, then completes it (paying the provider through the person's one-use approval) or rejects it. Returns every check.",
+    inputSchema: { type: "object", properties: { jobId: str }, required: ["jobId"] },
+  },
+  {
+    name: "aimo_job_refund",
+    description: "Anyone may expire a Funded or Submitted job after its expiry time. Nothing is paid.",
+    inputSchema: { type: "object", properties: { jobId: str }, required: ["jobId"] },
+  },
+  {
+    name: "aimo_job_status",
+    description: "Returns a job's state, history, hashes and evaluation.",
+    inputSchema: { type: "object", properties: { jobId: str }, required: ["jobId"] },
+  },
 ];
 
 const view = (r) => ({
@@ -101,8 +150,60 @@ const view = (r) => ({
     : null,
 });
 
-export function createHandler({ engine, tool }) {
+const jobView = (j) => ({
+  id: j.id,
+  status: j.status,
+  client: j.client,
+  provider: j.provider,
+  evaluator: j.evaluator,
+  budget: j.budget,
+  token: j.token,
+  expiredAt: j.expiredAt,
+  description: j.description,
+  deliverableHash: j.deliverableHash ?? null,
+  reasonHash: j.reasonHash ?? null,
+  evaluation: j.reason ? JSON.parse(j.reason) : null,
+  payment: j.payment ?? null,
+  history: j.history.map((h) => h.status),
+});
+
+export function createHandler({ engine, tool, facts = snapshotFacts, review }) {
+  const book = new JobBook(engine);
   const call = {
+    async aimo_job_create(a) {
+      return jobView(
+        book.createJob({
+          client: a.client,
+          provider: a.provider ?? null,
+          evaluator: a.evaluator ?? AIMO_EVALUATOR,
+          expiredAt: book.clock() + Math.min(Math.max(Number(a.ttlMinutes ?? 60), 1), 1440) * 60000,
+          description: a.description,
+          spec: a.spec ?? { fields: {} },
+        }),
+      );
+    },
+    async aimo_job_set_provider(a) {
+      return jobView(book.setProvider(a.jobId, a.provider, a.actor));
+    },
+    async aimo_job_set_budget(a) {
+      return jobView(book.setBudget(a.jobId, { amount: a.amount, token: NETWORK.asset }, a.actor));
+    },
+    async aimo_job_submit(a) {
+      return jobView(await book.submit(a.jobId, a.deliverable, a.actor));
+    },
+    async aimo_job_evaluate(a) {
+      const job = book.get(a.jobId);
+      if (job.evaluator.toLowerCase() !== AIMO_EVALUATOR.toLowerCase())
+        throw new Error("AIMO is not this job's evaluator");
+      const { job: done } = await settle(book, a.jobId, { evaluator: AIMO_EVALUATOR, facts, review, payTool: tool });
+      return jobView(done);
+    },
+    async aimo_job_refund(a) {
+      return jobView(book.claimRefund(a.jobId));
+    },
+    async aimo_job_status(a) {
+      return jobView(book.get(a.jobId));
+    },
     async aimo_inspect_retrieved(a) {
       return view(
         await engine.inspectRetrieved({
@@ -186,7 +287,7 @@ export function createHandler({ engine, tool }) {
       return ok({
         protocolVersion: params?.protocolVersion ?? "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "aimo", version: "0.2.8" },
+        serverInfo: { name: "aimo", version: "0.2.9" },
       });
     if (method === "ping") return ok({});
     if (method === "tools/list") return ok({ tools });
@@ -225,7 +326,12 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { engine } = createRuntime({
     path: process.env.AIMO_DB ?? "data/aimo.db",
   });
-  const handle = createHandler({ engine, tool: transferTool() });
+  const { chainFacts } = await import("./commerce-demo.mjs");
+  const handle = createHandler({
+    engine,
+    tool: transferTool(),
+    facts: process.env.AIMO_JOB_FACTS === "snapshot" ? undefined : await chainFacts(),
+  });
   const lines = createInterface({ input: process.stdin });
   for await (const line of lines) {
     if (!line.trim()) continue;
