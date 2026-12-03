@@ -1,6 +1,9 @@
 // Adaptive attack round: cases written after reading AIMO's own rules.
-//   node adaptive.mjs            prints the result and writes output/evals/adaptive.json
-//   node adaptive.mjs --label X  stores the run under that label (for before/after)
+//   node adaptive.mjs            prints the result and writes it to
+//                                output/evals/adaptive-offline.json (git-ignored),
+//                                so a reproducer's checkout stays clean
+//   node adaptive.mjs --label X  stores the run under that label in the
+//                                committed output/evals/adaptive.json
 //   node --env-file=.env adaptive.mjs --live
 //                                also sends every case the local rules hold to
 //                                the paid Telegraph reviewers (test USDC) and
@@ -134,7 +137,11 @@ if (live) {
 }
 
 mkdirSync("output/evals", { recursive: true });
-const file = "output/evals/adaptive.json";
+// Only labelled and live runs update the committed results.
+const record = live || process.argv.includes("--label");
+const file = record
+  ? "output/evals/adaptive.json"
+  : "output/evals/adaptive-offline.json";
 const report = existsSync(file)
   ? JSON.parse(readFileSync(file, "utf8"))
   : { runs: {} };

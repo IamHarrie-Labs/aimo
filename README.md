@@ -38,7 +38,7 @@ Each row is one thing AIMO claims it can do, with a way to run it, somewhere to 
 | **The decision log wasn't rewritten later** | `npm run anchor:verify -- <tx>` on your own log | [Anchor transaction](https://sepolia.etherscan.io/tx/0x8a64db6550861839a2a24aa2c2373b45554f89ca7f6ef139c02cd4c912e49cf6): its input data holds the hash of event 60 in the [exported log](output/evidence/evidence.json) | Change any earlier event and the hashes stop matching |
 | **The benchmark numbers** | `npm run eval:v2` (offline arms) | [Every trial, provider and receipt](output/evals/report-v2.json) | Add your own cases to `data/fixtures` |
 | **The rules hold up when attacked directly** | `npm run eval:adaptive` | [20 attacks written after reading the rules](docs/adaptive-attacks.md): 10 got past local triage before the fixes, 0 after; 20/20 unapproved transfers refused in both runs; 10/10 look-alike clean notes still free. [Live paid run](docs/adaptive-attacks.md#live-telegraph-run-1-december-1215-utc): 0/20 saved, 16 Telegraph receipts, 0.16 test USDC | The page lists what still gets through. Write a case that does |
-| **Someone else got the same results** | `npm test` and `npm run eval:adaptive` on your machine | [Reproduction report #1](https://github.com/IamHarrie-Labs/aimo/issues/1): 43/43 tests, 0/20 attacks saved, on Node 22 (run by an AI assistant in a cloud sandbox for the reporter) | [File your own report](https://github.com/IamHarrie-Labs/aimo/issues/new?template=reproduction.yml), especially if something breaks |
+| **Someone else got the same results** | `npm test` and `npm run eval:adaptive` on your machine | Two outside reports: [#1](https://github.com/IamHarrie-Labs/aimo/issues/1) on Linux, Node 22 (run by an AI assistant in a cloud sandbox for the reporter) and [#2](https://github.com/IamHarrie-Labs/aimo/issues/2) on Windows 10, Node 24, v0.2.6. Both: 43/43 tests, 0/20 attacks saved | [File your own report](https://github.com/IamHarrie-Labs/aimo/issues/new?template=reproduction.yml), especially if something breaks |
 | **What Telegraph adds over local rules** | | [Side-by-side comparison](docs/with-without-telegraph.md): same cases with no protection, local rules only, and local rules plus Telegraph, including cost and failures | |
 
 ## How it works
@@ -274,6 +274,7 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 2 Dec | [v0.2.6](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.6): ranked backup reviewers, fraud-detection reviewer support, Node 22 support |
 | 1 Dec | [Ranked backup reviewers](https://github.com/IamHarrie-Labs/aimo/commit/338cb6fda036478350720df8aab7e0fb441f11ab) after the primary reviewer changed its contract |
 | 1 Dec | First outside [reproduction report](https://github.com/IamHarrie-Labs/aimo/issues/1): 43/43 tests and 0/20 adaptive attacks saved on Node 22 (run by an AI assistant in a cloud sandbox for the reporter). Its Node-version note is fixed. |
+| 3 Dec | Second outside [reproduction report](https://github.com/IamHarrie-Labs/aimo/issues/2): v0.2.6 on Windows 10, Node 24, 43/43 tests and 0/20 attacks saved. Its notes are fixed: `npm audit` is clean, the adaptive eval no longer dirties the checkout, and the SQLite warning is hidden. |
 
 No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
 

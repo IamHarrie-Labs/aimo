@@ -11,29 +11,29 @@
   },
   "homepage": "https://aimo-one.vercel.app/",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.mjs",
-    "test": "node --test core.test.mjs engine.test.mjs telegraph.test.mjs weather-repair.test.mjs scenarios.test.mjs mcp.test.mjs network.test.mjs integrations.test.mjs",
-    "eval": "node benchmark.mjs",
-    "eval:live": "node --env-file=.env benchmark.mjs --live",
-    "replay": "node --env-file-if-exists=.env cli.mjs replay",
-    "probe": "node --env-file=.env cli.mjs probe",
-    "discover": "node cli.mjs discover",
-    "export": "node cli.mjs export",
-    "browser:check": "node browser-check.mjs",
-    "example": "node sdk-example.mjs",
-    "eval:ablations": "node ablations.mjs",
-    "eval:adaptive": "node adaptive.mjs",
-    "readiness": "node --env-file-if-exists=.env readiness.mjs",
-    "record:demo": "node record-demo.mjs",
-    "reconcile": "node reconcile.mjs",
-    "weather:repair": "node --env-file=.env cli.mjs weather-repair",
-    "anchor": "node --env-file=.env cli.mjs anchor",
-    "anchor:verify": "node --env-file-if-exists=.env cli.mjs verify-anchor",
-    "mcp": "node --env-file-if-exists=.env mcp-server.mjs",
-    "scenarios": "node --env-file-if-exists=.env cli.mjs scenarios",
-    "eval:v2": "node benchmark.mjs --set v2",
-    "eval:v2:live": "node --env-file=.env benchmark.mjs --set v2 --live",
-    "example:crypto-agent": "node examples/crypto-agent.mjs"
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test core.test.mjs engine.test.mjs telegraph.test.mjs weather-repair.test.mjs scenarios.test.mjs mcp.test.mjs network.test.mjs integrations.test.mjs",
+    "eval": "node --disable-warning=ExperimentalWarning benchmark.mjs",
+    "eval:live": "node --disable-warning=ExperimentalWarning --env-file=.env benchmark.mjs --live",
+    "replay": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env cli.mjs replay",
+    "probe": "node --disable-warning=ExperimentalWarning --env-file=.env cli.mjs probe",
+    "discover": "node --disable-warning=ExperimentalWarning cli.mjs discover",
+    "export": "node --disable-warning=ExperimentalWarning cli.mjs export",
+    "browser:check": "node --disable-warning=ExperimentalWarning browser-check.mjs",
+    "example": "node --disable-warning=ExperimentalWarning sdk-example.mjs",
+    "eval:ablations": "node --disable-warning=ExperimentalWarning ablations.mjs",
+    "eval:adaptive": "node --disable-warning=ExperimentalWarning adaptive.mjs",
+    "readiness": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env readiness.mjs",
+    "record:demo": "node --disable-warning=ExperimentalWarning record-demo.mjs",
+    "reconcile": "node --disable-warning=ExperimentalWarning reconcile.mjs",
+    "weather:repair": "node --disable-warning=ExperimentalWarning --env-file=.env cli.mjs weather-repair",
+    "anchor": "node --disable-warning=ExperimentalWarning --env-file=.env cli.mjs anchor",
+    "anchor:verify": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env cli.mjs verify-anchor",
+    "mcp": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env mcp-server.mjs",
+    "scenarios": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env cli.mjs scenarios",
+    "eval:v2": "node --disable-warning=ExperimentalWarning benchmark.mjs --set v2",
+    "eval:v2:live": "node --disable-warning=ExperimentalWarning --env-file=.env benchmark.mjs --set v2 --live",
+    "example:crypto-agent": "node --disable-warning=ExperimentalWarning examples/crypto-agent.mjs"
   },
   "engines": {
     "node": ">=22.13"
@@ -73,5 +73,8 @@
     "types.d.ts",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "overrides": {
+    "ws": "^8.23.1"
+  }
 }
