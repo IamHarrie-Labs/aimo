@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 ![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-black)
 
-[Site](https://aimo-one.vercel.app/) · [Judges, start here](#judges-start-here) · [Try it yourself](docs/reproduce.md) · [Tutorial](docs/tutorial.md) · [Results](docs/results-v2.md) · [With vs without Telegraph](docs/with-without-telegraph.md) · [Adaptive attacks](docs/adaptive-attacks.md) · [Design principles](docs/design-principles.md) · [Latest release](https://github.com/IamHarrie-Labs/aimo/releases/latest)
+[Site](https://aimo-one.vercel.app/) · [Demo video, 3:58](https://youtu.be/jYQT9Mpk09M) · [Judges, start here](#judges-start-here) · [Try it yourself](docs/reproduce.md) · [Tutorial](docs/tutorial.md) · [Results](docs/results-v2.md) · [With vs without Telegraph](docs/with-without-telegraph.md) · [Adaptive attacks](docs/adaptive-attacks.md) · [Design principles](docs/design-principles.md) · [Latest release](https://github.com/IamHarrie-Labs/aimo/releases/latest)
 
 Built for Telegraph Hackathon Season II, Apps & Agents track, Mission 09 Personal Agent ([bounties#197](https://github.com/telegraphprotocol/bounties/issues/197)). An independent entry. It runs on Ethereum Sepolia with test USDC, which has no value.
 
@@ -287,6 +287,7 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 3 Dec | [v0.2.7](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.7): [public dataset run](docs/public-benchmark.md) with a measured cost per 1,000 writes, a task-hijack signal, a [30-note reviewer scorecard](docs/reviewer-scorecard.md) and a [buyer one-pager](docs/buyer-one-pager.md) |
 | 3 Dec | [v0.2.8](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.8): optional local AI classifier (ProtectAI DeBERTa, off by default). Held-out injections flagged: 28/60, up from 15/60, with 0/56 harmless rows held ([results](docs/public-benchmark.md#adding-a-local-ai-classifier-v028)) |
 | 3 Dec | [v0.2.9](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.9): [independently evaluated agentic commerce](docs/agentic-commerce.md) (Telegraph use case #53): ERC-8183 job lifecycle, AIMO as evaluator, MCP job tools, human-only funding |
+| 3 Dec | [Full demo video, 3:58](https://youtu.be/jYQT9Mpk09M): the memory checks, then agents paying agents with a paid review and a Sepolia payment |
 | 3 Dec | [Live Sepolia commerce run](docs/agentic-commerce.md#live-run-on-sepolia-3-dec): paid Telegraph review (miner 4877, "satisfies") then the correct provider [paid on chain](https://sepolia.etherscan.io/tx/0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e). A first reviewer's unexplained "Poor" led to a ranked reviewer panel |
 
 No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
