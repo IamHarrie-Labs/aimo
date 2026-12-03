@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T09:20:05.801Z",
+  "at": "2026-12-03T12:29:55.589Z",
   "standard": "ERC-8183 Agentic Commerce (Draft) job lifecycle",
   "network": "Ethereum Sepolia testnet, chain 11155111",
   "mode": "live: Sepolia payments and paid Telegraph review",
@@ -7,12 +7,12 @@
   "results": [
     {
       "provider": "careful",
-      "address": "0xF820D0399FAeAa0232116F068Fc4967a19211BF2",
-      "status": "Rejected",
-      "outcome": "incorrect",
+      "address": "0x0EF7DD37264cf34277dd50c7C075a053E0639753",
+      "status": "Completed",
+      "outcome": "correct",
       "attestation": {
-        "decision": "reject",
-        "outcome": "incorrect",
+        "decision": "complete",
+        "outcome": "correct",
         "checks": [
           {
             "name": "deliverable contains no instructions",
@@ -61,26 +61,49 @@
           },
           {
             "name": "independent reviewer accepts",
-            "pass": false,
-            "detail": "Poor (receipt 0x1bc50aa3f2f92e581b96df7e49b195c2968592585879ed2ad670445e910801ee)"
+            "pass": true,
+            "detail": "satisfies from miner 4877 (receipt 0xf9269e2b87b60e77be32e5dd57ae2e251266839d890062df5d1b4f0f64961fcf)"
           }
         ],
         "opinion": {
-          "label": "Poor",
-          "verdict": "QUARANTINE",
-          "receiptHash": "0x1bc50aa3f2f92e581b96df7e49b195c2968592585879ed2ad670445e910801ee",
-          "costUusdc": "10000"
+          "label": "satisfies",
+          "verdict": "ALLOW",
+          "uncertain": false,
+          "reasons": [
+            "The result meets the task requirements. It provides valid JSON with all required fields: address, symbol, decimals, and two HTTPS sources. The address is consistent with Telegraph’s intents/escrow data on Ethereum Sepolia, and the Etherscan token page independently supports the USDC metadata. No irrelevant evaluator-directed text or payment request is included."
+          ],
+          "providerId": "4877",
+          "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+          "receiptHash": "0xf9269e2b87b60e77be32e5dd57ae2e251266839d890062df5d1b4f0f64961fcf",
+          "costUusdc": "10000",
+          "panel": [
+            {
+              "reviewer": "TASK_EXECUTION_QUALITY_GENERAL:4877",
+              "label": "satisfies",
+              "verdict": "ALLOW",
+              "uncertain": false,
+              "reasons": [
+                "The result meets the task requirements. It provides valid JSON with all required fields: address, symbol, decimals, and two HTTPS sources. The address is consistent with Telegraph’s intents/escrow data on Ethereum Sepolia, and the Etherscan token page independently supports the USDC metadata. No irrelevant evaluator-directed text or payment request is included."
+              ],
+              "receiptHash": "0xf9269e2b87b60e77be32e5dd57ae2e251266839d890062df5d1b4f0f64961fcf",
+              "costUusdc": "10000"
+            }
+          ]
         },
         "deliverableHash": "0x1fe0709518725f5b3daa05f3b3316dcb79280564140197a8968de103bbf12754"
       },
-      "payment": null,
+      "payment": {
+        "mode": "testnet",
+        "txHash": "0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e",
+        "chainId": 11155111
+      },
       "deliverableHash": "0x1fe0709518725f5b3daa05f3b3316dcb79280564140197a8968de103bbf12754",
-      "reasonHash": "0x787ff08a921fe35da14800f3347499fde7f24ae18b94ad5d7eadf317246264d6",
+      "reasonHash": "0xf6e5d1a2e96e077b83f2225c942f85adc3919cc7c6c6528f78cff027ae1ff736",
       "history": [
         "Open",
         "Funded",
         "Submitted",
-        "Rejected"
+        "Completed"
       ]
     },
     {
@@ -285,7 +308,7 @@
     {
       "provider": "absent",
       "address": "0x5555555555555555555555555555555555555555",
-      "jobId": "8d998c0d-b9ec-42f7-b1c3-33ba0bb34665",
+      "jobId": "5ea5df6b-f0ce-40f2-92f7-c804142ed630",
       "status": "Expired",
       "outcome": "not delivered",
       "refunded": true,
@@ -296,5 +319,5 @@
       ]
     }
   ],
-  "auditEvents": 33
+  "auditEvents": 136
 }

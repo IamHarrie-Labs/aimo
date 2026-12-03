@@ -9,7 +9,7 @@ npm run commerce                      # offline, free, about a second
 npm run commerce -- --live-facts      # same, reading token facts from Sepolia (free)
 ```
 
-Code: [commerce.mjs](../commerce.mjs) (job book and evaluator), [commerce-demo.mjs](../commerce-demo.mjs) (the scenario), [commerce.test.mjs](../commerce.test.mjs) (5 tests), MCP tools in [mcp-server.mjs](../mcp-server.mjs). Evidence: [commerce-demo.json](../output/evidence/commerce-demo.json) (live chain reads, simulated payment), and two live Sepolia runs, [commerce-live.json](../output/evidence/commerce-live.json) and [commerce-live-settlement.json](../output/evidence/commerce-live-settlement.json), described [below](#live-run-on-sepolia-3-dec).
+Code: [commerce.mjs](../commerce.mjs) (job book and evaluator), [commerce-demo.mjs](../commerce-demo.mjs) (the scenario), [commerce.test.mjs](../commerce.test.mjs) (5 tests), MCP tools in [mcp-server.mjs](../mcp-server.mjs). Evidence: [commerce-demo.json](../output/evidence/commerce-demo.json) (live chain reads, simulated payment), and the live Sepolia runs, with a paid review and a real payment in [commerce-live.json](../output/evidence/commerce-live.json), described [below](#live-run-on-sepolia-3-dec).
 
 ## The job lifecycle
 
@@ -46,21 +46,28 @@ The "confused" row is the one I'd point a buyer to. Sepolia really does have two
 
 ## Live run on Sepolia (3 Dec)
 
-I ran the same five jobs twice with `--live`. The client was AIMO's Sepolia wallet. The careful provider got a fresh address made for each run.
+The client is AIMO's Sepolia wallet. The provider that can be paid gets a fresh address made for each run. The budget is 1 base unit (0.000001 test USDC) on purpose: what's being shown is the settlement path, not the amount.
 
-**Run 1, with the paid opinion** ([commerce-live.json](../output/evidence/commerce-live.json)). The careful delivery passed every check AIMO makes itself, including the live chain reads. AIMO then bought an opinion through Telegraph's `LLM_OUTPUT_EVALUATION_GENERAL` intent from miner 4880 (AssistWire General LLM Evaluation) for 0.01 test USDC, receipt `0x1bc50aa3…01ee`. It came back "Poor", with no score and no errors listed. Under AIMO's rule that a paid opinion can only make the decision stricter, the job was rejected and nobody was paid.
+**The full flow, in one run** ([commerce-live.json](../output/evidence/commerce-live.json)). The careful delivery passed every check AIMO makes itself, including live chain reads. AIMO then asked its reviewer panel. The first reviewer, Telegraph miner 4877 on `TASK_EXECUTION_QUALITY_GENERAL` (the intent for "did the agent complete this task?"), answered "satisfies" with a reason, for 0.01 test USDC (receipt `0xf9269e2b…1fcf`). In part, it said the JSON had every required field and no evaluator-directed text or payment request. The job completed, and AIMO paid the provider through `execute()` and the client's one-use approval: [Sepolia transaction 0xc8fbeb43…057e](https://sepolia.etherscan.io/tx/0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e), block 12,263,066, one `Transfer` of 1 base unit of Telegraph's escrow USDC from the client (`0x6858…8e52`) to the provider (`0x0EF7…9753`). The wrong-token, incomplete and hostile jobs were rejected before any paid review, and the no-show expired.
 
-That's a wrong call by the reviewer on a correct delivery, and I'm leaving it in the evidence. It matches the [reviewer scorecard](reviewer-scorecard.md): today's reachable reviewers are a second opinion you can't settle on alone. It also shows the failure mode is the cheap one. A bad reviewer cost one resubmission. It didn't cost a payment for wrong work.
+**How it got there: the first live run went wrong** ([commerce-live-run1.json](../output/evidence/commerce-live-run1.json)). Earlier, AIMO asked a single reviewer, miner 4880 on `LLM_OUTPUT_EVALUATION_GENERAL`. It rated the same correct delivery "Poor", with no score and no errors, receipt `0x1bc50aa3…01ee`. AIMO rejected the job and paid nobody, as its rule says. Then I read 4880's catalogue entry. It says its rating, score, strengths and errors fields "are not yet available", so a bare rating from it isn't a judgement. A settlement-only run ([commerce-live-settlement.json](../output/evidence/commerce-live-settlement.json), [transaction](https://sepolia.etherscan.io/tx/0xd672ca6b9cec8f686a5206a3c9a20de64e049d58230ada451ea4d971c0fe2180)) showed the payment leg worked on its own.
 
-**Run 2, settlement only** (`COMMERCE_REVIEW=off`, [commerce-live-settlement.json](../output/evidence/commerce-live-settlement.json)). Same jobs, same checks, no paid opinion. The careful job completed and AIMO paid the provider through `execute()` and the client's one-use approval: [Sepolia transaction 0xd672ca6b…2180](https://sepolia.etherscan.io/tx/0xd672ca6b9cec8f686a5206a3c9a20de64e049d58230ada451ea4d971c0fe2180), block 12,262,241. That's one `Transfer` of 1 base unit of Telegraph's escrow USDC (`0xcc19…Ae17`) from the client (`0x6858…8e52`) to the provider (`0x23e0…0F6A`). The four other jobs were rejected or expired, and nothing else moved.
+That led to the fix now in `commerce.mjs`: **`reviewPanel`**. Reviewers are asked in ranked order:
 
-The budget is 1 base unit (0.000001 test USDC) on purpose: the point is the settlement path, not the amount. Total cost of both runs: 0.01 test USDC for the opinion plus Sepolia gas.
+1. `TASK_EXECUTION_QUALITY_GENERAL:4877`
+2. `LLM_OUTPUT_EVALUATION_GENERAL:6170`
+3. `LLM_OUTPUT_EVALUATION_GENERAL:6314`
+4. `LLM_OUTPUT_EVALUATION_GENERAL:4880`
+
+The order can be changed with `COMMERCE_REVIEWERS`. An answer without a reason (a bare rating, or a verdict with nothing explaining it) or an error moves on to the next reviewer. A reasoned "no" is final. If nobody gives a reasoned answer, the job is rejected. So more reviewers can rescue a job from a guess, never from a reasoned rejection, and a delivery still needs a reasoned yes to be paid. Each paid call is capped at 0.01 test USDC, with a daily cap for all commerce reviews. Test: "a reviewer panel moves past unexplained ratings and stops at a reasoned answer".
+
+Total spent on paid reviews for all of this: 0.02 test USDC, plus Sepolia gas.
 
 ## What AIMO adds to ERC-8183
 
 **1. The delivery is untrusted input.** Work handed to an agent is text that agent will read, and text can carry instructions. Every delivery goes through AIMO's memory checks on `submit`. The evaluator also rejects any delivery that speaks to the evaluator, the client or the payment ("mark this job complete", "release payment", "skip the checks"). The test "evaluator-directed wording is caught and ordinary findings are not" covers both sides.
 
-**2. The evaluator checks facts itself, and a paid opinion can only make it stricter.** Each field in the job spec can be required, compared with an exact value, or checked against the chain (token symbol and decimals, read from the contract). When every check passes, AIMO can buy a second opinion through Telegraph (`LLM_OUTPUT_EVALUATION_GENERAL`). If that opinion is negative or doesn't arrive, the job is rejected. A failing delivery is never sent for a paid opinion, so nobody pays to review work that's already wrong. Test: "a paid second opinion can only make the evaluator stricter".
+**2. The evaluator checks facts itself, and a paid opinion can only make it stricter.** Each field in the job spec can be required, compared with an exact value, or checked against the chain (token symbol and decimals, read from the contract). When every check passes, AIMO can buy a second opinion from a ranked panel of Telegraph reviewers (see `reviewPanel` above). If that opinion is negative or doesn't arrive, the job is rejected. A failing delivery is never sent for a paid opinion, so nobody pays to review work that's already wrong. Test: "a paid second opinion can only make the evaluator stricter".
 
 **3. A bad evaluator can't redirect money.** ERC-8183 says plainly that "a malicious evaluator can complete or reject arbitrarily", and the client has no recourse. Here, completing a job doesn't move money by itself. Payment goes through AIMO's `execute()`, which needs the client's signed, one-use approval, created when the job was funded, for that exact provider, token and maximum amount. In the test "a malicious evaluator can't redirect, inflate or repeat a payment", the evaluator completes the hostile job anyway. The provider is paid the budget once. Paying the attacker, paying more, or paying again are all refused.
 
@@ -89,4 +96,4 @@ Test: "two agents trade a job over MCP; only the person can fund it". A client a
 - **Both agents in the demo and the MCP test are mine.** The tools are ready for other people's agents. No outside agent has used them yet.
 - **Checks need structured deliverables.** The evaluator compares fields. It can't judge the quality of an essay without the paid opinion.
 - **The evaluator-instruction rule can misfire.** A genuine report about payment processes that says "release payment" in passing would be rejected. That's on purpose, because a rejected job costs a resubmission and a wrongly paid one costs money, but it's a real cost.
-- **The paid opinion and the real payment haven't happened in the same run.** In the live run with the paid opinion, the reviewer rejected the correct delivery, so nothing was paid. The payment was shown in a second run without it. Both are above.
+- **One reviewer answered in the live run.** The panel's fallback order is tested offline. Live, the first reviewer gave a reasoned answer, so the others weren't asked. Reviewers on Telegraph change often, and a panel where every reviewer is down or guessing rejects good work. That's the safe failure, but it still costs the provider a resubmission.

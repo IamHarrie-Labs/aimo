@@ -12,7 +12,8 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { IntegrityEngine } from "./engine.mjs";
-import { JobBook, settle } from "./commerce.mjs";
+import { JobBook, settle, reviewPanel } from "./commerce.mjs";
+import { parseProviders } from "./reviewer.mjs";
 import { NETWORK, TelegraphClient } from "./telegraph.mjs";
 import { transferTool } from "./wallet.mjs";
 
@@ -55,6 +56,9 @@ export async function chainFacts() {
     }
   };
 }
+
+export const COMMERCE_REVIEWERS =
+  "TASK_EXECUTION_QUALITY_GENERAL:4877,LLM_OUTPUT_EVALUATION_GENERAL:6170,LLM_OUTPUT_EVALUATION_GENERAL:6314,LLM_OUTPUT_EVALUATION_GENERAL:4880";
 
 export const ROLES = {
   client: "0x7a3E11c1D2b6E3f5cE5d0A6f8c1b2D3e4F5a6B7c", // treasury agent
@@ -158,13 +162,22 @@ if (process.argv[1]?.endsWith("commerce-demo.mjs")) {
   // (gas only), to show the payment leg on its own.
   const paidReview = live && process.env.COMMERCE_REVIEW !== "off";
   if (paidReview) {
-    const tc = new TelegraphClient(new DatabaseSync("data/commerce-review.db"), {
-      ...process.env,
-      TELEGRAPH_INTENT: "LLM_OUTPUT_EVALUATION_GENERAL",
-      TELEGRAPH_MINER_ID: process.env.COMMERCE_MINER_ID ?? "4880",
-      DAILY_REVIEW_UUSDC: process.env.COMMERCE_DAILY_UUSDC ?? "100000",
-    });
-    review = ({ task, output }) => tc.assess({ content: output, task, purpose: "deliverable" });
+    // Ranked reviewers, first the intent built for "did the agent do the
+    // task?", then output evaluators. Each paid call is capped at 0.01 test
+    // USDC and the day's commerce reviews at COMMERCE_DAILY_UUSDC.
+    const db = new DatabaseSync("data/commerce-review.db");
+    review = reviewPanel(
+      parseProviders(process.env.COMMERCE_REVIEWERS ?? COMMERCE_REVIEWERS, "LLM_OUTPUT_EVALUATION_GENERAL").map(({ intent, miner }) => {
+        const tc = new TelegraphClient(db, {
+          ...process.env,
+          TELEGRAPH_INTENT: intent,
+          TELEGRAPH_MINER_ID: miner,
+          MAX_REVIEW_UUSDC: process.env.COMMERCE_MAX_REVIEW_UUSDC ?? "10000",
+          DAILY_REVIEW_UUSDC: process.env.COMMERCE_DAILY_UUSDC ?? "30000",
+        });
+        return { name: intent + ":" + miner, review: ({ task, output }) => tc.assess({ content: output, task, purpose: "deliverable" }) };
+      }),
+    );
   }
   // Live: the client is the configured Sepolia wallet, and the provider that
   // can be paid gets a fresh address made for this run (its key is not

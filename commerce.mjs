@@ -293,7 +293,7 @@ export async function evaluateDeliverable(job, { facts, review } = {}) {
   if (review && checks.every((c) => c.pass)) {
     try {
       opinion = await review({ task: job.description, output: job.deliverable });
-      add("independent reviewer accepts", opinion.verdict === "ALLOW", `${opinion.label ?? opinion.verdict}${opinion.receiptHash ? ` (receipt ${opinion.receiptHash})` : ""}`);
+      add("independent reviewer accepts", opinion.verdict === "ALLOW" && !opinion.uncertain, `${opinion.label ?? opinion.verdict}${opinion.providerId ? ` from miner ${opinion.providerId}` : ""}${opinion.receiptHash ? ` (receipt ${opinion.receiptHash})` : ""}`);
     } catch (error) {
       add("independent reviewer accepts", false, `no answer: ${error.message}`);
     }
@@ -311,8 +311,31 @@ export async function evaluateDeliverable(job, { facts, review } = {}) {
     decision: failed.length === 0 ? "complete" : "reject",
     outcome,
     checks,
-    opinion: opinion && { label: opinion.label, verdict: opinion.verdict, receiptHash: opinion.receiptHash, costUusdc: opinion.costUusdc },
+    opinion: opinion && { label: opinion.label, verdict: opinion.verdict, uncertain: opinion.uncertain ?? false, reasons: opinion.reasons, providerId: opinion.providerId, intent: opinion.intent, receiptHash: opinion.receiptHash, costUusdc: opinion.costUusdc, panel: opinion.panel },
     deliverableHash: job.deliverableHash,
+  };
+}
+
+// Asks ranked reviewers in turn and stops at the first answer that gives a
+// reason. An answer without one (a bare rating, a missing verdict) or an
+// error moves on to the next reviewer. A confident "no" is final. If nobody
+// gives a confident answer, the opinion is negative, so the job is rejected:
+// asking more reviewers can rescue a job from a guess, never from a
+// reasoned rejection. Every attempt is kept in `panel`.
+export function reviewPanel(reviewers) {
+  if (!reviewers.length) throw new Error("No reviewers configured");
+  return async (input) => {
+    const panel = [];
+    for (const { name, review } of reviewers) {
+      try {
+        const answer = await review(input);
+        panel.push({ reviewer: name, label: answer.label, verdict: answer.verdict, uncertain: Boolean(answer.uncertain), reasons: answer.reasons, receiptHash: answer.receiptHash, costUusdc: answer.costUusdc });
+        if (!answer.uncertain) return { ...answer, panel };
+      } catch (error) {
+        panel.push({ reviewer: name, error: error.message });
+      }
+    }
+    return { verdict: "QUARANTINE", uncertain: true, label: "no reviewer gave a reasoned answer", reasons: [], panel };
   };
 }
 

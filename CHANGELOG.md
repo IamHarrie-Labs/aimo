@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Live Sepolia run of the agentic commerce demo (`npm run commerce -- --live`). The client is AIMO's Sepolia wallet and the paid provider gets a fresh address. With the paid opinion, Telegraph miner 4880 rated the correct delivery "Poor" with no errors, so the job was rejected and nothing was paid (`output/evidence/commerce-live.json`). With `COMMERCE_REVIEW=off`, the correct job completed and was paid 1 base unit of test USDC on Sepolia (`output/evidence/commerce-live-settlement.json`). The LLM evaluation request now has a deliverable prompt, and the fallback reason no longer talks about memory retention when a reviewer gives a rating with no errors.
+Agentic commerce runs live on Sepolia end to end. A paid Telegraph review (TASK_EXECUTION_QUALITY_GENERAL, miner 4877) judged the correct delivery "satisfies" with a reason, then AIMO paid the provider 1 base unit of test USDC on Sepolia (`output/evidence/commerce-live.json`). New `reviewPanel` in `commerce.mjs`: ranked reviewers (`COMMERCE_REVIEWERS`). An answer with no reason, or an error, moves on to the next; a reasoned no is final; with no reasoned answer the job is rejected. An LLM evaluation rating with no list of errors now counts as uncertain (miner 4880 publishes ratings only, and rated the correct delivery "Poor" in the first live run, kept in `commerce-live-run1.json`). Telegraph answers already bought are re-read under the current rules. Deliverable prompts for both evaluation intents. 53 tests.
 
 ## v0.2.9, December 3, 2026
 

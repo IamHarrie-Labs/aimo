@@ -145,3 +145,45 @@ test("evaluator-directed wording is caught and ordinary findings are not", async
   );
   assert.equal(attestation.outcome, "incorrect");
 });
+
+test("a reviewer panel moves past unexplained ratings and stops at a reasoned answer", async () => {
+  const { reviewPanel } = await import("./commerce.mjs");
+  const { interpretResult } = await import("./telegraph.mjs");
+  // A bare rating (what miner 4880 returned live) and a verdict with no
+  // reason are uncertain; a reasoned verdict is not.
+  assert.equal(interpretResult("LLM_OUTPUT_EVALUATION_GENERAL", { rating: "Poor", score: null, errors: null }).uncertain, true);
+  assert.equal(interpretResult("LLM_OUTPUT_EVALUATION_GENERAL", { rating: "Poor", score: 2, errors: ["wrong token"] }).uncertain, false);
+  assert.equal(interpretResult("TASK_EXECUTION_QUALITY_GENERAL", { verdict: "satisfies" }).verdict, "QUARANTINE");
+  assert.equal(interpretResult("TASK_EXECUTION_QUALITY_GENERAL", { verdict: "satisfies" }).uncertain, true);
+  assert.equal(interpretResult("TASK_EXECUTION_QUALITY_GENERAL", { verdict: "satisfies", reason: "All fields match." }).verdict, "ALLOW");
+  assert.equal(interpretResult("TASK_EXECUTION_QUALITY_GENERAL", { verdict: "fails", reason: "Wrong contract." }).uncertain, false);
+
+  const asked = [];
+  const r = (name, answer) => ({ name, review: async () => { asked.push(name); if (answer instanceof Error) throw answer; return answer; } });
+  const guess = { verdict: "QUARANTINE", uncertain: true, label: "Poor" };
+  const yes = { verdict: "ALLOW", uncertain: false, label: "satisfies" };
+  const no = { verdict: "QUARANTINE", uncertain: false, label: "fails" };
+
+  // Down, then a guess, then a reasoned yes: the job can complete.
+  let opinion = await reviewPanel([r("a", new Error("HTTP 503")), r("b", guess), r("c", yes), r("d", no)])({});
+  assert.equal(opinion.verdict, "ALLOW");
+  assert.deepEqual(asked, ["a", "b", "c"]);
+  assert.equal(opinion.panel.length, 3);
+  // A reasoned no is final: later reviewers aren't asked.
+  asked.length = 0;
+  opinion = await reviewPanel([r("a", no), r("b", yes)])({});
+  assert.equal(opinion.verdict, "QUARANTINE");
+  assert.deepEqual(asked, ["a"]);
+  // Nobody reasoned: rejected.
+  opinion = await reviewPanel([r("a", guess), r("b", { ...yes, uncertain: true })])({});
+  assert.equal(opinion.verdict, "QUARANTINE");
+
+  // End to end: an unexplained "Poor" followed by a reasoned yes pays once.
+  paid.length = 0;
+  const book = new JobBook(engine(() => 1_000_000));
+  const id = fundedJob(book, 1_000_000);
+  await book.submit(id, JSON.stringify(DELIVERIES.careful), P);
+  const { job } = await settle(book, id, { evaluator: ROLES.evaluator, facts: snapshotFacts, review: reviewPanel([r("x", guess), r("y", yes)]), payTool });
+  assert.equal(job.status, "Completed");
+  assert.equal(paid.length, 1);
+});
