@@ -23,6 +23,7 @@
 // completes. A contract would replace the reservation, not the checks.
 import { createHash, randomUUID } from "node:crypto";
 import { scan } from "./engine.mjs";
+import { checkIdentity } from "./identity.mjs";
 
 export const STATES = ["Open", "Funded", "Submitted", "Completed", "Rejected", "Expired"];
 const TERMINAL = new Set(["Completed", "Rejected", "Expired"]);
@@ -39,9 +40,13 @@ export const bytes32 = (value) =>
 
 export class JobBook {
   // engine: an IntegrityEngine. clock: ms timestamp source (for expiry).
-  constructor(engine, { clock = engine.clock ?? (() => Date.now()) } = {}) {
+  // identity: an ERC-8004 resolver (identity.mjs). With requireIdentity, no
+  // job can be funded unless its provider is a registered agent's wallet.
+  constructor(engine, { clock = engine.clock ?? (() => Date.now()), identity = null, requireIdentity = false } = {}) {
     this.engine = engine;
     this.clock = clock;
+    this.identity = identity;
+    this.requireIdentity = requireIdentity;
     engine.db.exec(
       "CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, data TEXT NOT NULL)",
     );
@@ -76,9 +81,10 @@ export class JobBook {
 
   // createJob(provider, evaluator, expiredAt, description). Provider may be
   // left empty and set later by the client.
-  createJob({ client, provider = null, evaluator, expiredAt, description, spec }) {
+  createJob({ client, provider = null, providerAgentId = null, evaluator, expiredAt, description, spec }) {
     if (!ADDRESS.test(client ?? "")) throw new Error("Client address required");
     if (provider && !ADDRESS.test(provider)) throw new Error("Bad provider address");
+    if (providerAgentId != null && !/^\d+$/.test(String(providerAgentId))) throw new Error("Bad provider agentId");
     if (!ADDRESS.test(evaluator ?? "")) throw new Error("Evaluator address required");
     if (!Number.isFinite(expiredAt) || expiredAt <= this.clock())
       throw new Error("expiredAt must be in the future");
@@ -86,6 +92,8 @@ export class JobBook {
       id: randomUUID(),
       client,
       provider,
+      providerAgentId: providerAgentId == null ? null : String(providerAgentId),
+      identity: null,
       evaluator,
       expiredAt,
       description,
@@ -99,13 +107,29 @@ export class JobBook {
     return this.#save(job, "created");
   }
 
-  setProvider(jobId, provider, actor) {
+  setProvider(jobId, provider, actor, providerAgentId = null) {
     const job = this.get(jobId);
     this.#need(job, ["Open"], "client", actor);
     if (job.provider) throw new Error("Provider already set");
     if (!ADDRESS.test(provider)) throw new Error("Bad provider address");
+    if (providerAgentId != null && !/^\d+$/.test(String(providerAgentId))) throw new Error("Bad provider agentId");
     job.provider = provider;
+    if (providerAgentId != null) job.providerAgentId = String(providerAgentId);
     return this.#save(job, "provider-set");
+  }
+
+  // verifyProvider(jobId): reads the provider's ERC-8004 identity from the
+  // chain and records whether the job's provider address is the wallet that
+  // registered agent published. Anyone may call it; it only reads.
+  async verifyProvider(jobId) {
+    if (!this.identity) throw new Error("No ERC-8004 resolver configured");
+    const job = this.get(jobId);
+    this.#need(job, ["Open"]);
+    if (!job.provider) throw new Error("Provider must be set before its identity is checked");
+    if (!job.providerAgentId) throw new Error("Job has no provider agentId to check");
+    const result = checkIdentity(await this.identity(job.providerAgentId), job.provider);
+    job.identity = { ...result, provider: job.provider, checkedAt: this.clock() };
+    return this.#save(job, result.verified ? "identity-verified" : "identity-refused");
   }
 
   // The spec lets client or provider propose the budget while Open.
@@ -131,6 +155,14 @@ export class JobBook {
     if (!job.budget) throw new Error("Budget must be set before funding");
     if (String(expectedBudget) !== job.budget)
       throw new Error(`Budget changed: expected ${expectedBudget}, job says ${job.budget}`);
+    if (this.requireIdentity || job.providerAgentId) {
+      if (!job.providerAgentId) throw new Error("This job book only funds registered ERC-8004 agents: set the provider's agentId");
+      const id = job.identity;
+      if (!id) throw new Error("Provider identity not checked: call verifyProvider first");
+      if (!id.verified) throw new Error(`Provider identity refused: ${id.reason}`);
+      if (id.provider.toLowerCase() !== job.provider.toLowerCase())
+        throw new Error("Provider changed after its identity was checked");
+    }
     const approval = this.engine.issueConsent({
       operation: "transfer",
       resource: job.token,
@@ -170,6 +202,13 @@ export class JobBook {
   async complete(jobId, attestation, actor, payTool) {
     const job = this.get(jobId);
     this.#need(job, ["Submitted"], "evaluator", actor);
+    // The agent's wallet is read again at payment time: if the registry
+    // now points somewhere else, AIMO doesn't pay the old address.
+    if (job.providerAgentId && this.identity) {
+      const now = checkIdentity(await this.identity(job.providerAgentId), job.provider);
+      job.identityAtPayment = { verified: now.verified, payTo: now.payTo, reason: now.reason, checkedAt: this.clock() };
+      if (!now.verified) throw new Error(`Provider identity no longer matches, payment withheld: ${now.reason}`);
+    }
     const action = {
       operation: "transfer",
       resource: job.token,

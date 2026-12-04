@@ -385,6 +385,10 @@ export class TelegraphClient {
       };
     if (this.intent === "WEATHER_CHECK_TEMPERATURE")
       params = { location: input.location };
+    // Settlement confirmation bought from another team's agent
+    // (settlement-check.mjs). AIMO checks the answer against its own read.
+    if (this.intent === "ONCHAIN_TX_LOOKUP_GENERAL")
+      params = { tx_hash: input.txHash, chain: input.chain };
     if (schema.request.params.some((p) => p.required && !(p.name in params)))
       throw new Error("Intent schema incompatible with memory review");
     const request = { intent: this.intent, params };
@@ -591,6 +595,7 @@ export class TelegraphClient {
         ...(input.purpose === "planner"
           ? { modelOutput: result.reply ?? null }
           : {}),
+        ...(this.intent === "ONCHAIN_TX_LOOKUP_GENERAL" ? { delivered: result } : {}),
         verdict: judged.verdict,
         uncertain: judged.uncertain,
         label: judged.label,

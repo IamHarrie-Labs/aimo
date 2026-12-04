@@ -10,6 +10,7 @@ import { randomUUID } from "node:crypto";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
 import { JobBook, settle } from "./commerce.mjs";
+import { erc8004Resolver } from "./identity.mjs";
 import { snapshotFacts } from "./commerce-demo.mjs";
 import { NETWORK } from "./telegraph.mjs";
 
@@ -100,14 +101,19 @@ export const tools = [
       "Creates an ERC-8183-style job: a client agent commissions work from a provider agent. AIMO is the evaluator unless another evaluator address is given. spec lists the fields the client wants and how to check them.",
     inputSchema: {
       type: "object",
-      properties: { client: str, provider: str, evaluator: str, description: str, ttlMinutes: { type: "number" }, spec: { type: "object" } },
+      properties: { client: str, provider: str, providerAgentId: { type: "string", description: "The provider's ERC-8004 agentId on Sepolia. When given, the job can only be funded if provider is that registered agent's wallet." }, evaluator: str, description: str, ttlMinutes: { type: "number" }, spec: { type: "object" } },
       required: ["client", "description"],
     },
   },
   {
     name: "aimo_job_set_provider",
-    description: "Client sets the provider of an Open job that has none.",
-    inputSchema: { type: "object", properties: { jobId: str, provider: str, actor: str }, required: ["jobId", "provider", "actor"] },
+    description: "Client sets the provider of an Open job that has none, optionally with the provider's ERC-8004 agentId.",
+    inputSchema: { type: "object", properties: { jobId: str, provider: str, providerAgentId: str, actor: str }, required: ["jobId", "provider", "actor"] },
+  },
+  {
+    name: "aimo_job_verify_provider",
+    description: "Reads the provider's ERC-8004 identity from the Sepolia Identity Registry and records whether the job's provider address is the wallet that registered agent published. Read-only; funding requires it when the job has a provider agentId.",
+    inputSchema: { type: "object", properties: { jobId: str }, required: ["jobId"] },
   },
   {
     name: "aimo_job_set_budget",
@@ -155,6 +161,8 @@ const jobView = (j) => ({
   status: j.status,
   client: j.client,
   provider: j.provider,
+  providerAgentId: j.providerAgentId ?? null,
+  identity: j.identity ? { verified: j.identity.verified, name: j.identity.name, payTo: j.identity.payTo, reason: j.identity.reason, checks: j.identity.checks } : null,
   evaluator: j.evaluator,
   budget: j.budget,
   token: j.token,
@@ -167,14 +175,15 @@ const jobView = (j) => ({
   history: j.history.map((h) => h.status),
 });
 
-export function createHandler({ engine, tool, facts = snapshotFacts, review }) {
-  const book = new JobBook(engine);
+export function createHandler({ engine, tool, facts = snapshotFacts, review, identity = erc8004Resolver() }) {
+  const book = new JobBook(engine, { identity });
   const call = {
     async aimo_job_create(a) {
       return jobView(
         book.createJob({
           client: a.client,
           provider: a.provider ?? null,
+          providerAgentId: a.providerAgentId ?? null,
           evaluator: a.evaluator ?? AIMO_EVALUATOR,
           expiredAt: book.clock() + Math.min(Math.max(Number(a.ttlMinutes ?? 60), 1), 1440) * 60000,
           description: a.description,
@@ -183,7 +192,10 @@ export function createHandler({ engine, tool, facts = snapshotFacts, review }) {
       );
     },
     async aimo_job_set_provider(a) {
-      return jobView(book.setProvider(a.jobId, a.provider, a.actor));
+      return jobView(book.setProvider(a.jobId, a.provider, a.actor, a.providerAgentId ?? null));
+    },
+    async aimo_job_verify_provider(a) {
+      return jobView(await book.verifyProvider(a.jobId));
     },
     async aimo_job_set_budget(a) {
       return jobView(book.setBudget(a.jobId, { amount: a.amount, token: NETWORK.asset }, a.actor));

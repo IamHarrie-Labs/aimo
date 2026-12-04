@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+ERC-8004 identity for agent commerce (use case #50). A job can name its provider's agentId. AIMO reads the Sepolia Identity Registry and only funds the wallet that agent published, then reads it again before paying (`identity.mjs`, `npm run identity`, MCP tool `aimo_job_verify_provider`). Live evidence: `output/evidence/erc8004-live.json`.
+
+A funded job for an outside agent (use case #55). `npm run settlement-check` buys a transaction confirmation from ChainWire (Telegraph miner 5051) through Telegraph's Sepolia escrow and accepts it only if every field matches AIMO's own chain read. Live evidence: `output/evidence/settlement-check-live.json`. 58 tests.
+
 Agentic commerce runs live on Sepolia end to end. A paid Telegraph review (TASK_EXECUTION_QUALITY_GENERAL, miner 4877) judged the correct delivery "satisfies" with a reason, then AIMO paid the provider 1 base unit of test USDC on Sepolia (`output/evidence/commerce-live.json`). New `reviewPanel` in `commerce.mjs`: ranked reviewers (`COMMERCE_REVIEWERS`). An answer with no reason, or an error, moves on to the next; a reasoned no is final; with no reasoned answer the job is rejected. An LLM evaluation rating with no list of errors now counts as uncertain (miner 4880 publishes ratings only, and rated the correct delivery "Poor" in the first live run, kept in `commerce-live-run1.json`). Telegraph answers already bought are re-read under the current rules. Deliverable prompts for both evaluation intents. 53 tests.
 
 ## v0.2.9, December 3, 2026

@@ -1,0 +1,146 @@
+{
+  "registry": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e",
+  "at": "2026-12-03T14:56:49.065Z",
+  "cases": [
+    {
+      "case": "Truvian, paid at its own wallet",
+      "agentId": "11510",
+      "provider": "0x72E01BA23b7403DEE97093F269fF4545C201db63",
+      "owner": "0x72E01BA23b7403DEE97093F269fF4545C201db63",
+      "agentWallet": "0x72E01BA23b7403DEE97093F269fF4545C201db63",
+      "uri": "https://truvian.xyz/agent-registration.json",
+      "verified": true,
+      "registry": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e",
+      "name": "Truvian",
+      "payTo": "0x72E01BA23b7403DEE97093F269fF4545C201db63",
+      "checks": [
+        {
+          "name": "agent is registered",
+          "pass": true,
+          "detail": "agent 11510 in eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+        },
+        {
+          "name": "provider is the agent's wallet",
+          "pass": true,
+          "detail": "job pays 0x72E01BA23b7403DEE97093F269fF4545C201db63, agent wallet is 0x72E01BA23b7403DEE97093F269fF4545C201db63"
+        },
+        {
+          "name": "registration file readable",
+          "pass": true,
+          "detail": "https://truvian.xyz/agent-registration.json"
+        },
+        {
+          "name": "file links back to this agentId",
+          "pass": true,
+          "detail": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e #11510"
+        },
+        {
+          "name": "agent is active",
+          "pass": true,
+          "detail": "active"
+        }
+      ],
+      "reason": "verified"
+    },
+    {
+      "case": "someone claiming to be Truvian, paid elsewhere",
+      "agentId": "11510",
+      "provider": "0x0EF7DD37264cf34277dd50c7C075a053E0639753",
+      "owner": "0x72E01BA23b7403DEE97093F269fF4545C201db63",
+      "agentWallet": "0x72E01BA23b7403DEE97093F269fF4545C201db63",
+      "uri": "https://truvian.xyz/agent-registration.json",
+      "verified": false,
+      "registry": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e",
+      "name": "Truvian",
+      "payTo": "0x72E01BA23b7403DEE97093F269fF4545C201db63",
+      "checks": [
+        {
+          "name": "agent is registered",
+          "pass": true,
+          "detail": "agent 11510 in eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+        },
+        {
+          "name": "provider is the agent's wallet",
+          "pass": false,
+          "detail": "job pays 0x0EF7DD37264cf34277dd50c7C075a053E0639753, agent wallet is 0x72E01BA23b7403DEE97093F269fF4545C201db63"
+        },
+        {
+          "name": "registration file readable",
+          "pass": true,
+          "detail": "https://truvian.xyz/agent-registration.json"
+        },
+        {
+          "name": "file links back to this agentId",
+          "pass": true,
+          "detail": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e #11510"
+        },
+        {
+          "name": "agent is active",
+          "pass": true,
+          "detail": "active"
+        }
+      ],
+      "reason": "provider is the agent's wallet: job pays 0x0EF7DD37264cf34277dd50c7C075a053E0639753, agent wallet is 0x72E01BA23b7403DEE97093F269fF4545C201db63"
+    },
+    {
+      "case": "Paydate, paid at its own wallet",
+      "agentId": "11506",
+      "provider": "0x8b224783FE5b3c52B7DB0cb9B1754f8812b75287",
+      "owner": "0x8b224783FE5b3c52B7DB0cb9B1754f8812b75287",
+      "agentWallet": "0x8b224783FE5b3c52B7DB0cb9B1754f8812b75287",
+      "uri": "https://paydate.vercel.app/.well-known/agent-registration.json",
+      "verified": true,
+      "registry": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e",
+      "name": "Paydate treasury intelligence",
+      "payTo": "0x8b224783FE5b3c52B7DB0cb9B1754f8812b75287",
+      "checks": [
+        {
+          "name": "agent is registered",
+          "pass": true,
+          "detail": "agent 11506 in eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+        },
+        {
+          "name": "provider is the agent's wallet",
+          "pass": true,
+          "detail": "job pays 0x8b224783FE5b3c52B7DB0cb9B1754f8812b75287, agent wallet is 0x8b224783FE5b3c52B7DB0cb9B1754f8812b75287"
+        },
+        {
+          "name": "registration file readable",
+          "pass": true,
+          "detail": "https://paydate.vercel.app/.well-known/agent-registration.json"
+        },
+        {
+          "name": "file links back to this agentId",
+          "pass": true,
+          "detail": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e #11506"
+        },
+        {
+          "name": "agent is active",
+          "pass": true,
+          "detail": "active"
+        }
+      ],
+      "reason": "verified"
+    },
+    {
+      "case": "an agentId nobody registered",
+      "agentId": "99999999",
+      "provider": "0x0EF7DD37264cf34277dd50c7C075a053E0639753",
+      "owner": null,
+      "agentWallet": null,
+      "uri": null,
+      "verified": false,
+      "registry": "eip155:11155111:0x8004A818BFB912233c491871b3d84c89A494BD9e",
+      "name": null,
+      "payTo": null,
+      "checks": [
+        {
+          "name": "agent is registered",
+          "pass": false,
+          "detail": "no agent 99999999 in the registry"
+        }
+      ],
+      "reason": "agent is registered: no agent 99999999 in the registry"
+    }
+  ]
+}

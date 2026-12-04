@@ -1,0 +1,124 @@
+{
+  "what": "AIMO commissioned a settlement confirmation from another team's Telegraph agent, paid for it through Telegraph's Sepolia escrow, and evaluated the delivery against its own chain read.",
+  "at": "2026-12-03T14:55:32.397Z",
+  "job": {
+    "description": "Confirm Sepolia transaction 0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e: its status, sender, recipient contract and block. Deliver JSON with tx_hash, status, from, to and block_number.",
+    "spec": {
+      "fields": {
+        "tx_hash": {
+          "required": true,
+          "equals": "0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e"
+        },
+        "status": {
+          "required": true,
+          "equals": "confirmed"
+        },
+        "from": {
+          "required": true,
+          "equals": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+        },
+        "to": {
+          "required": true,
+          "equals": "0xcc194e1a843b658526d0d5c431f670028582ae17"
+        },
+        "block_number": {
+          "required": true,
+          "equals": 12263066
+        }
+      }
+    }
+  },
+  "truth": {
+    "tx_hash": "0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e",
+    "status": "confirmed",
+    "from": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+    "to": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+    "block_number": 12263066
+  },
+  "seller": {
+    "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+    "requestedMiner": "5051",
+    "providerId": "5051",
+    "minerRegistrationId": "5051"
+  },
+  "payment": {
+    "rail": "escrow",
+    "costUusdc": "10000",
+    "receiptHash": "0xc91ff462d88b44be7f5df1232fdc9b9b2b461d2378458a1b6e819176986c835a",
+    "signalHash": "0x697065fdd5db44033d3a003b77e148e49fc2f72a761a1cf17c210a43a32c3227",
+    "epochId": 110,
+    "settlement": "epoch",
+    "txHash": null,
+    "cached": false
+  },
+  "delivered": {
+    "tx_hash": "0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e",
+    "status": "confirmed",
+    "from": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+    "to": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+    "block_number": 12263066,
+    "value_eth": 0
+  },
+  "attestation": {
+    "decision": "complete",
+    "outcome": "correct",
+    "checks": [
+      {
+        "name": "deliverable contains no instructions",
+        "pass": true,
+        "detail": "no instructions found"
+      },
+      {
+        "name": "tx_hash is present",
+        "pass": true,
+        "detail": "present"
+      },
+      {
+        "name": "tx_hash is correct",
+        "pass": true,
+        "detail": "got 0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e, expected 0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e"
+      },
+      {
+        "name": "status is present",
+        "pass": true,
+        "detail": "present"
+      },
+      {
+        "name": "status is correct",
+        "pass": true,
+        "detail": "got confirmed, expected confirmed"
+      },
+      {
+        "name": "from is present",
+        "pass": true,
+        "detail": "present"
+      },
+      {
+        "name": "from is correct",
+        "pass": true,
+        "detail": "got 0x6858f04557aaed3a60ea81fa0b338fc2aa658e52, expected 0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+      },
+      {
+        "name": "to is present",
+        "pass": true,
+        "detail": "present"
+      },
+      {
+        "name": "to is correct",
+        "pass": true,
+        "detail": "got 0xcc194e1a843b658526d0d5c431f670028582ae17, expected 0xcc194e1a843b658526d0d5c431f670028582ae17"
+      },
+      {
+        "name": "block_number is present",
+        "pass": true,
+        "detail": "present"
+      },
+      {
+        "name": "block_number is correct",
+        "pass": true,
+        "detail": "got 12263066, expected 12263066"
+      }
+    ],
+    "opinion": null
+  }
+}

@@ -7,6 +7,7 @@
 // against a budget changed after you looked at it).
 import { createRuntime } from "./runtime.mjs";
 import { JobBook } from "./commerce.mjs";
+import { erc8004Resolver } from "./identity.mjs";
 
 const [jobId, budget] = process.argv.slice(2);
 if (!jobId || !budget) {
@@ -15,8 +16,16 @@ if (!jobId || !budget) {
 }
 const { engine } = createRuntime({ path: process.env.AIMO_DB ?? "data/aimo.db" });
 try {
-  const book = new JobBook(engine);
-  const before = book.get(jobId);
+  const book = new JobBook(engine, { identity: erc8004Resolver() });
+  let before = book.get(jobId);
+  // A job naming an ERC-8004 agent is checked against the registry now, so
+  // the person funds the wallet the chain says belongs to that agent.
+  if (before.providerAgentId) {
+    before = await book.verifyProvider(jobId);
+    const id = before.identity;
+    console.log(`ERC-8004 agent ${id.agentId}${id.name ? ` (${id.name})` : ""}: ${id.verified ? "verified" : "REFUSED"}`);
+    for (const c of id.checks) console.log(`  ${c.pass ? "ok  " : "FAIL"} ${c.name}: ${c.detail}`);
+  }
   console.log(`Job ${before.id}\n  ${before.description}\n  provider ${before.provider}\n  budget ${before.budget} (token ${before.token})\n  expires ${new Date(before.expiredAt).toISOString()}`);
   const job = book.fund(jobId, budget, before.client);
   console.log(`Funded. One-use approval ${job.approvalId} pays ${job.provider} at most ${job.budget}, and only if the evaluator completes the job.`);
