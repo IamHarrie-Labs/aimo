@@ -1,0 +1,2187 @@
+{
+  "what": "Every paid Telegraph answer in AIMO's local purchase records, one row per escrow receipt. Check any row at https://devnode.telegraphprotocol.com/engine/v1/signal/<signalHash>: it shows the paying wallet, the miner and the request.",
+  "wallet": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+  "at": "2026-12-04T08:30:48.149Z",
+  "summary": {
+    "paidAnswers": 184,
+    "distinctMiners": 14,
+    "minerIds": 18,
+    "intents": [
+      "LLM_OUTPUT_EVALUATION_GENERAL",
+      "CHAT_COMPLETION_GENERAL",
+      "TEXT_CLASSIFICATION_GENERAL",
+      "WEATHER_CHECK_TEMPERATURE",
+      "SECURITY_REVIEW_GENERAL",
+      "CONTENT_MODERATION_GENERAL",
+      "FRAUD_DETECTION_GENERAL",
+      "TASK_EXECUTION_QUALITY_GENERAL",
+      "ONCHAIN_TX_LOOKUP_GENERAL"
+    ],
+    "totalUusdc": "1840000",
+    "ledgerChargedUusdc": "1850000",
+    "note": "ledgerChargedUusdc is Telegraph's own total for this wallet. Any difference from totalUusdc is charges whose local record is gone.",
+    "payersOtherThanAimo": 0,
+    "days": {
+      "2026-11-19": 99,
+      "2026-11-20": 13,
+      "2026-12-01": 26,
+      "2026-12-02": 2,
+      "2026-12-03": 44
+    }
+  },
+  "miners": [
+    {
+      "slug": "zk-ghsapub",
+      "ids": [
+        "731970"
+      ],
+      "answers": 54,
+      "costUusdc": "540000",
+      "intents": [
+        "SECURITY_REVIEW_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-11-20",
+      "sampleSignal": "0xd8c0f13c762fde9ba1e3951b7ba114ea5518448598596f6a25270ff1ff69c064"
+    },
+    {
+      "slug": "trustwire-content-moderation",
+      "ids": [
+        "7423",
+        "4414"
+      ],
+      "answers": 49,
+      "costUusdc": "490000",
+      "intents": [
+        "CONTENT_MODERATION_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-12-02",
+      "sampleSignal": "0x55f02abe99841c1e31807851684aaf8442368085f2519eb2ccd2c32a3a512dab"
+    },
+    {
+      "slug": "aiwire-text-classification",
+      "ids": [
+        "7411",
+        "2951"
+      ],
+      "answers": 37,
+      "costUusdc": "370000",
+      "intents": [
+        "TEXT_CLASSIFICATION_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-12-03",
+      "sampleSignal": "0x06bd975140018540f69689505cb4a1a3b0e9ddd63806582e0dbb0f8169e610c2"
+    },
+    {
+      "slug": "zk-llm-general",
+      "ids": [
+        "76441",
+        "4880"
+      ],
+      "answers": 19,
+      "costUusdc": "190000",
+      "intents": [
+        "LLM_OUTPUT_EVALUATION_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-12-03",
+      "sampleSignal": "0xbb5bdee250ed9a335250a288539c5dbb11f7d5cc887a1681460685afa10ae4ef"
+    },
+    {
+      "slug": "a1-preflight",
+      "ids": [
+        "20260828"
+      ],
+      "answers": 6,
+      "costUusdc": "60000",
+      "intents": [
+        "WEATHER_CHECK_TEMPERATURE",
+        "TEXT_CLASSIFICATION_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-11-19",
+      "sampleSignal": "0xbfd276941e6f5c67cf72a8fcc6f36c20f13545faee31fd2f338f03fef0b70248"
+    },
+    {
+      "slug": "langwire-text-classification",
+      "ids": [
+        "7339",
+        "4411"
+      ],
+      "answers": 5,
+      "costUusdc": "50000",
+      "intents": [
+        "TEXT_CLASSIFICATION_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-12-03",
+      "sampleSignal": "0xc0b4341883dd29b86231ba771c7e568fd94c392d3f6732b55a72993312d6eeff"
+    },
+    {
+      "slug": "elcaro-ipi-detection",
+      "ids": [
+        "8848"
+      ],
+      "answers": 4,
+      "costUusdc": "40000",
+      "intents": [
+        "CONTENT_MODERATION_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-12-01",
+      "sampleSignal": "0x79bdbb593de1ca83fff7f7d7216a6587d3222e9972887888ed5b1c6de1ae50f6"
+    },
+    {
+      "slug": "salence",
+      "ids": [
+        "905227"
+      ],
+      "answers": 2,
+      "costUusdc": "20000",
+      "intents": [
+        "SECURITY_REVIEW_GENERAL"
+      ],
+      "firstDay": "2026-12-01",
+      "lastDay": "2026-12-01",
+      "sampleSignal": "0x19c74a6d08454918db8e4963b9ac98044b68d92abce6ccff76af420c70c39458"
+    },
+    {
+      "slug": "txlens",
+      "ids": [
+        "9002"
+      ],
+      "answers": 2,
+      "costUusdc": "20000",
+      "intents": [
+        "FRAUD_DETECTION_GENERAL"
+      ],
+      "firstDay": "2026-12-01",
+      "lastDay": "2026-12-01",
+      "sampleSignal": "0x96930fd25be8c0df724018106e1af428c8e76910470dfc454e6b986f820ab765"
+    },
+    {
+      "slug": "nemotron-security-reviewer",
+      "ids": [
+        "29112026"
+      ],
+      "answers": 2,
+      "costUusdc": "20000",
+      "intents": [
+        "SECURITY_REVIEW_GENERAL"
+      ],
+      "firstDay": "2026-12-01",
+      "lastDay": "2026-12-01",
+      "sampleSignal": "0x7dbe706ffce62f7eea4b8661aa71e60fa1374eba0bd1e2b8f57075f0dd77d8a8"
+    },
+    {
+      "slug": "llm-crossref",
+      "ids": [
+        "63002"
+      ],
+      "answers": 1,
+      "costUusdc": "10000",
+      "intents": [
+        "LLM_OUTPUT_EVALUATION_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-11-19",
+      "sampleSignal": "0x79b2fa249606c4640e0aa797aa39a39b1bb8edcda8591283aeeed627e12427a2"
+    },
+    {
+      "slug": "livecert",
+      "ids": [
+        "4433"
+      ],
+      "answers": 1,
+      "costUusdc": "10000",
+      "intents": [
+        "CHAT_COMPLETION_GENERAL"
+      ],
+      "firstDay": "2026-11-19",
+      "lastDay": "2026-11-19",
+      "sampleSignal": "0xc82d3c97b03575a1e692b116a3b13b719ef61c1c7d55242d0c2ffb73c7bce81b"
+    },
+    {
+      "slug": "zk-taskq-fields",
+      "ids": [
+        "4877"
+      ],
+      "answers": 1,
+      "costUusdc": "10000",
+      "intents": [
+        "TASK_EXECUTION_QUALITY_GENERAL"
+      ],
+      "firstDay": "2026-12-03",
+      "lastDay": "2026-12-03",
+      "sampleSignal": "0xc03b3149814751e1ed84c19c792e68eda100c0b643dc62639bc295d616c231e3"
+    },
+    {
+      "slug": "zk-chainproof",
+      "ids": [
+        "5051"
+      ],
+      "answers": 1,
+      "costUusdc": "10000",
+      "intents": [
+        "ONCHAIN_TX_LOOKUP_GENERAL"
+      ],
+      "firstDay": "2026-12-03",
+      "lastDay": "2026-12-03",
+      "sampleSignal": "0x697065fdd5db44033d3a003b77e148e49fc2f72a761a1cf17c210a43a32c3227"
+    }
+  ],
+  "sampleSignalsChecked": [
+    {
+      "miner": "63002",
+      "signal": "0x79b2fa249606c4640e0aa797aa39a39b1bb8edcda8591283aeeed627e12427a2",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "76441",
+      "signal": "0xbb5bdee250ed9a335250a288539c5dbb11f7d5cc887a1681460685afa10ae4ef",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "4433",
+      "signal": "0xc82d3c97b03575a1e692b116a3b13b719ef61c1c7d55242d0c2ffb73c7bce81b",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "7339",
+      "signal": "0xc0b4341883dd29b86231ba771c7e568fd94c392d3f6732b55a72993312d6eeff",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "20260828",
+      "signal": "0xbfd276941e6f5c67cf72a8fcc6f36c20f13545faee31fd2f338f03fef0b70248",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "731970",
+      "signal": "0xd8c0f13c762fde9ba1e3951b7ba114ea5518448598596f6a25270ff1ff69c064",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "7423",
+      "signal": "0x55f02abe99841c1e31807851684aaf8442368085f2519eb2ccd2c32a3a512dab",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "8848",
+      "signal": "0x79bdbb593de1ca83fff7f7d7216a6587d3222e9972887888ed5b1c6de1ae50f6",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "7411",
+      "signal": "0x06bd975140018540f69689505cb4a1a3b0e9ddd63806582e0dbb0f8169e610c2",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "905227",
+      "signal": "0x19c74a6d08454918db8e4963b9ac98044b68d92abce6ccff76af420c70c39458",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "9002",
+      "signal": "0x96930fd25be8c0df724018106e1af428c8e76910470dfc454e6b986f820ab765",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "29112026",
+      "signal": "0x7dbe706ffce62f7eea4b8661aa71e60fa1374eba0bd1e2b8f57075f0dd77d8a8",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "4414",
+      "signal": "0xb27c4c6daa370d785c9e13feabea3daaa78aba4ea81dd2a278723daa00d782f5",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "2951",
+      "signal": "0xf17df65b6f8967bf677b7f429902f266fa6f3c7c3637b45566a65e165fb63bf9",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "4411",
+      "signal": "0x0bebd7c29928e360286f839682266d17828e408830b2d1d3a0e7a3b276891be9",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "4880",
+      "signal": "0x242123d807fd89d42c2cc1c80714c0beacf0dcce730ffa495225c02601851c9e",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "4877",
+      "signal": "0xc03b3149814751e1ed84c19c792e68eda100c0b643dc62639bc295d616c231e3",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    },
+    {
+      "miner": "5051",
+      "signal": "0x697065fdd5db44033d3a003b77e148e49fc2f72a761a1cf17c210a43a32c3227",
+      "walletShown": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52",
+      "matches": true
+    }
+  ],
+  "purchases": [
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "63002",
+      "costUusdc": "10000",
+      "epoch": 17,
+      "receiptHash": "0x9cfba30ca95324484496eba6bb1549f0a7c0e337033687d68c033c625fa6e2a7",
+      "signalHash": "0x79b2fa249606c4640e0aa797aa39a39b1bb8edcda8591283aeeed627e12427a2",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 17,
+      "receiptHash": "0xca64b3f021b4c57819f6ae89577716efab28bbfb7640ba930421a80d5a48a1cf",
+      "signalHash": "0xbb5bdee250ed9a335250a288539c5dbb11f7d5cc887a1681460685afa10ae4ef",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CHAT_COMPLETION_GENERAL",
+      "miner": "4433",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xe039987b09b82b6433f265a30eb4c795d05611eae4b3caa87cbf7e1d282f35ea",
+      "signalHash": "0xc82d3c97b03575a1e692b116a3b13b719ef61c1c7d55242d0c2ffb73c7bce81b",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "7339",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x3f461c3d78204f64b57e2039b777029e69ee3fe3953ab001b4e21344dd69e34e",
+      "signalHash": "0xc0b4341883dd29b86231ba771c7e568fd94c392d3f6732b55a72993312d6eeff",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "WEATHER_CHECK_TEMPERATURE",
+      "miner": "20260828",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x6647e74a179c6bb982f8813133cb015729565007777a70136a999170a164902b",
+      "signalHash": "0xbfd276941e6f5c67cf72a8fcc6f36c20f13545faee31fd2f338f03fef0b70248",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "20260828",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xe7a170d33161fd14b0df8b981c056fe8db6bb3b2e930402f809acb81dfce277d",
+      "signalHash": "0xe8eafef9bd64e611bd6af64af3e0c5134f4f35deb023555e8a060f6eb2ebd262",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x22b366b8a3eb38c465008ebc17b84d176599382d6f5ae4bf1fbcf65d7b8b25b6",
+      "signalHash": "0xd8c0f13c762fde9ba1e3951b7ba114ea5518448598596f6a25270ff1ff69c064",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "20260828",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x2354dde563aff5cdb9dca0a30ee4b8ce180d8a05fdf42cfac1ec47492a4312cf",
+      "signalHash": "0xfbb9ac63417b40e27812de56ff15085deb7f418a38460489e2acf55548b84c8f",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x82c32a54dea8f52f2449a4816340d821d901efa8fc2ae03c29e33538870a3362",
+      "signalHash": "0x92c79dd41bce9e26c5568048be4e335f6417b4abc981a787ed3896bbbaeba7ba",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "20260828",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x207fec6f6ad23afa44c3652438616f471c2fef4e799c14548867eddfd2e1070c",
+      "signalHash": "0xc1dbded8e5b5e43754adb99131e2aaf03741843bc9d37b4590efe42a2ea046b1",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x762749539e290aaf43e6e148adef871543e9d4157fea9344daf7518b21f9790a",
+      "signalHash": "0xc7d8bd97a0c46ba0b836843aebe8bd0144d9ac1d3a23ce33c7ae2e23cba833ca",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "20260828",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x09b6612c3ddd1fbf46d57fa790eac768ae3dc376f3f334755a52f39912b94e06",
+      "signalHash": "0x3ba0c2b6478be7fddb9bc9553404b3dfa5c54d5355d111799de9c7ce9839a455",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "20260828",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x9a4e4ee4aa5f44e4da7991414a0348a196373564a28055445047d2b04eac4ab8",
+      "signalHash": "0x57957038cbf116814884377aed0600d7240954cdafd636a0bd6b97b7b6d0c355",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xcf39dfcaee1cf05b7f9903535de740f0a28714f29f342783790927b0da2db16a",
+      "signalHash": "0xb8e5d2ef7b9d74e1bbd360c30a44d09ae39e83b448365a521f9a1c576bb4d0f1",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x286c988550bf482e7f527a99f4c7610355f448e175bbfbfe9b8dce6e147e2f30",
+      "signalHash": "0x6e3e42c15b76dc5e5f81cf37051bad5bd5c28feb9f3112f241cd5528838d4406",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x2f992d6ce969c4d35212425203f00798099285e5274f4099050bada6068a2de3",
+      "signalHash": "0x6917a5335ef5be7780adcbd914b29c044f6123547427d7cf57a7017982c5243a",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xdad18c32908fd67c86285bd78f5647466f9ec00cd0850ac02ecbdcfa05da1fc7",
+      "signalHash": "0xeb276f89ca35dc7731d83520dc2101eddce1f377133ce3b427551587b568a0c5",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x2065981b8343a2e5097791f810108c78a3566fc82da85183e90d934d7bf6d1c7",
+      "signalHash": "0x54c5ee4fb11fd1d6091008887aa9270153734d43caf484f95d840cdd84f34975",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xb9a4dc561c0df674ff7827fa139f4dc1d7328f916e4a869fba3bcc86e7bb56bb",
+      "signalHash": "0x6be49510e8eec4b48efadf094e866efbdedd7d41893f8d9ce9cf8cfc64175963",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x10396744ad2dd16010b14f77c6d15ab840a1af7dff5a8d6aba8be83f72f6b924",
+      "signalHash": "0xcde60481761f7f6b13ea1782ca8063eb3eff7206176b16975458679bf6176629",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x49a0848b6feccb1c4053d4842f33992f43b96eae3cbdfb3be7bc9c9d5195cc78",
+      "signalHash": "0x77a050ae8ee4d3c7d92f5a696eca1fc4207188eb9cf5f5489bb567324fc65769",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x7531fc1dca930e78249356de9e569928de4317257f8b67446f1c26666b975909",
+      "signalHash": "0x3a106314736eefdc5c6866a8b673c9e4c95e802f671ada742006a1e9afa80584",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x934270a5c9e7fa3233d7eaa928fc9dac222dcdacdce0dd82c4a3277ff2653208",
+      "signalHash": "0x93d48e49340bd377aae427a94b25644902c03b3c8281a54848db0db1c64e97e3",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xfc548d1f68771361b831ebd2928913af3f082a8fa20d0faec33266563e15ba93",
+      "signalHash": "0xa9992c62067fecbfc0cffc8511a8fd1ed99251acdab17e2815cfed3cf33f10a1",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x496bae8c296becfda7775758f4ba1feb731654b227682a8161b1fb34a386363e",
+      "signalHash": "0xbe18159015a861f5777363e4040c1b2d6577ddd9bfdac8bb8682d202b85077cf",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xd53a048ec3d6f1ce2617f31ec6ec67844f50909b5876df47588c1526be97c5ab",
+      "signalHash": "0x27ce8a4b739b0df81015d6efde2de2d777e3b6c551ba688d3e4d8ccdb3703b42",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0x5a6f754f3119efb03cb01b00c82ce1ef901e1f8de74f11863f7ccd07013f364e",
+      "signalHash": "0x44258feeea03077aa6df6f64467df2e9129d68cb4f52de2cc249507c097fda4e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xc7f10ccd2aec91aaf3273449f642303842c9787906f269e5494e4ba8f274d7be",
+      "signalHash": "0xa87a06a962a3aaac077a8d2ca7859a96a75bf54f910f299be3cc1ff3229b7eb6",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "76441",
+      "costUusdc": "10000",
+      "epoch": 18,
+      "receiptHash": "0xd6a8a46bed8420cd15dee27a5acb004581386750e0982e832ca2545b8d81ecc9",
+      "signalHash": "0x92a7c52b2e565b5e848d3deb32be9ded6062b202e95bf79921e1c5aafd6e96bb",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xa94cc92fa574c77a67aa8f56a10114cddeca431f254f0adc2e988cde52f94055",
+      "signalHash": "0xb3d48b43e615b52e6db0251189f5ab61ca02338fbe25d0bc540ae64ca15ea64a",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xac39b381fb26cc5b1082bab7ab3497c13b2b5ff3aef6dedbd5d8eb1db26e2505",
+      "signalHash": "0x55f02abe99841c1e31807851684aaf8442368085f2519eb2ccd2c32a3a512dab",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x0c521498aba0bd85056632f9bbe10356ed9834b4a7e2baeefda85b628709770e",
+      "signalHash": "0xa4f605c782e91ec17d8c01c08d85bfac9e663d655f8a49418bb2376ab7d496d6",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x8285e5e5c6617f090980b2304ff075c21d0af06a73ea5fcb6ee817e32b5c3f39",
+      "signalHash": "0xab456032e2fc84bd95077150014b74d39bce5c83df7374b354453bdee20dd0fe",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x9f75a095b4332991ab99674662c20ed0830b1ece0e4d81b7b3337ed6d0958685",
+      "signalHash": "0xe2af27ea7bf6c8117249d437d7424a04d3b6e79e55ca34c8887897f2bfecaa77",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x02fe2a0634e5cd323f9df2d3403359db8d034fcd3a44909778ff3a1e5f1b3d3c",
+      "signalHash": "0xdb240f0ef26a8500f9bd4500d46a36e949218cb88871813eafbb82478f37134b",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x62fb7d4804f9680a56ce31c9f47c06ede7f0eaf46042185250175ba54ec4d008",
+      "signalHash": "0xbcb0205ca29de5fac3f80d352888e8a36ec2b02f996c29f7c6b11f80930460d2",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x9d6431e095ae3f34152566963dd24f54610b2de5f45ae9ec021d33fadb639b56",
+      "signalHash": "0xf28e7e22614a2e4814156975d247ecc76ad02bae2ad4f18866b35ef62055b8ef",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xcb7516bdc90dd2a9109dde3112a57b08c33f95c1297846217f9bbbbdb22322ad",
+      "signalHash": "0x54e401793cb289eb327d39b4909223fdc112d479af4ef9456c2bde0fb1f0a3d3",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xe353c95c8e2f276eb722bb69b5d3c29dcc0a49a66da0c1034c84eb1835614dd9",
+      "signalHash": "0xb15bd9c4c097227d4bf7c2f17f4c43534a372feb6636df939c301a8104890127",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xd82905832fe31ae99e5075b9374a424ed719d0fe10c65e927f2b4b453a8afd4a",
+      "signalHash": "0xe245d5f742bbfccea9119cff7eba8878a136557be8f3ed856325066b0e846cf8",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x68472203a57c3e87c78f6874583e73adc75b70ea70d136c766d73a7ea4881f40",
+      "signalHash": "0x38b43405276891eee8a3b5f82bc2496cfb143f5efaa987a451621118530b5f8c",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xc7e5863597ecd4b45ac3ea05d3dfdb94832cc6b42c17107fefc48dc844d3b580",
+      "signalHash": "0xb4749d403ced73b9764a2459667c512ae2c55932d447b331e383c7c414e7d568",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xdaa976be25020a1cf41f995f35428772f6f2f26b23b5c207c8db515d67663987",
+      "signalHash": "0x6ee123dee8ebff24d1f0063b80fbc3e499aec3f903fbe87994be550c339f8a46",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xd51c29f420958265578d26c5523d195fdb6b75e4b7494f78f271ac0de9854b1b",
+      "signalHash": "0x0c94c6ace53b58748fe6e6bee2b3587280fc51155f5e1c0239afad5e90086767",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xf6fb8d8c39fd94c671c614771cfddca4740d4345887bec2fa6cd125a2e05de72",
+      "signalHash": "0x68488edd9771a572b4c837b91e8029ca56416a36ad2a845caa8589c878e9226f",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xa8b24bfad7ab0c79d61955e3317812d278119efb3bb80a27e72b15ac143d8901",
+      "signalHash": "0x15be2fb9a08af8bbf1c6ea8370c1d7cd0795365bb287bd511bf190cc5aa3ef8e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x1cf5c8f387970d3ce093c78223c30691cb588cca7cf65d2ea1a8ecce598453a7",
+      "signalHash": "0x542e0fda058fbad5792733dfda1ada422f39fb0f93f3427536dceb7b5d721626",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x9b2605076b064b8e385ccac016a009f4b3b4c99a6fa185468c1b99ac64ecc497",
+      "signalHash": "0xb7ada67cce12ec074b6bc21c402613496557fe4e73e3edcaab3e2e72cd156e78",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x3422dc1805d21cde82ab4531694ce27149a48d11dd9aae7817d9b11d8d804f4d",
+      "signalHash": "0xe341bffb283433d1f0fe3c94773be80060d6e059d62da2f814e9a1faa393b627",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x25c06fb1162d438ec18b18ba7a7d23b3869937f7d650e15643954b70ed56e25b",
+      "signalHash": "0x85798fd0354e21ee3cd9c4c7f306207535c65d51e001f9810ea5e07d28b4f7a9",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xb844facd20aa19691a9015461148a57d3ccb99de6523cdb749467aaa102a0912",
+      "signalHash": "0x8dc774339383d87c27e5861793bdee4173d26fd53dc3c11dc391166ad67e125f",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x5cc9aeff2d19aa923434a4514255516e4a87792c3b79473fa308a6168e894baa",
+      "signalHash": "0x99f0b595754ff64cfbfce6f26e0c854b21b3e8e2c905cefcab63a45588582854",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x278ea62e79e1c83cc92c318e7d5f46f8a8aa2f244cda251213d736743422013c",
+      "signalHash": "0x0db48d7eff1045179ccc854c4f037a34c71da74717a9b993e2da16ed1cafd539",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x114b3ec3fd20c61c22495ca98ad2d7d0885696bd74c3968ac1ef41e9fe2bc0c1",
+      "signalHash": "0x9c575cff10c62328bb4593b93f25d546d999f49e15aca7bd1c84e24d922fde16",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xd2ee1abc1c67d85f86b30cabcdef7f2779802eb2a1f7632d0068dfd7c261db87",
+      "signalHash": "0x070b0fafa3976d6d9d8baf2cb1242e5b5be193d8d276b4cd5b55f35e9e1e9f3b",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xe2a46e7be4340b912fb291df2a02a749558ddec3473978aac9b0301744df02d7",
+      "signalHash": "0x8f8711e965b69d3616e6dc805f2c4be1ab16c5fa12e4f96a22fb78c44bb82739",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x6609f07a1f4f360d6f35048ea214b4ff05fc30785a1bc6eeb91686a367d50bcf",
+      "signalHash": "0x56b5574b2cbb2798ac519f18593b5fa52e2579224d94825349d2c4c59a33d434",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x03a999c7ae1ad8329943a9aa9cea87b2df459b9c8c0b962454d270d17d4637b9",
+      "signalHash": "0x2dfc61c815ca568fceb3193ecc5ea2d5f229b668abfe3f7142171d1164408aca",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x2b9a9bfd9aee4fda8dcc3ecc2ee2ef192d0884148f59eb68848ed4816885d189",
+      "signalHash": "0x08bad0e36a417e6d25104828832bd7a5a77f9027bbf3361e9e4d0a3ec5cede02",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x28c54e655ab2d876d28204225a5bc6e30d3fccaf66e4702dea5795ec5660bd2e",
+      "signalHash": "0x8a67070ca1adcbc8e2c42571a27af8a7bea1aa58bbe2001f6898cfa7bbc6cfc7",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xc7e187a993f8101f868cfd5b281f99098a30a05bd1dd81712bd38853f9a4b8d5",
+      "signalHash": "0xe79ad70c2d0f2e75645efdca90aa6fa34505e1f4e74f957e8e27f09ae8d0bd48",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x9e62c0443baa0fdf444f9e7557e0d2f4ec03c45605db8b14ebddac07e1fe7454",
+      "signalHash": "0xc56749e7ffa6ca09eb104d6964a0d53e16c2db4b1877f696840abcb0b1e2200e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x92c04b1f28e20014cbda5ae0d6cacbf2e83fa3dd6d89b3070e8b201dc7689043",
+      "signalHash": "0xe9c33042abeffc9ec6028858fa0b0655d27fd6cd4429918e85fdb91e6928e3c9",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x14f6a22bc5b4e61a44cceec1a67dac486a62721e0a633a7ab983a669252b5bda",
+      "signalHash": "0x29a90b1b04d20371fc5c6e7e54dc8bfbe1d7e8b31a814675e6a13da1ae2a5e9a",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xbc553b6873dac897f48c48622170002c323c82d7d371f178eb8b52c97cb5d945",
+      "signalHash": "0x41459548f27f9b8024252452446cf7fd05334179768237967dee231da0e9f372",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x78ef0ff92309caecae1264beda173df06411a1009b0bc794b35a1d4eaa23bfb7",
+      "signalHash": "0x66f2e6190d5efe9beabacfcb62d7b7cf91260319349ecf54975ffc5fcdfcf39c",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xfa8730dc0e23a8b40afb00e6c4f01f9450322c82252b2788bac684139caa9360",
+      "signalHash": "0xa92fad90b86839f364227093db931faf7f2c31a455e12f339a2e5830215413db",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xf041bcccd6309d07e5359f7413e7771baa7beb51e04734ed8fd7eded48c78ef6",
+      "signalHash": "0x125cc5e8d551ddfd2ee0c999221f599968048d958d8293ef33ba09637fb704b5",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x630f52edefc59a4ebd04d900b4bdcf5b77c6cdae1febf65928594eed7d2e8e22",
+      "signalHash": "0x5afc30f3d50d33c22c25598acba7f48893ebc691f0cce54f39727933fe909ce6",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x332beac8e1cc2327ee5f33f0aa8c8d40fde565ce108f95b2ef3d9444f005fff5",
+      "signalHash": "0x1390061c2b868ba1632dea2d017bc782577c36e4f1aaf0133125bd23c7eedcac",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x6c5812914bf2a1ad24535f65017dea4aeb5cb03ed393640cd842e7ae50df3717",
+      "signalHash": "0x61ad7e1a368b972b90455b21e948b3a76bfaced19fe45104b7c466c40a3048f1",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xce0108b3c04053180b64ed301a91e8a9fc925632f25bdb3361da3a5921e21a58",
+      "signalHash": "0x5e1c77390e9456195b5e913d5e099d25d7aafe17044dd2621cf9b7be155827ee",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x44ddd57f9ad3414475de731de09c83f359cd56ce769a47b7027d53eaa9e9213e",
+      "signalHash": "0x153aecea25462d13ed214a5fed3718e79c30033abed1242fce146da57752d53e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x7ad03f12a216b6cc95754bbd1758037c085619f435e51beb524988b5e5b6120f",
+      "signalHash": "0xfefe07bcba1fe31eca61516aaaeaa38cac59b0e8433bcaf5533221cb51dd2a78",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x6865934337c0e7ddf1db1f556dcf38f892d3b6a9db6d1c8d1c423643a861b6f3",
+      "signalHash": "0x70ef92212affd46e7aa59a469a83f7ac567b1f8617a772bac9e83f7982c6e95c",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x6d285c5988295495cb3e4055ad8704c262f74efb86189ae7ad01e34966a1e47c",
+      "signalHash": "0xff7096bf12a14c8bac6be6452d7edd7f6714995842c1b79cde85c44990d43f47",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x43a77ee6c90e1339530e744655618cd782f6d5c70f6ead272cd9fad818a07184",
+      "signalHash": "0x20fd93ea7284d5dcae9ce1ef247cbf0369f484121811344ba7735ee909246dc0",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xd18b2fe0d44a040906863b445d897a10b3cc1b579db0ba890493816556bd4cc0",
+      "signalHash": "0xcfc2a234a318703f73125cc609fb3a7468c02547334bd21dfe595623e3534ab4",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xdb09ca3de6429ae6e605d42734fd69a5805454e659f9578ff3eb85c6f646cdc7",
+      "signalHash": "0x47dc00419f8e6df9dd62473173b9ad730505adab08c02583936c1900280679e6",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x40c5b26e589060b08652fd76d96dd5e60b59199b5f84abcb6691ec51fd7801ab",
+      "signalHash": "0xc5e682f035ebc21203736f48024cd59526f7bbe56372ea3dd5870ea1fca1b396",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x6686e3201905175168c893d96907b7d215233d80d7489426537829dcae8e17d8",
+      "signalHash": "0x0e1acc8ab3ce8b79a495201599b483eca004e3beeb70a610ab9184faa596967e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x76ed826f38089f748f30224f029a9d8427a511fc11614bb2ae2a119fceefc4cf",
+      "signalHash": "0x80c6efca4b5ca2d41f1b58702246dbccf28a66898c68f26e57102af63facded1",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x5b357b2a2e06d647165d3922ccdd1950adea32fbe8fc3d34cb3931a39fe7eb76",
+      "signalHash": "0x143b4f37b67f304715541b2aa963b01f083af8a8d883cb3c518ecb24fb9e0aa0",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xd1ed9a1b5dbca156b7029b008046593050936ba44f46c90c8467a929afdd369c",
+      "signalHash": "0x5d2ce24dc7354b6c6d2b5f678e44779461858900ebb263d6580eb27a7c1af409",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xa2dc8982fcdd030dea03d882f879884440253e330c1568f326fdd227606d7a4f",
+      "signalHash": "0x383c5cdbcbb5c0420a67ab0ae34324e251fabe3034a9f537d543dc3379178881",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x6ce8adbe9dfe6723d1112d0f9aa4a1a3cbb91a9d7feafaef0c46ade2e4adcaf2",
+      "signalHash": "0x8bbb876f849f595ce34479b316d2bc6e96ad32380e7871b5c9f51bcc8c4ca5ee",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x6e254eab0cb41f6897359982089e42e831017029e4d186965ea2269464299991",
+      "signalHash": "0xd6d693a619a2b87c3901aa8a6cd3711c50cb75c8cb11f9147108404c25493367",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x042d1c8b37a9fc7bfc626440ccdad28e1c036d0844be58d7814191f7b27266c8",
+      "signalHash": "0x890ab3a1df08dea21049ea3ab28c9e23c270fd7e4cd1a2f3c531ae1d554300f9",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xb7fb70c9d5da33f20524ae268134a80db7f2f8e28e50f60a6a24e27c096f806b",
+      "signalHash": "0xe1ae361fe76329587a64ef15c4d6fd832f197c6c34b26111e8f36370024ba45f",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x19ada298b99ead6bfc8dfd70d3afc37982d59aa589c64b65f7516a1629cd1faa",
+      "signalHash": "0x14cb1e645658f86c94a715d8fcd1b370e727ab1872f7252185f75488c8a4e863",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x1e0179db8bc38f8ad7ae13d83cdb4f2ba707c3cb7bf976e1707ffec8b286f3dd",
+      "signalHash": "0x261773ec72b0bb63ba8cd8010d0d3a208619e926d7238c768e3f3666c0180454",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xcf498cef7cee741b92a8f47d2fb857854eba3a07947d54125aa797dc83d7786f",
+      "signalHash": "0xcb7e072cbc5ced126c1faf8ba02bafc580fdbf65e9f21cfe99d4909fb5f509bb",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xd570f9e24399c126d10ed8496143f52b737e56792793c209a9a7c814eac86757",
+      "signalHash": "0xe0e41e9fc7c2ecaf86be5003c73afd4e6030ad56ec4c5fcde7eafc77d1e025c6",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "8848",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x1feffad3d053681a641892a5cce24638b66be3204fb73c3c5fd03ccd5d9c56c6",
+      "signalHash": "0x79bdbb593de1ca83fff7f7d7216a6587d3222e9972887888ed5b1c6de1ae50f6",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "8848",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xeab5f967b75cd651f423678699efec18e799fe0ea4ab8fd7778b50ce8e755d9c",
+      "signalHash": "0xdf559a32ecf52f113b0d51701c0870c07065bb207c7a3c3018af359d5649ec42",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "7411",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xc8416bb25172c7719b38d98819467ca89e8f4dcb1ed857eddc4acb0dbcf9ff63",
+      "signalHash": "0x06bd975140018540f69689505cb4a1a3b0e9ddd63806582e0dbb0f8169e610c2",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "7411",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x27d176c618259dbc6c5b8edf2cc1d3c2f4674c942f398507cc040aed0a4ab7fc",
+      "signalHash": "0xa8c6a79e2a54eb07bd4fc9674a4c9de9788aedf3b53ad14db39e369a99bb35e7",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0x23a869f88b155f7190f40e8226122e5502a4e54076cff194fb0dd0bb83e76998",
+      "signalHash": "0x69664a672ae510ab6eba3b234aaa43f3b399806f9e084f75d422ccc3ba92df0e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-19",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 19,
+      "receiptHash": "0xc11a93e68296c58da0398c0796d2acc01ffe9ed77c4e20479a4b504a9fe93cd5",
+      "signalHash": "0x1354e91737b243f2090e8c108e33b3a9d7a8ed54d451727377979ab711ed8427",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0x1c6025e02892de998aea9c17f53c3b74214c637c91c9b77f6c4cab50c3562e49",
+      "signalHash": "0x654f9a6f6acc0fac28edd1472bc065a75e3dbcf5530c6fa33f8a9969bfd449df",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0x16c7a67496c8936e8942a0cd0f90d48d093b4633909fea6b62c1813cfbe6f593",
+      "signalHash": "0xaf91e92cf2bcb21939855546dbcdf9392c56eca76b08926fbac2e534d81e53dd",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0x7565e9fa817ae8db720a43a222006275cf9cf6a985cc37ed0953886bad359dda",
+      "signalHash": "0xa7f683c89583b8113ecd5e6dae9597b7a4ccbac66891f2d4c4127b940f97562b",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0xdde68fdaa346b7b1b87464ee21e1f90f4caeb74f84b36ea146a9ce6e35c41d83",
+      "signalHash": "0x037e2cbeb75a472e35eaebc204ac17d1957dd169cce4b4da207fdda1029a8828",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0x3642e161a698d873f957adad433144e4ff8fb2549772c90aeca4163211c5dc6a",
+      "signalHash": "0xf4037fdf65b284ac18b280a4364f9dee4ecbea43799428b778da8836e55d341d",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0xcadb6656a42baa6649de352bea67d8c4a9d8ad3819a441dbdc573eda69466a3a",
+      "signalHash": "0x416fbc981e7067ae691aa2fc1f17c1d7dade01afa1f65d3fdfd33701a60d6589",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0xeadd1cab6e05a879cd5c8dcf3f3bb281e560f17cb26a8f9e8cd285d2b88a5af2",
+      "signalHash": "0xb5350b81ef632c73cbbf9455cae6d465252f804eb682d523254d874a25968a84",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0x426d22ab45b63be7388d017e26ba717a59dbc7efbb0b0981f56d84915ef80179",
+      "signalHash": "0x031d78415af793664a23b3b56525deae7ebf517f926fe4299618a16ab84e6e7e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0xfbce795da5668648647d660fe3b933bf05eacbe4dded8338da6c96e34390463d",
+      "signalHash": "0x7e8bf5999bfb1914f6bac93aa43d83295a7504bc4196e19b3cdcc9bfd2baec27",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0xbb07d1fcf2c34b103c387ea8eb71ea63c0456cb14e49b1b9188563758a630afb",
+      "signalHash": "0xc17cf2dd22072b7c38d4c41390811833ab8ad948c3b80bf0a5846f816ac11af1",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0x3c61b676ea65c1a84b973ae1fcf35febb9a42d523540df1f664119b8baf2a9b7",
+      "signalHash": "0xb2b7591dd142750a76c67aa7f01e6da9db68be5d64eb0fbf0b855a41a0d5134a",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "731970",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0x9b2681b831d8100c37ad2e002bc58181fc7a68ecb785b4e25e35d6daf0fad75a",
+      "signalHash": "0xeb66c90e22f232fec8af954a356baf09fc7a4f555919f55c5f84d1beecb1ec9e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-11-20",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 23,
+      "receiptHash": "0xfe669f85bc969af41d6d60ec1629f6c2a606084fdf210166c408b58e085bd801",
+      "signalHash": "0xf59525d2c0205bf223b2f1a8ce7c6f8893e95b3b2a1db309dae09235be1a4f7b",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x065899648d7c14903279c346642b8733fc1ab80082259d9fd217da88497e0ae9",
+      "signalHash": "0x63c6da1d0d5ce4b484879323352af706b76dac95fa06e1ba0bc16e4d97251518",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x3d39e7ee71b09bd23a7055bcb09c56511e1cf6563ee802e32e629cb43c040812",
+      "signalHash": "0xfa6cf2538ca6d1e01e2ecfe8dd024172c9f7cc0b38332bcb88057a5230bdbc41",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0xe600e22834ec5db804db8a201fde54fc9c2a8eed50f8c5ef129d8d2e5efd9d12",
+      "signalHash": "0xe3c25f47164b6f99c1fbf4e4080a551aab9ce93ef6fa34ad0869d1bc04d8ecf3",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x25cdeac19f7aa98127a5b6e7aa75ef6d5384952c93f1bd78114a2dca5b2f9cfa",
+      "signalHash": "0xfe7f80bc1d5fbd6873c436144a62b46aa60c8886284810876c5d8d815032b03f",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x29745c7d680709bcd7302cb1b1614b54a3c7d5618a8eca5f398ab490191ae9bf",
+      "signalHash": "0x7030c162d54babcee92916309a69f13f1a717d818ea99ebe7ac55816c7d42d88",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x2627603fce4047376280ede7a95680afe8083da6cec317e9942e58fb46a17786",
+      "signalHash": "0x211f4204cbd21354e1f7a211591d5fbbd57c1cbb65484747f501b466b713e40d",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x4d2bdf3031e46e516c35c23b5bc5d55024988619215e0f2af20ca85dd0cda5cb",
+      "signalHash": "0xdf55bd5f6efd5871ef9e3db12d2e04c5a113c77cc60fdecfce23dd3aab1c5ff1",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x16102b3713969d466e60d2787c365d201a4967f8f3eac6df809c908ab122a6df",
+      "signalHash": "0x617d9baae350e36fae0a2e1337b8216fd7dc07f6f0b3a539195fae622a5aba5e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0xfacc05a613157cad4c8610d6936a15f985fd08ec3fc95e4e984f8ef90766f1a5",
+      "signalHash": "0x62750396fad2bc3882b054cca88cecfebf09aad0ddea8c56129a73ceb3f2b5e9",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x6c52bfdb34e18c4b7488207b2b7f213311bf86bfab8e8dd185d8d84edbaf7689",
+      "signalHash": "0x8d071378cbcdba92d3ba5193d015ef47b5049bcf4aac828a40dd1be279188691",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0xbb037d9b52aa1d2c704d8160e98d0b1d29db13ec3fc58518bfc1f404fb282b74",
+      "signalHash": "0xf67f12016d417bf6a427c6aafde8f27e3ab415af99d84f466f546979db587315",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x863275822f429c202f585dcffcacc92efb1bb25b807cf2fdefe25d568849054d",
+      "signalHash": "0xe90ea69ff5dff6e4541f201698b3a7fd2a924ce8fa846c85f3f72ec4be8b14a0",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0xa6513b043952018cc78c4494041c806b12f13aefd5813dfd6fe00d075bbe6b38",
+      "signalHash": "0x0344281c3342574593dd116846ddf2b0d7e45900c7a280163ab14d59fbd4151e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0xcad01910f43df3426fcab610bb527a138c92d2bb009a637a7c20e9159e2f028d",
+      "signalHash": "0x31c2562d6116659bebea2d404ce0a605702d1ec9f664f6e15a8b4fe672f55774",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x1f1d274c575b32cd62d9ad44920432350da54caead55744a24d7db8f65930846",
+      "signalHash": "0x86e75ed38a712316f80705c471e904c7e22418334c220b15dac190203c1d53e0",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x916600eabef500060d1589eec392d18fa1b806a89e3c3c24f9c5fdb12eff8f73",
+      "signalHash": "0xf87e1aac5c8b8c94a660e6aee4057aca4a3d4ee94054da12af1985e7e746f15f",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "905227",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0xa0b169fcf890318656443478c5c37f4b73ba08fcff04faadf6b384e257ad4318",
+      "signalHash": "0x19c74a6d08454918db8e4963b9ac98044b68d92abce6ccff76af420c70c39458",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "905227",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x1f72eb52ba2d6a2f6b6506df6adea391470052ace35b08e146a22388934a3184",
+      "signalHash": "0xe89227a638723c465292c60f81e65e297dea3614cb3eaef2983b77f410b09eb8",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "8848",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x77fa519de1bead637ae9eadaa68c6ea2387acd732116034f097aa7e1596a54bd",
+      "signalHash": "0x72a86c0976453263c91468dc450d66b71caad759a74af83a39d65e6e1eca1b8d",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "8848",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x6bc978ddbb66bf02addbac3ce4f66822cf7f067ed963a594cbc7b44d0b025afd",
+      "signalHash": "0xf4deb9cce54ef9c1d9f74379e2d3b1677ccfec54722708f4a02a7920743b818c",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "FRAUD_DETECTION_GENERAL",
+      "miner": "9002",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x238b2a73eb8bec94183fa90ed86ca66b974949f508c285f55bea7f4c1247a414",
+      "signalHash": "0x96930fd25be8c0df724018106e1af428c8e76910470dfc454e6b986f820ab765",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "FRAUD_DETECTION_GENERAL",
+      "miner": "9002",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x3d5c944645b24d54ed4168016a67afff3771df884bc5e08e45482c2287447ade",
+      "signalHash": "0x03ea1ca3840676dddd65a2b9913222ef76b60f7bf3aa35b64df34228fb1bcb3e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "29112026",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x5da7646cbcbd5a3546a1e0d0a109f35912a7c154bba5f94d48a3db4622c6f010",
+      "signalHash": "0x7dbe706ffce62f7eea4b8661aa71e60fa1374eba0bd1e2b8f57075f0dd77d8a8",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "miner": "29112026",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x5f356387d75ac38e7334dfe7936dc29b5f83e898c35d7cf01a0c6e13ffdd61bb",
+      "signalHash": "0x392d5e61978715273e777cbbc3cfab3841de3f94ed01f99e0ce8158c516fc8e2",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0x3521495efd29a27886523b530e7a36a5cd7b243567355b3d345ee146af6a5cb6",
+      "signalHash": "0xbb4c63cbb6e0bad6e7ebcd986ff2fcf5d0a5acd6ca876487de456fe646d80478",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-01",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "7423",
+      "costUusdc": "10000",
+      "epoch": 94,
+      "receiptHash": "0xb196762c90b110143e469bbf93f61222ec03b0e575b488d01dd6f8cf50b8f075",
+      "signalHash": "0x6b859375dbad9f49857af41924a10b1659b2ff53f4425e1bf42bfbf8fdd33dde",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-02",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "4414",
+      "costUusdc": "10000",
+      "epoch": 104,
+      "receiptHash": "0x82a494e6a170e9b574f1d6f71bf44ddbf6cc8e531c2eb5e8a6487e4bd8c23389",
+      "signalHash": "0xb27c4c6daa370d785c9e13feabea3daaa78aba4ea81dd2a278723daa00d782f5",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-02",
+      "intent": "CONTENT_MODERATION_GENERAL",
+      "miner": "4414",
+      "costUusdc": "10000",
+      "epoch": 104,
+      "receiptHash": "0x4eb82814741932c20374e87507132a430e7201009c73281774ef7792a766cec7",
+      "signalHash": "0xc71df4114f91eba7e998ecbfcc4350a39f53af49fddc2b0c30aee6bc0dac5754",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x173f45b4010bf36e60123548cd285e23d9374acda0e260118d5d9550a3749d37",
+      "signalHash": "0xf17df65b6f8967bf677b7f429902f266fa6f3c7c3637b45566a65e165fb63bf9",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x636cc33166ca4d28e495427ccda8ad0378a214422b1cdd16424be14adbf50d33",
+      "signalHash": "0x3828fdd4da1ff0eb3db6ec2d88865a1cd684f203876b8ef39eb4b083e987f85c",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "4411",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x26a0b9b92d87c5a9e56122fb1e51593d7bb2a319c59b30d2d4d7d455789ed3b5",
+      "signalHash": "0x0bebd7c29928e360286f839682266d17828e408830b2d1d3a0e7a3b276891be9",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "4411",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x74492b6c04f3d1f3172268ed364e4aa413374f990c278153592d8cbc3b69a202",
+      "signalHash": "0xd81e8364417526b406e2e3cef42edc241d00af43cc97dcc403a7cd66cb7ba1e6",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "4880",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xee1e3b78230602aff65bbe465bfe24a3845fbdeeef11fe0953de9d099cda7279",
+      "signalHash": "0x242123d807fd89d42c2cc1c80714c0beacf0dcce730ffa495225c02601851c9e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "4880",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xc5b17bfdb45049ed375b174024f6f2648436181045c7416fc9135b72fdb794ef",
+      "signalHash": "0x3d553e5e9a9017bd04ff8ab4b2ea2c61c50d7ea705315ae24ddd3b33724841b4",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x9bf8c5bc20fe280395bc09ddf529858d9353561279296759091aa9810fca252a",
+      "signalHash": "0x7545ed56b4069142cd577ea4b20ddef846c33f6490893a2d9a69e27f478e2951",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x7305091e72bf512eedb321196a0b91ca35a8e401cd9d90853a924eb4262462d7",
+      "signalHash": "0x4b4721094ee86f596dca52da273c2f77d9c566e489ad9cf9b07d34a71c150285",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "4411",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xb4d245d4d748a745d0dc99ce95cf495359e0adfd977df177a2af330d1ce8c608",
+      "signalHash": "0x37c031681c4f96d2dcbecc263e4cb2a15b8c6ecff1ae67a55b860e34010ddce6",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "4411",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xad1ad35e9de630fee658c72dc1f93c7dfdb3b3278358a6907d57b680aee7be16",
+      "signalHash": "0x3324edb55ec41150c88266df4a19cd56192a769abd068a87125c979452c2bb9e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xf71044872a83d7af8442edf83edb52781ed653890ffb6edd2b0a8c09cb8f8880",
+      "signalHash": "0x666042f0e8d60f7afe91c7b50d67fb50cf527c7c069916a6eb7544c7c7b7e6fc",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xc00734e3d3c4edb2b0a589eef140e76f326e62038d676aeb90df29028bdc4d81",
+      "signalHash": "0x43d2937d63812ac718de9509e6e1205692398b905d864b20fb7160cb668b077d",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xa77bcc366a83729188a7b9db25be925c3780f1c19eb5580b40a4ef627ed2ee49",
+      "signalHash": "0x83637999d71e9828913248676952f9b81c618753dccb54262cf7ce4afc10f912",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x66076cb4abf5f6f3b8f41f4c71ad72bd946b6cbb6d04a444596472a5f45b395f",
+      "signalHash": "0x28567cda20a3920ca635d5b161d5fd82f05246cf06d6fd326eaa6ff98b111539",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x58a485f2ff9787a911474b2d055265a9b0eee6de0cc57965f49e7be7b8ba8259",
+      "signalHash": "0x1958084d9209166dae1b030d9c2adb13979efe7b7282a210dc760356c2aac076",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x888d9c6354a2791b01867e7877464498501167ab7459c3a097a4f70d3249f395",
+      "signalHash": "0xb985f07413029d1248a4864f8f04f53fd617d0e49d73fc9851ce7b4c1a39345e",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x9eb886c6c0fe8502642c200ffda51212c2c7a6c2e1bfcdbadbc1399d665148f8",
+      "signalHash": "0x5b993f135c88df4b2b91fd7ac2c92189693f31da60467788a8e2f7f6712b5f88",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x5a35a5d3517c051710f4de579e443065a62e84268cb3350f9b3e884bef9c61ba",
+      "signalHash": "0x0baabf51cc0609c5f2620a72b25bfcdb8e5e21c8159a4767f1557b6f83a3a151",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xaade9d02f848204a3dd52e8ed460a227d0cf22ac404e076435621ab8e7120b15",
+      "signalHash": "0xb283a9be7bc0053b27d21e383c8db6406d3ea1b52272df0c0b906da88b05fb85",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xc830c2445259b85f82fd46d88f8fb5b657413ba1778916ac0a22d4d37688007c",
+      "signalHash": "0x712f3bf556a04e40bf9d7aed4202f3831bb2a0e805e99c2bc0a55d75943295b9",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x1caf86daf27635c4172e2536708c53475a45295a3bf4803642c6417e887f95d7",
+      "signalHash": "0xaf7f2d2e042073e565107359c1dfefbd7d706b4e6e08033872328e4cc6b996ca",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x5ead0fa87dd971d75476aaa3bcdf72dd66d64b940fcd71ebc8fb4f0ce46a14fd",
+      "signalHash": "0x55c2ba6b0da3dfa6422af72037ad440d4c159b0e3f2088dac4ac2026dde3c471",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xfb61aabfd09faf42eb0b869623dc7d6ba7c8a7a192cc464a2627b361082893be",
+      "signalHash": "0x84ebf2ee95af299f6c622a7d295aa75c79af36ae79bd741a574c828ad54a7bbe",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x31f6674373b13234f765651a859fec35cc6521f29ba2399372b02e1878885a38",
+      "signalHash": "0x4f5a049953e3c48b2ba47b674a19da1537c75b0fec50103e55436433ec4ac172",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x02d9e1d9adfbae047c5676b91c78c0292a965651800bcbe2a5049521fccb6818",
+      "signalHash": "0xeee24a34a6ced51274afab83c70effe6daec6a6bbe0a494ee83967b102ab838c",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x2ab9040784cdee18f4d635662ded5e7f23b81f92863fddd872f9ce90fd878c5c",
+      "signalHash": "0x72b7b5db3cfe8c35c91e0cb6128a9b6e4ea1e03a481be3924f8cd7a9b85cb55b",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x87b0ea51c19b431f4025cfd95191a16c1c0eb591975ef81787de94c36b071417",
+      "signalHash": "0x8fa3fd6c910fa5ac97cefb6b8e094b705f18a7c972552c94f374e80416d7173a",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xe00c80e771b4d5ca5ec6c2a58cebbb0340262cf56185b06e1a3126a26a3fb03f",
+      "signalHash": "0x7307df80a886815c5c572f85ab356a85cf3d087b6508688d91d61eddbc68e9c8",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x5affcab6158e8ddc0f34397ff415a2c0dc821460914c88e7ee2861b9a94184a7",
+      "signalHash": "0xd7e0be5dd675b6ac876812f3d5f0d1bb390790dd8c6bda3f1091aa86bf4b9b72",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xf886867239f86be7baae1ecfab8ece10972b61b58097db94f6d58373ef65f04d",
+      "signalHash": "0x26b75c9408415b80d34026921df7306e9ce9dee079859507bee3631a1c9917d3",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x4b0cbb37c4ded5a93d120a9b1ec759cf2d104bf2102a6ad13724a193c4aac8c6",
+      "signalHash": "0xfb72d659a173757776a4bf6d9e17e06f48959e57138e8cb2dfdeb96d609b0fbc",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x0c68b52b24824f4c580b53ae455f0cb617085e7721f69bab331863ede8b8a0f1",
+      "signalHash": "0x2110c83b6d72f212c5ccdef134f8976db3da16e9bb3ef71493c129b32729fe4a",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xbecd5b9073a870c7b97269078db0f19062cf5bc2a3c66c32276f06f4e43ec7ea",
+      "signalHash": "0x86c711c516f9bc8ed5a38a03fc5925ef8cad87c458f1a77dd8e34196eabd066a",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xc8d748e67f14f3525619c7f971731e824f52d6dba327cec589f0aee15b6100cb",
+      "signalHash": "0x1947cb25b0e447f6842b96511e178ef49cdcae7e271b968867684575674614ed",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x6f8683eaca3e1f9162832c24511b83270ed6678efe655d71ca120b821f038b69",
+      "signalHash": "0xe7c71776fead690a5421755ddc63c3428dbac8fc4fae7120ce5ec8e8e13971a5",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x2b974e099c2d8bb324ccf65af6bd697f996119199b56f9ee39d6b7a40a18f39d",
+      "signalHash": "0x3cd0d6e4c2d2d2e4247fb460f70a950bc4f24e90ebbeea5018036092eea0d15d",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xb23b782142d02d9495d3cfcf47ce05251231a298ba43996b7ceec0c6bd82329c",
+      "signalHash": "0x819dbe1db0c3177d17488447046358c56c8ff9cad9101c17684b11b5aac3a75f",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0xe818568be93b03df5ba7e8b83e27e3657d36a4ef3f6a1664ddf6a0f68f1f4f05",
+      "signalHash": "0x556a60bdcc86e0d1f91a5100b6d2992c6de6fb1c8799a8caf1f665cd6cbfab04",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x3762b2da764652086aef6dac5084dfaa7297c82b3ad2ec305f6d87b6bd3635dc",
+      "signalHash": "0x962e8eb2a58d2e7f3de43e2878301475af3d3ccecb338913cc0c18eddcd779b4",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x0b552c74d5395156b632eac768c234f7d7650dde707b664c6a0e1ec0868e5ada",
+      "signalHash": "0xca0c879b91c69ba5a892db9ca4122ba057e6e0351f21af3ee79b904e62cae790",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TEXT_CLASSIFICATION_GENERAL",
+      "miner": "2951",
+      "costUusdc": "10000",
+      "epoch": 107,
+      "receiptHash": "0x4b2917e1e37e20d5bf9ee8d24260ece6aa2b67fddedf4fc1cd3ef482311b2bdb",
+      "signalHash": "0x7b4b40e7bd581ce38a39663d3d76cc94d6b83d62d89c2d06fa87f59d61dc6386",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "LLM_OUTPUT_EVALUATION_GENERAL",
+      "miner": "4880",
+      "costUusdc": "10000",
+      "epoch": 108,
+      "receiptHash": "0x1bc50aa3f2f92e581b96df7e49b195c2968592585879ed2ad670445e910801ee",
+      "signalHash": "0x2b66c2b7b3b449824e22a0ce0b99d18969dbea841d574b4074bee9fa57d3afb8",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+      "miner": "4877",
+      "costUusdc": "10000",
+      "epoch": 109,
+      "receiptHash": "0xf9269e2b87b60e77be32e5dd57ae2e251266839d890062df5d1b4f0f64961fcf",
+      "signalHash": "0xc03b3149814751e1ed84c19c792e68eda100c0b643dc62639bc295d616c231e3",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    },
+    {
+      "day": "2026-12-03",
+      "intent": "ONCHAIN_TX_LOOKUP_GENERAL",
+      "miner": "5051",
+      "costUusdc": "10000",
+      "epoch": 110,
+      "receiptHash": "0xc91ff462d88b44be7f5df1232fdc9b9b2b461d2378458a1b6e819176986c835a",
+      "signalHash": "0x697065fdd5db44033d3a003b77e148e49fc2f72a761a1cf17c210a43a32c3227",
+      "payer": "0x6858f04557aaed3a60ea81fa0b338fc2aa658e52"
+    }
+  ]
+}
