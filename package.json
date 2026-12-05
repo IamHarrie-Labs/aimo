@@ -12,7 +12,7 @@
   "homepage": "https://aimo-one.vercel.app/",
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server.mjs",
-    "test": "node --disable-warning=ExperimentalWarning --test core.test.mjs engine.test.mjs telegraph.test.mjs weather-repair.test.mjs scenarios.test.mjs mcp.test.mjs network.test.mjs integrations.test.mjs commerce.test.mjs identity.test.mjs settlement-check.test.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test core.test.mjs engine.test.mjs telegraph.test.mjs weather-repair.test.mjs scenarios.test.mjs mcp.test.mjs network.test.mjs integrations.test.mjs commerce.test.mjs identity.test.mjs settlement-check.test.mjs fraud-miner.test.mjs",
     "eval": "node --disable-warning=ExperimentalWarning benchmark.mjs",
     "eval:live": "node --disable-warning=ExperimentalWarning --env-file=.env benchmark.mjs --live",
     "replay": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env cli.mjs replay",
@@ -70,6 +70,8 @@
     "engine.mjs",
     "commerce.mjs",
     "identity.mjs",
+    "scan.mjs",
+    "fraud-miner.mjs",
     "settlement-check.mjs",
     "job-fund.mjs",
     "commerce-demo.mjs",
