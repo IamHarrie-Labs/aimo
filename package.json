@@ -26,6 +26,7 @@
     "eval:public": "node --disable-warning=ExperimentalWarning publiceval.mjs",
     "eval:classifier": "node --disable-warning=ExperimentalWarning classifiereval.mjs",
     "identity": "node --disable-warning=ExperimentalWarning identity.mjs",
+    "miner:register": "node --disable-warning=ExperimentalWarning --env-file=.env register-miner.mjs",
     "buyer-evidence": "node --disable-warning=ExperimentalWarning buyer-evidence.mjs",
     "settlement-check": "node --disable-warning=ExperimentalWarning --env-file=.env settlement-check.mjs",
     "commerce": "node --disable-warning=ExperimentalWarning commerce-demo.mjs",

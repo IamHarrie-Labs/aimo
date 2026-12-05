@@ -1,0 +1,16 @@
+{
+  "slug": "aimo-fraud-check",
+  "registrationId": "6348",
+  "intents": [
+    "FRAUD_DETECTION_GENERAL"
+  ],
+  "yamlUrl": "https://aimo-one.vercel.app/miner.yaml",
+  "yamlHash": "0x0bff44deb6aa986563b934040b6426bcc34506f0226159ec7e33b9a3a4a5d901",
+  "feeAddress": "0x6858f04557AAED3a60Ea81fa0b338fc2Aa658e52",
+  "minPriceUsdc": "10000",
+  "diamond": "0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b",
+  "chain": "Ethereum Sepolia",
+  "tx": "0xc01b09f2c2ef8d8ce0483a7451dadea8b7ec31bf51f5597323b104bad5045f96",
+  "block": "12274725",
+  "at": "2026-12-05T07:56:30.347Z"
+}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+AIMO is now also a Telegraph miner: `aimo-fraud-check`, id 6348, for FRAUD_DETECTION_GENERAL (`fraud-miner.mjs`, `api/fraud.mjs`, `docs/fraud-miner.md`). The scanner moved to `scan.mjs` so it loads without storage. 63 tests.
+
 ERC-8004 identity for agent commerce (use case #50). A job can name its provider's agentId. AIMO reads the Sepolia Identity Registry and only funds the wallet that agent published, then reads it again before paying (`identity.mjs`, `npm run identity`, MCP tool `aimo_job_verify_provider`). Live evidence: `output/evidence/erc8004-live.json`.
 
 A funded job for an outside agent (use case #55). `npm run settlement-check` buys a transaction confirmation from ChainWire (Telegraph miner 5051) through Telegraph's Sepolia escrow and accepts it only if every field matches AIMO's own chain read. Live evidence: `output/evidence/settlement-check-live.json`. 58 tests.
