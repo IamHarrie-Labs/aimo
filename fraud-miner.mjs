@@ -384,7 +384,100 @@ export async function assessTransaction(hash, text) {
   return inconclusive(hash, "The transaction hash wasn't found on Ethereum, Base or Sepolia, so there's nothing to judge.");
 }
 
+// GoPlus Security's public API (no key): address flags from SlowMist,
+// BlockSec and others, and token-contract checks. Absence of a flag is not
+// proof an address is clean, and the answer says so.
+const GOPLUS = "https://api.gopluslabs.io/api/v1";
+const GOPLUS_CHAIN = { ethereum: "1", base: "8453" };
+const ADDRESS_FLAGS = [
+  ["sanctioned", 0.8, "on a sanctions list"],
+  ["stealing_attack", 0.75, "tied to theft or a hack"],
+  ["phishing_activities", 0.75, "tied to phishing"],
+  ["cybercrime", 0.7, "tied to cybercrime"],
+  ["money_laundering", 0.7, "tied to money laundering"],
+  ["financial_crime", 0.7, "tied to financial crime"],
+  ["blackmail_activities", 0.7, "tied to blackmail or extortion"],
+  ["darkweb_transactions", 0.65, "transacted with darkweb markets"],
+  ["fake_kyc", 0.6, "used fake KYC"],
+  ["honeypot_related_address", 0.65, "linked to honeypot tokens"],
+  ["fake_token", 0.6, "linked to fake tokens"],
+  ["malicious_mining_activities", 0.5, "linked to malicious mining"],
+  ["blacklist_doubt", 0.45, "on a suspected blacklist"],
+  ["mixer", 0.45, "used a mixer"],
+  ["fake_standard_interface", 0.4, "a contract with a fake token interface"],
+  ["gas_abuse", 0.3, "linked to gas abuse"],
+];
+
+async function goplus(path) {
+  const res = await fetch(`${GOPLUS}${path}`, { signal: AbortSignal.timeout(7000) });
+  const body = await res.json();
+  if (body?.code !== 1 || !body.result) throw new Error(body?.message ?? "no result");
+  return body.result;
+}
+
+async function reputation(address, chain) {
+  const id = GOPLUS_CHAIN[chain];
+  if (!id) return null;
+  const found = [];
+  let sources = "";
+  try {
+    const r = await goplus(`/address_security/${address}?chain_id=${id}`);
+    sources = r.data_source || "";
+    for (const [key, weight, what] of ADDRESS_FLAGS) if (r[key] === "1") found.push({ name: key.replace(/_/g, " "), weight, evidence: `GoPlus: ${what}${sources ? ` (${sources})` : ""}` });
+    if (Number(r.number_of_malicious_contracts_created) > 0)
+      found.push({ name: "created malicious contracts", weight: 0.7, evidence: `GoPlus: created ${r.number_of_malicious_contracts_created} malicious contracts` });
+  } catch {
+    return null;
+  }
+  return { found, sources };
+}
+
+async function tokenChecks(address, chain) {
+  const id = GOPLUS_CHAIN[chain];
+  if (!id) return null;
+  try {
+    const all = await goplus(`/token_security/${id}?contract_addresses=${address}`);
+    const t = all[address.toLowerCase()];
+    if (!t || !t.token_symbol) return null;
+    const found = [];
+    const add = (cond, name, weight, evidence) => cond && found.push({ name, weight, evidence: `GoPlus token check: ${evidence}` });
+    add(t.is_honeypot === "1", "honeypot", 0.9, "buyers can't sell");
+    add(t.cannot_sell_all === "1", "can't sell all", 0.55, "holders can't sell their whole balance");
+    add(Number(t.sell_tax) >= 0.5, "extreme sell tax", 0.8, `sell tax ${Math.round(Number(t.sell_tax) * 100)}%`);
+    add(Number(t.sell_tax) >= 0.1 && Number(t.sell_tax) < 0.5, "high sell tax", 0.45, `sell tax ${Math.round(Number(t.sell_tax) * 100)}%`);
+    add(t.hidden_owner === "1", "hidden owner", 0.5, "the contract has a hidden owner");
+    add(t.can_take_back_ownership === "1", "ownership can be taken back", 0.45, "renounced ownership can be reclaimed");
+    add(t.owner_change_balance === "1", "owner can change balances", 0.6, "the owner can edit holders' balances");
+    add(t.selfdestruct === "1", "self-destruct", 0.45, "the contract can self-destruct");
+    add(t.is_blacklisted === "1", "blacklist function", 0.3, "the owner can blacklist addresses");
+    add(t.transfer_pausable === "1", "pausable transfers", 0.25, "transfers can be paused");
+    add(t.is_mintable === "1" && t.owner_address && !/^0x0{40}$/i.test(t.owner_address), "owner can mint", 0.3, "an owner can mint new supply");
+    add(t.is_open_source === "0", "closed source", 0.4, "the contract source isn't verified");
+    return { symbol: t.token_symbol, name: t.token_name, holders: t.holder_count, found };
+  } catch {
+    return null;
+  }
+}
+
 export async function assessAddress(address, text) {
+  // Reputation first, on the chain the question names (Ethereum otherwise),
+  // so a flagged address is caught even when a chain read fails.
+  const home = /\bbase\b/i.test(text) ? "base" : "ethereum";
+  if (!/\bsepolia\b/i.test(text)) {
+    const [rep, token] = await Promise.all([reputation(address, home), tokenChecks(address, home)]);
+    const found = [...(rep?.found ?? []), ...(token?.found ?? [])].sort((a, b) => b.weight - a.weight);
+    if (found.length) {
+      const risk = combine(found.map((f) => f.weight));
+      const what = token ? `the ${token.name ?? token.symbol} (${token.symbol}) token contract` : "an address";
+      return {
+        verdict: verdictFor(risk, found.filter((f) => f.weight >= 0.35).length),
+        risk_score: round(risk),
+        signals: found.map((f) => `${f.name}: ${f.evidence}`),
+        summary: `${address} is ${what} on ${home}, flagged for ${found.slice(0, 3).map((f) => f.name).join(", ")}. ${risk >= 0.6 ? "Don't send funds to it or interact with it." : "Treat it with caution and check before sending funds."}`,
+        kind: "address",
+      };
+    }
+  }
   for (const chain of chainsFor(text)) {
     let code, nonce, balance;
     try {
@@ -401,6 +494,32 @@ export async function assessAddress(address, text) {
     if (!isContract && sent === 0 && BigInt(balance) === 0n && chain !== chainsFor(text).at(-1)) continue;
     const facts = [`${chain}: ${isContract ? "a contract" : "a plain wallet"}, ${sent} transactions sent, balance ${Number(BigInt(balance)) / 1e18} native`];
     if (!isContract && sent === 0) facts.push("never sent a transaction: a new or unused address, which is common for one-time scam deposit addresses but also for new users");
+    const [rep, token] = await Promise.all([reputation(address, chain), isContract ? tokenChecks(address, chain) : null]);
+    if (rep || token) {
+      const found = [...(rep?.found ?? []), ...(token?.found ?? [])].sort((a, b) => b.weight - a.weight);
+      const what = token ? `the ${token.name ?? token.symbol} (${token.symbol}) token contract` : isContract ? "a contract" : "a wallet";
+      if (found.length) {
+        const risk = combine(found.map((f) => f.weight));
+        const verdict = verdictFor(risk, found.filter((f) => f.weight >= 0.35).length);
+        return {
+          verdict,
+          risk_score: round(risk),
+          signals: [...found.map((f) => `${f.name}: ${f.evidence}`), ...facts],
+          summary: `${address} is ${what} on ${chain}, flagged for ${found.slice(0, 3).map((f) => f.name).join(", ")}. ${risk >= 0.6 ? "Don't send funds to it or interact with it." : "Treat it with caution and check before sending funds."}`,
+          kind: "address",
+        };
+      }
+      const used = isContract || sent > 0;
+      return {
+        verdict: used ? "LOW" : "INCONCLUSIVE",
+        risk_score: used ? 0.15 : 0.35,
+        signals: [`no security flags from GoPlus${rep?.sources ? ` (${rep.sources})` : ""}${token ? `; token checks clean for ${token.symbol}` : ""}`, ...facts],
+        summary: used
+          ? `${address} is ${what} on ${chain} with no fraud, theft, phishing or sanctions flags in GoPlus's data${token ? " and no honeypot, sell-tax or owner-control red flags" : ""}. That lowers the risk but isn't proof: new scams aren't listed yet.`
+          : `${address} has no flags and no activity on ${chain}: nothing to judge it by. Scam deposit addresses are often fresh, so verify who gave it to you.`,
+        kind: "address",
+      };
+    }
     return {
       ...inconclusive(address, `AIMO read the address from the chain but has no scam reports or transaction history to judge it by. ${isContract ? "It's a contract." : `It's a plain wallet that has sent ${sent} transactions.`}`),
       signals: facts,

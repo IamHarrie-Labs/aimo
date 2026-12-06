@@ -12,5 +12,14 @@
   "chain": "Ethereum Sepolia",
   "tx": "0xc01b09f2c2ef8d8ce0483a7451dadea8b7ec31bf51f5597323b104bad5045f96",
   "block": "12274725",
-  "at": "2026-12-05T07:56:30.347Z"
+  "at": "2026-12-05T07:56:30.347Z",
+  "updates": [
+    {
+      "yamlHash": "0x9482f20bbf01f0583e9ed240d6e57bf34eece9c06428c28367d58355a054003a",
+      "tx": "0x70bc29efaa3b850de8b745871d49f603274f15fc12ab2e7f7c074183d72832af",
+      "block": "12281879",
+      "at": "2026-12-06T11:01:02.915Z",
+      "why": "version 1 rejected by validation (0 of 5 graded answers passed)"
+    }
+  ]
 }

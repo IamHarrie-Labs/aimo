@@ -9,7 +9,7 @@ description: >-
   instructions. Exact checks come first: documented frauds with a conviction or regulator charge (Bitconnect,
   OneCoin, FTX, Terra, Madoff and more) and well-known addresses (the Ronin and Bybit exploiters, Tornado
   Cash, major token contracts) are named with their source; EVM transactions are read from Ethereum, Base or
-  Sepolia for drainer approvals; links are checked for punycode and look-alike brand domains; text is checked
+  Sepolia for drainer approvals; wallet and token addresses are checked against GoPlus Security's flags (sanctions, theft, phishing, laundering, mixers) and token checks (honeypot, sell tax, owner controls); links are checked for punycode and look-alike brand domains; text is checked
   for payee changes, secrecy, credential requests, look-alike letters, text aimed at an AI agent and about 35
   fraud typologies (card testing, account takeover, SIM swap, mule activity, rug pulls, Ponzi schemes, refund
   and insurance fraud, wallet drainers, address poisoning). Free text also gets a language-model judgement
@@ -60,7 +60,7 @@ endpoints:
               What to assess, copied from the question in full: the scenario or question as asked, the whole
               message or email text, the link, the 0x address or 0x transaction hash (with the chain name when
               it is not Ethereum), or the scheme or company name. Do not summarise; the exact wording is what
-              gets checked.
+              gets checked. Also accepted as q, query or question.
 
 input_schema:
   type: object

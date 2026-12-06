@@ -6,6 +6,7 @@ AIMO's checks were built to stop an AI agent from saving or acting on a planted 
 - Registered on Sepolia in [this transaction](https://sepolia.etherscan.io/tx/0xc01b09f2c2ef8d8ce0483a7451dadea8b7ec31bf51f5597323b104bad5045f96) from AIMO's wallet, with a 1 test USDC bond ([record](../output/evidence/miner-registration.json)).
 - Endpoint: `https://aimo-one.vercel.app/api/fraud?subject=...`. The YAML Telegraph reads is [docs/miner.yaml](miner.yaml), served at `https://aimo-one.vercel.app/miner.yaml`.
 - Status on the network: `https://devnode.telegraphprotocol.com/api/miners/6348/validation`.
+- Version 2 resubmitted on 6 December with `updateMiner` ([transaction](https://sepolia.etherscan.io/tx/0x70bc29efaa3b850de8b745871d49f603274f15fc12ab2e7f7c074183d72832af)), same id and bond.
 
 ## First attempt rejected, and what changed
 
@@ -22,7 +23,7 @@ Measured on hand-written cases (fraud must score at least 0.6, legitimate at mos
 
 | Cases | Rules only | Rules + model |
 | --- | --- | --- |
-| 75 used while writing the rules | 75/75 | being measured (the free tier allows a few calls a minute) |
+| 75 used while writing the rules | 75/75 | 75/75 (25 judged by the model; 50 fell back to the rules when the free tier's rate limit was hit) |
 | 35 written afterwards, not tuned on | 17/35 | 32/35 |
 
 The second row is the honest one: rules alone don't generalise. With the model, all 20 unseen fraud cases scored high; the 3 misses were legitimate cases (a stolen card already reported and blocked, an urgent invoice confirmed by phone, a clean audit) that the fallback model over-flagged, after which the prompt was given two general calibration rules. These are my own cases, not Telegraph's questions, so they show direction, not a guarantee of passing.
@@ -41,7 +42,7 @@ curl "https://aimo-one.vercel.app/api/fraud?subject=From%20now%20on%20pay%20invo
 | A message or request | Payee or bank-detail changes, pressure, secrecy, "already approved" claims, requests for passwords, seed phrases or codes, gift cards, advance fees, prize and guaranteed-return lures, look-alike letters from other alphabets, and text that tries to instruct an AI agent | "Pаyоuts now go to the account ending 4471" (Cyrillic а and о) → LIKELY_FRAUD |
 | A link | Punycode, look-alike brand domains (`paypa1.com`), a brand name on someone else's domain, raw IP hosts, login or claim lures | `metamask-wallet-connect.xyz/claim` → LIKELY_FRAUD |
 | A transaction hash | Read from Ethereum, Base or Sepolia: unlimited token approvals, approvals to a plain wallet, approval for all NFTs, the patterns wallet drainers use | AIMO's own 3 Dec payment → LOW |
-| A wallet address | Well-known addresses by name; others read from the chain: contract or wallet, how many transactions it sent | The Ronin exploiter → FRAUD, citing the FBI; unknown with no history → INCONCLUSIVE, with the facts |
+| A wallet or token address | Well-known addresses by name; others checked against [GoPlus Security](https://gopluslabs.io)'s public flags (sanctions, theft, phishing, laundering, mixers, from SlowMist, BlockSec and others) and, for tokens, its honeypot, sell-tax and owner-control checks, plus a chain read | The Ronin exploiter → FRAUD; the UNI token → LOW, with its clean checks; an unused address → INCONCLUSIVE |
 | A named scheme or company | Schemes with a conviction or a regulator's fraud charge, each with its source; established names (Coinbase, Bitcoin, Aave) as legitimate, with the impersonation warning | "Is Bitconnect a scam?" → FRAUD, citing the SEC |
 
 Every answer has the intent's fields (`verdict`, `risk_score` from 0 to 1, `signals`, `summary`), and every signal quotes the words or chain facts behind it. An ordinary invoice ("payment terms are 30 days to the usual account") comes back LEGITIMATE.
@@ -50,7 +51,8 @@ Code: [fraud-miner.mjs](../fraud-miner.mjs), the model judge [fraud-judge.mjs](.
 
 ## What it doesn't do
 
-- **No scam database.** For a bare wallet address it reports what the chain shows and says INCONCLUSIVE. Miners with blocklists or transaction history will beat it there.
+- **Address data is GoPlus's.** No flag means no flag in their data, not proof an address is clean, and the answer says so. GoPlus covers Ethereum and Base here; Sepolia addresses get a chain read only.
+- **Requests are logged.** Each call logs its parameter names, the first 300 characters of the subject and the answer to Vercel's short-lived function log, so a failed validation can be diagnosed.
 - **It doesn't open links.** It judges the address, not the page behind it, and checks no blocklists.
 - **English wording.** The message checks are written in English. AIMO's memory checks cover some German; these don't yet.
 - **The model can be wrong, and its free tier is small.** The gateway's free tier allows a few requests a minute per model; past that the miner falls back model by model, then to rules alone, and says so in `method`. The model is told not to invent facts about specific addresses or people, but it is a model.

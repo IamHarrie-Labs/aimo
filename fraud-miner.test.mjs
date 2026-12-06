@@ -118,3 +118,15 @@ test("fraud judge: falls back to the next model and normalises its answer", asyn
   assert.equal(j.model, "b/two");
   assert.throws(() => parseJudgement('{"verdict":"MAYBE","risk_score":0.4}'));
 });
+
+test("fraud miner endpoint reads the question however the caller names it", async () => {
+  const { readSubject } = await import("./api/fraud.mjs");
+  assert.equal(readSubject({ subject: "a" }), "a");
+  assert.equal(readSubject({ q: "b" }), "b");
+  assert.equal(readSubject({}, { query: "c" }), "c");
+  assert.equal(readSubject({}, { params: { subject: "d" } }), "d");
+  assert.equal(readSubject({}, { whatever: "e" }), "e");
+  assert.equal(readSubject({}, "plain text question"), "plain text question");
+  assert.equal(readSubject({ subject: ["x", "y"] }), "x y");
+  assert.equal(readSubject({}, { a: "1", b: "2" }), "");
+});
