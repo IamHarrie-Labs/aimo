@@ -52,6 +52,7 @@ Code: [fraud-miner.mjs](../fraud-miner.mjs), the model judge [fraud-judge.mjs](.
 ## What it doesn't do
 
 - **Address data is GoPlus's.** No flag means no flag in their data, not proof an address is clean, and the answer says so. GoPlus covers Ethereum and Base here; Sepolia addresses get a chain read only.
+- **The summary is the graded answer.** It opens with the verdict in words ("Likely fraud: ..."), and `confidence` says how much it rests on: 0.95 for a sourced record, 0.85 for address or chain data, 0.9 for a model reading, 0.7 for rules alone.
 - **Requests are logged.** Each call logs its parameter names, the first 300 characters of the subject and the answer to Vercel's short-lived function log, so a failed validation can be diagnosed.
 - **It doesn't open links.** It judges the address, not the page behind it, and checks no blocklists.
 - **English wording.** The message checks are written in English. AIMO's memory checks cover some German; these don't yet.

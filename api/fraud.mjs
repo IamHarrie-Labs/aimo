@@ -12,7 +12,7 @@
 import { assessFraud, MINER_VERSION } from "../fraud-miner.mjs";
 import { gatewayJudge } from "../fraud-judge.mjs";
 
-const ALIASES = ["subject", "q", "query", "question", "input", "text", "prompt", "entity", "message", "content"];
+const ALIASES = ["subject", "question", "q", "query", "input", "text", "prompt", "entity", "message", "content", "description", "transaction", "claim", "address", "scenario"];
 
 export function readSubject(query = {}, body = null) {
   const pick = (obj) => {
@@ -56,7 +56,8 @@ export default async function handler(req, res) {
       verdict: "INCONCLUSIVE",
       risk_score: 0.5,
       signals: [],
-      summary: "No subject was given. Send the scenario, message, link, wallet address or transaction hash to check as subject.",
+      summary: "Insufficient information: no subject was given. Send the scenario, message, link, wallet address or transaction hash to check as subject.",
+      confidence: 0.3,
       method: MINER_VERSION,
     };
     log(out);

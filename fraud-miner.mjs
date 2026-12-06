@@ -626,10 +626,33 @@ export async function assessFraud(subjectRaw, { judge = null } = {}) {
     subject: subject.length > 300 ? subject.slice(0, 297) + "..." : subject,
     verdict: result.verdict,
     risk_score: result.risk_score,
+    // Telegraph grades the summary as the answer, so it opens with the
+    // verdict in words and then names the pattern and the decisive signal.
+    summary: `${VERDICT_WORDS[result.verdict] ?? result.verdict}: ${result.summary}`,
     signals: result.signals,
-    summary: result.summary,
+    confidence: confidenceFor(result, method),
     kind: result.kind,
     method,
     as_of: new Date().toISOString(),
   };
+}
+
+export const VERDICT_WORDS = {
+  FRAUD: "Fraud",
+  LIKELY_FRAUD: "Likely fraud",
+  SUSPICIOUS: "Suspicious",
+  LEGITIMATE: "Likely legitimate",
+  LOW: "Low risk",
+  ELEVATED: "Elevated risk",
+  HIGH: "High risk",
+  INCONCLUSIVE: "Insufficient information",
+};
+
+// How much the answer rests on: a sourced record or flags, a model reading
+// with the rules, or the rules alone.
+function confidenceFor(result, method) {
+  if (result.verdict === "INCONCLUSIVE") return 0.3;
+  if (result.kind === "known") return 0.95;
+  if (result.kind === "address" || result.kind === "transaction") return 0.85;
+  return method.includes("+") ? 0.9 : 0.7;
 }
