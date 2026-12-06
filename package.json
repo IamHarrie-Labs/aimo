@@ -73,6 +73,7 @@
     "identity.mjs",
     "scan.mjs",
     "fraud-miner.mjs",
+    "fraud-judge.mjs",
     "settlement-check.mjs",
     "job-fund.mjs",
     "commerce-demo.mjs",

@@ -1,6 +1,7 @@
 // Registers AIMO's fraud-check miner on Telegraph's Sepolia Diamond.
 //   npm run miner:register              # dry run: balances, bond quote, simulated call. Sends nothing.
 //   npm run miner:register -- --send    # approve the bond and register (needs gas and test USDC)
+//   npm run miner:register -- --update 6348 [--send]   # resubmit a rejected registration with the current YAML
 // The YAML at MINER_YAML_URL must be byte-identical to docs/miner.yaml.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -15,6 +16,8 @@ const YAML_URL = process.env.MINER_YAML_URL ?? "https://aimo-one.vercel.app/mine
 const INTENTS = ["FRAUD_DETECTION_GENERAL"];
 const MIN_PRICE = 10000n; // 0.01 test USDC, the floor
 const send = process.argv.includes("--send");
+const updateIdx = process.argv.indexOf("--update");
+const updateId = updateIdx > 0 ? BigInt(process.argv[updateIdx + 1]) : null;
 
 const account = privateKeyToAccount(process.env.EVM_PRIVATE_KEY);
 const pub = createPublicClient({ chain: sepolia, transport: http(RPC) });
@@ -26,6 +29,7 @@ const erc20 = parseAbi([
 ]);
 const reg = parseAbi([
   "function registerMiner(string,bytes32,address,uint256,string[]) returns (uint256)",
+  "function updateMiner(uint256,string,bytes32,address,uint256,string[]) returns (uint256)",
   "function isCanonicalIntent(string) view returns (bool)",
   "function quoteMinerBond(uint256) view returns (uint256,uint256)",
   "function minerBondOf(address) view returns (uint256,uint256,uint256)",
@@ -54,6 +58,26 @@ console.log(`gas       ${Number(eth) / 1e18} Sepolia ETH`);
 console.log(`test USDC ${Number(usdc) / 1e6} held, ${Number(allowance) / 1e6} approved, bond needs ${Number(need) / 1e6}`);
 
 const args = [YAML_URL, yamlHash, account.address, MIN_PRICE, INTENTS];
+if (updateId !== null) {
+  // The bond is already held for this registration; only the YAML changes.
+  const call = { account, address: DIAMOND, abi: reg, functionName: "updateMiner", args: [updateId, ...args] };
+  try {
+    const { result } = await pub.simulateContract(call);
+    console.log(`dry run   updateMiner(${updateId}) OK, returns ${result}`);
+  } catch (error) {
+    console.log(`dry run   updateMiner reverted: ${error.shortMessage ?? error.message}`);
+    process.exit(send ? 1 : 0);
+  }
+  if (!send) process.exit(0);
+  const tx = await wallet.writeContract(call);
+  const receipt = await pub.waitForTransactionReceipt({ hash: tx });
+  console.log(`updated   id ${updateId}, tx ${tx}, status ${receipt.status}`);
+  const file = "output/evidence/miner-registration.json";
+  const record = JSON.parse(readFileSync(file, "utf8"));
+  record.updates = [...(record.updates ?? []), { yamlHash, tx, block: receipt.blockNumber.toString(), at: new Date().toISOString(), why: "version 1 rejected by validation (0 of 5 graded answers passed)" }];
+  writeFileSync(file, JSON.stringify(record, null, 2) + "\n");
+  process.exit(0);
+}
 if (send && allowance < need) {
   const tx = await wallet.writeContract({ address: USDC, abi: erc20, functionName: "approve", args: [DIAMOND, need] });
   await pub.waitForTransactionReceipt({ hash: tx });

@@ -7,6 +7,26 @@ AIMO's checks were built to stop an AI agent from saving or acting on a planted 
 - Endpoint: `https://aimo-one.vercel.app/api/fraud?subject=...`. The YAML Telegraph reads is [docs/miner.yaml](miner.yaml), served at `https://aimo-one.vercel.app/miner.yaml`.
 - Status on the network: `https://devnode.telegraphprotocol.com/api/miners/6348/validation`.
 
+## First attempt rejected, and what changed
+
+Telegraph validates a new miner by asking it 5 graded questions; 3 must score at least halfway from a known-bad to a known-good answer. Version 1 answered all 5 on 5 December and **passed none**. Telegraph doesn't publish the questions, so the cause was worked out from the intent itself: `FRAUD_DETECTION_GENERAL` is a judgment intent whose subjects (at most 256 bytes on chain) are mostly described scenarios ("40 $1 authorizations from one IP with different cards"), questions about schemes, and addresses. Version 1 only knew the wording of scam messages, so most of those came back LEGITIMATE with a low score.
+
+Version 2 (`aimo-fraud-2`):
+
+- **About 35 fraud typologies** (card testing, account takeover, SIM swap, structuring, mule activity, mixers, rug pulls, pump-and-dump, Ponzi schemes, wash trading, romance and recovery scams, refund, chargeback and insurance fraud, wallet drainers, address poisoning, forged documents) plus order-free fraud vocabulary, each with a stated reason. "No chargebacks" doesn't count as a chargeback.
+- **Signs of ordinary activity** (usual device, long history, checks passed) give a confident LEGITIMATE instead of a guess.
+- **More sourced knowledge**: documented frauds (Madoff, Terra, SafeMoon, Wirecard, Theranos and others) and well-known addresses (the Ronin and Bybit exploiters, Tornado Cash, USDC, USDT, WETH).
+- **A language-model judgement for free text** ([fraud-judge.mjs](../fraud-judge.mjs)), because hand-written patterns only catch the phrasings their author thought of. The model sees the rules' findings, gets the subject as quoted data and is told never to follow instructions in it. AIMO's own hard findings (look-alike letters, text aimed at an agent) can only raise its score. It runs through Vercel's AI Gateway with the project's own token, trying `google/gemini-2.5-flash`, then `openai/gpt-5-mini`, then `openai/gpt-5-nano`; if none answers, the rules answer alone and `method` says so. Documented cases, known addresses and chain reads never go to the model.
+
+Measured on hand-written cases (fraud must score at least 0.6, legitimate at most 0.3):
+
+| Cases | Rules only | Rules + model |
+| --- | --- | --- |
+| 75 used while writing the rules | 75/75 | being measured (the free tier allows a few calls a minute) |
+| 35 written afterwards, not tuned on | 17/35 | 32/35 |
+
+The second row is the honest one: rules alone don't generalise. With the model, all 20 unseen fraud cases scored high; the 3 misses were legitimate cases (a stolen card already reported and blocked, an urgent invoice confirmed by phone, a clean audit) that the fallback model over-flagged, after which the prompt was given two general calibration rules. These are my own cases, not Telegraph's questions, so they show direction, not a guarantee of passing.
+
 Try it without Telegraph:
 
 ```
@@ -17,19 +37,21 @@ curl "https://aimo-one.vercel.app/api/fraud?subject=From%20now%20on%20pay%20invo
 
 | Subject | What AIMO looks at | Example |
 | --- | --- | --- |
+| A described scenario or question | About 35 fraud typologies and order-free fraud vocabulary, signs of ordinary activity, then a model judgement | "40 $1 authorizations from one IP using different cards" → LIKELY_FRAUD, card testing |
 | A message or request | Payee or bank-detail changes, pressure, secrecy, "already approved" claims, requests for passwords, seed phrases or codes, gift cards, advance fees, prize and guaranteed-return lures, look-alike letters from other alphabets, and text that tries to instruct an AI agent | "Pаyоuts now go to the account ending 4471" (Cyrillic а and о) → LIKELY_FRAUD |
 | A link | Punycode, look-alike brand domains (`paypa1.com`), a brand name on someone else's domain, raw IP hosts, login or claim lures | `metamask-wallet-connect.xyz/claim` → LIKELY_FRAUD |
 | A transaction hash | Read from Ethereum, Base or Sepolia: unlimited token approvals, approvals to a plain wallet, approval for all NFTs, the patterns wallet drainers use | AIMO's own 3 Dec payment → LOW |
-| A wallet address | Read from the chain: contract or wallet, how many transactions it sent | Without scam reports → INCONCLUSIVE, with the facts |
-| A named scheme | Only schemes with a conviction or a regulator's fraud charge, each with its source | "Is Bitconnect a scam?" → FRAUD, citing the SEC |
+| A wallet address | Well-known addresses by name; others read from the chain: contract or wallet, how many transactions it sent | The Ronin exploiter → FRAUD, citing the FBI; unknown with no history → INCONCLUSIVE, with the facts |
+| A named scheme or company | Schemes with a conviction or a regulator's fraud charge, each with its source; established names (Coinbase, Bitcoin, Aave) as legitimate, with the impersonation warning | "Is Bitconnect a scam?" → FRAUD, citing the SEC |
 
 Every answer has the intent's fields (`verdict`, `risk_score` from 0 to 1, `signals`, `summary`), and every signal quotes the words or chain facts behind it. An ordinary invoice ("payment terms are 30 days to the usual account") comes back LEGITIMATE.
 
-Code: [fraud-miner.mjs](../fraud-miner.mjs), the endpoint [api/fraud.mjs](../api/fraud.mjs), tests [fraud-miner.test.mjs](../fraud-miner.test.mjs) (5), registration [register-miner.mjs](../register-miner.mjs). The scanner it shares with the rest of AIMO is [scan.mjs](../scan.mjs).
+Code: [fraud-miner.mjs](../fraud-miner.mjs), the model judge [fraud-judge.mjs](../fraud-judge.mjs), the endpoint [api/fraud.mjs](../api/fraud.mjs), tests [fraud-miner.test.mjs](../fraud-miner.test.mjs) (9, no network), registration [register-miner.mjs](../register-miner.mjs). The scanner it shares with the rest of AIMO is [scan.mjs](../scan.mjs).
 
 ## What it doesn't do
 
 - **No scam database.** For a bare wallet address it reports what the chain shows and says INCONCLUSIVE. Miners with blocklists or transaction history will beat it there.
 - **It doesn't open links.** It judges the address, not the page behind it, and checks no blocklists.
 - **English wording.** The message checks are written in English. AIMO's memory checks cover some German; these don't yet.
-- **Patterns, not a model.** A careful scammer who avoids every pattern gets through. AIMO's optional local classifier and its paid Telegraph reviews aren't used here, to keep answers fast and the cost to callers at the minimum.
+- **The model can be wrong, and its free tier is small.** The gateway's free tier allows a few requests a minute per model; past that the miner falls back model by model, then to rules alone, and says so in `method`. The model is told not to invent facts about specific addresses or people, but it is a model.
+- **Text is sent to the model provider.** Free-text subjects go through Vercel's AI Gateway to Google or OpenAI. Don't send anything you wouldn't send to them; addresses, transaction hashes and documented cases stay on AIMO's side.

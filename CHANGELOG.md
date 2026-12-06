@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Fraud miner version 2. Telegraph rejected version 1 (0 of 5 graded validation answers passed): FRAUD_DETECTION_GENERAL is a judgment intent asked mostly about described scenarios, and version 1 only knew scam-message wording. Version 2 adds about 35 fraud typologies with negation handling, order-free fraud vocabulary, signs of ordinary activity, more documented frauds and well-known addresses, and a language-model judgement for free text (`fraud-judge.mjs`, Vercel AI Gateway with the project's own token, three free-tier models in turn, rules alone if none answers). AIMO's own findings can only raise the model's score. On 35 cases written after the rules and not tuned on: rules alone 17/35, rules plus model 32/35. Resubmitted with `updateMiner` on id 6348. 67 tests.
+
 AIMO is now also a Telegraph miner: `aimo-fraud-check`, id 6348, for FRAUD_DETECTION_GENERAL (`fraud-miner.mjs`, `api/fraud.mjs`, `docs/fraud-miner.md`). The scanner moved to `scan.mjs` so it loads without storage. 63 tests.
 
 ERC-8004 identity for agent commerce (use case #50). A job can name its provider's agentId. AIMO reads the Sepolia Identity Registry and only funds the wallet that agent published, then reads it again before paying (`identity.mjs`, `npm run identity`, MCP tool `aimo_job_verify_provider`). Live evidence: `output/evidence/erc8004-live.json`.

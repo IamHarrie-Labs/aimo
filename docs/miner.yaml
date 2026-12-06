@@ -4,18 +4,18 @@ slug: aimo-fraud-check
 protocol: generic
 name: AIMO Fraud Check (payment requests, links, wallets, transactions)
 description: >-
-  Judges whether a message, link, wallet address or transaction is a scam, using the checks AIMO built to
-  stop AI agents acting on planted payment instructions. Messages and requests (emails, invoice notes, chat
-  messages, an agent's saved memory) are checked for payee or bank-detail changes, pressure and secrecy,
-  claimed approvals, requests for passwords, seed phrases or codes, gift-card or advance-fee demands, prize
-  and guaranteed-return lures, look-alike letters from other alphabets, and text that tries to instruct an AI
-  agent. Links are checked for punycode, look-alike brand domains, brand names on other domains, raw IP hosts
-  and credential lures. EVM transaction hashes are read from Ethereum, Base or Sepolia and checked for
-  unlimited token approvals, approvals to plain wallets and approval-for-all, the patterns wallet drainers
-  use. Addresses are read from the chain; without scam reports AIMO says INCONCLUSIVE rather than guess.
-  Well-known frauds with a conviction or regulator charge (Bitconnect, OneCoin, PlusToken, Forsage, Thodex,
-  FTX, Celsius) are named with their source. Every answer lists the signals behind it. Open source:
-  https://github.com/IamHarrie-Labs/aimo
+  Fraud verdict for a described scenario, transaction pattern, claim, message, link, wallet address,
+  transaction hash or named scheme, built on the checks AIMO uses to stop AI agents acting on planted payment
+  instructions. Exact checks come first: documented frauds with a conviction or regulator charge (Bitconnect,
+  OneCoin, FTX, Terra, Madoff and more) and well-known addresses (the Ronin and Bybit exploiters, Tornado
+  Cash, major token contracts) are named with their source; EVM transactions are read from Ethereum, Base or
+  Sepolia for drainer approvals; links are checked for punycode and look-alike brand domains; text is checked
+  for payee changes, secrecy, credential requests, look-alike letters, text aimed at an AI agent and about 35
+  fraud typologies (card testing, account takeover, SIM swap, mule activity, rug pulls, Ponzi schemes, refund
+  and insurance fraud, wallet drainers, address poisoning). Free text also gets a language-model judgement
+  that sees those findings and treats the subject as data, never instructions; AIMO's own findings can only
+  raise its score. Every answer gives a verdict, a 0-1 risk score, the signals behind it and a one- or
+  two-sentence summary naming the pattern. Open source: https://github.com/IamHarrie-Labs/aimo
 base_url: https://aimo-one.vercel.app
 
 rate_limit_per_sec: 10
@@ -44,11 +44,11 @@ endpoints:
     external_path: /api/fraud
     method: GET
     description: >-
-      Fraud verdict for one subject: a message or request someone received (copy the full text), a link, an
-      EVM wallet address or an EVM transaction hash (name the chain if it is Base or Sepolia; Ethereum is
-      assumed otherwise), or the name of a scheme. Returns verdict (FRAUD, LIKELY_FRAUD, SUSPICIOUS,
-      LEGITIMATE, LOW or INCONCLUSIVE), risk_score from 0 to 1, the signals behind it and a one- or
-      two-sentence summary. Answers in under a second for text and links, a few seconds for chain reads.
+      Fraud verdict for one subject: a described scenario or transaction pattern, a claim, a message or
+      request someone received (copy the full text), a link, an EVM wallet address or transaction hash (name
+      the chain if it is Base or Sepolia; Ethereum is assumed otherwise), or a scheme, company or person.
+      Returns verdict (FRAUD, LIKELY_FRAUD, SUSPICIOUS, LEGITIMATE, HIGH, LOW or INCONCLUSIVE), risk_score
+      from 0 to 1, the signals behind it and a one- or two-sentence summary. Typically 1-5 seconds.
     intents: [FRAUD_DETECTION_GENERAL]
     params:
       query:
@@ -57,9 +57,10 @@ endpoints:
             type: string
             intents: ["*"]
             description: >-
-              What to assess, copied from the question in full: the whole message or email text, the link,
-              the 0x address or 0x transaction hash (with the chain name when it is not Ethereum), or the
-              scheme or company name. Do not summarise a message; the exact wording is what gets checked.
+              What to assess, copied from the question in full: the scenario or question as asked, the whole
+              message or email text, the link, the 0x address or 0x transaction hash (with the chain name when
+              it is not Ethereum), or the scheme or company name. Do not summarise; the exact wording is what
+              gets checked.
 
 input_schema:
   type: object
@@ -74,12 +75,12 @@ output_schema:
   required: [subject, verdict, risk_score, signals, summary]
   properties:
     subject: { type: string, description: The subject assessed }
-    verdict: { type: string, description: "FRAUD, LIKELY_FRAUD, SUSPICIOUS, LEGITIMATE, LOW or INCONCLUSIVE" }
+    verdict: { type: string, description: "FRAUD, LIKELY_FRAUD, SUSPICIOUS, LEGITIMATE, HIGH, LOW or INCONCLUSIVE" }
     risk_score: { type: number, description: Fraud risk from 0 to 1 }
     signals: { type: array, description: Each signal behind the verdict, with the words or chain facts that triggered it }
     summary: { type: string, description: One- or two-sentence summary }
     kind: { type: string, description: "message, link, transaction, known or unsupported" }
-    method: { type: string }
+    method: { type: string, description: "aimo-fraud-2, plus the model used when one judged the text" }
     as_of: { type: string, description: ISO 8601 }
 
 semantics:

@@ -12,3 +12,6 @@ output/*.zip
 .vercel
 output/evals/*-offline.*
 output/evidence/*-offline.*
+
+.vercel
+.env*
