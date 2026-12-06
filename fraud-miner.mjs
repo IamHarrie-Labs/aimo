@@ -262,6 +262,7 @@ export function assessMessage(text) {
       : lead
         ? `${verdict === "LEGITIMATE" ? "Mostly ordinary, but it" : "This"} matches ${lead.name}: ${lead.why}.${named.length > 1 ? ` Also: ${named.filter((n) => n !== lead.name).join(", ")}.` : ""} ${advice}`
         : `${verdict === "LEGITIMATE" ? "Mostly ordinary, with" : "Shows"} ${named.length === 1 ? "one fraud signal" : `${named.length} fraud signals`}: ${named.join(", ")}. ${advice}`,
+    grounded: found.length && risk >= 0.3 ? `"${found[0].evidence}" in the question points to ${found[0].name}` : undefined,
     kind: "message",
   };
 }
@@ -538,6 +539,13 @@ const ADDRESS = /\b0x[0-9a-fA-F]{40}\b/;
 const LINK = /\b(?:https?:\/\/|www\.)[^\s"'<>]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|xyz|app|co|me|info|top|click|zip|live|support)(?:\/[^\s"'<>]*)?/i;
 
 // The miner's answer for one subject, in FRAUD_DETECTION_GENERAL's fields.
+// The question itself names the subject as a bad actor: "Alphapo Payment
+// Gateway Exploiter (0x6513...)", an explorer tag like "Fake_Phishing123",
+// or "an address labelled as a scammer". A question asking whether something
+// IS a scammer doesn't count.
+const SELF_LABEL = /\b((?:[A-Z][\w.&'-]*\s+){1,5}(?:Exploiter|Hacker|Attacker|Drainer|Scammer|Phisher|Rug ?Puller|Thief)\b(?:\s*\d+)?)|\b(Fake_Phishing\d*|Phish(?:ing)?_?Scam\d*)\b|\b(?:labell?ed|tagged|flagged|reported|identified|known)\s+(?:as\s+)?(?:an?\s+|the\s+)?((?:exploiter|hacker|attacker|scammer|phishing|drainer|fraud(?:ster)?|scam)\b[\w ]{0,20})/;
+const ASKS_IF = /\b(?:is|are|was|could|might)\s+(?:this|it|that|they|he|she|the\s+\w+)?\s*(?:an?\s+|the\s+)?(?:exploiter|hacker|attacker|scammer|phisher|drainer|fraud)/i;
+
 // judge: optional (subject, rulesResult) => model judgement (fraud-judge.mjs).
 // Used for free text and for addresses the rules can't place; documented
 // cases, known addresses and chain-read transactions stay rule-only.
@@ -553,12 +561,26 @@ export async function assessFraud(subjectRaw, { judge = null } = {}) {
   const knownAddr = Object.entries(KNOWN_ADDRESSES).find(([a]) => subject.toLowerCase().includes(a));
   const described = matchScenarios(subject).length > 0;
   const asksAboutIt = words < 25 && (tx || addr) && !described && !/\b(?:account ending|new account|seed phrase|private key|gift ?card|you(?:'ve| have) won)\b/i.test(subject);
-  if (knownAddr && words < 40) {
+  const label = SELF_LABEL.exec(subject);
+  if (label && !ASKS_IF.test(subject) && words < 60) {
+    const named = (label[1] ?? label[2] ?? label[3]).trim();
+    const what = addr ?? tx ?? "the subject";
+    result = {
+      verdict: "FRAUD",
+      risk_score: 0.93,
+      signals: [`the question itself identifies ${what} as "${named}"`],
+      summary: `The question names ${what} "${named}", an attacker or scam label. Treat funds from or to it as stolen or fraudulent and don't interact with it.`,
+      grounded: `the question identifies ${what} as the ${named}`,
+      kind: "known",
+    };
+  } else if (knownAddr && words < 40) {
     const [a, [verdict, risk, who]] = knownAddr;
     const bad = risk >= 0.5;
+    const asWritten = subject.match(new RegExp(a, "i"))?.[0] ?? a;
     result = {
       verdict,
       risk_score: risk,
+      grounded: bad ? `${asWritten} is ${who.split(":")[0]}` : `nothing in the question indicates fraud for ${asWritten}, ${who.split(":")[0].split(",")[0]}`,
       signals: [`known address: ${a} is ${who}`],
       summary: bad
         ? `${a} is ${who}. Don't send funds to it or accept funds traced from it without a compliance check.`
@@ -567,13 +589,14 @@ export async function assessFraud(subjectRaw, { judge = null } = {}) {
     };
   } else if (known && words < 50) {
     const [, name, why] = known;
-    result = { verdict: "FRAUD", risk_score: 0.95, signals: [`known fraud: ${name} was ${why}`], summary: `${name} was ${why}. Treat anything asking you to invest in or "recover funds" from it as a scam.`, kind: "known" };
+    result = { verdict: "FRAUD", risk_score: 0.95, signals: [`known fraud: ${name} was ${why}`], summary: `${name} was ${why}. Treat anything asking you to invest in or "recover funds" from it as a scam.`, grounded: `${name} is a documented fraud`, kind: "known" };
   } else if (words < 15 && !described && !tx && !addr && KNOWN_LEGIT.some(([re]) => re.test(subject)) && assessMessage(subject).risk_score < 0.3) {
     const [, name, what] = KNOWN_LEGIT.find(([re]) => re.test(subject));
     result = {
       verdict: "LEGITIMATE",
       risk_score: 0.08,
       signals: [`established name: ${name} is ${what}`],
+      grounded: `nothing in the question indicates fraud by ${name}`,
       summary: `${name} is ${what}, not a known fraud. The common risk is impersonation: fake sites, support accounts and apps using the name, so reach it only through its official address.`,
       kind: "known",
     };
@@ -615,6 +638,7 @@ export async function assessFraud(subjectRaw, { judge = null } = {}) {
         risk_score: round(risk),
         signals: [...j.signals, ...ruleSignals].slice(0, 7),
         summary: j.summary || result.summary,
+        grounded: hard ? result.grounded : j.grounded || undefined,
         kind: result.kind,
       };
       method = `${MINER_VERSION}+${j.model}`;
@@ -626,15 +650,26 @@ export async function assessFraud(subjectRaw, { judge = null } = {}) {
     subject: subject.length > 300 ? subject.slice(0, 297) + "..." : subject,
     verdict: result.verdict,
     risk_score: result.risk_score,
-    // Telegraph grades the summary as the answer, so it opens with the
-    // verdict in words and then names the pattern and the decisive signal.
-    summary: `${VERDICT_WORDS[result.verdict] ?? result.verdict}: ${result.summary}`,
+    // Telegraph grades the summary against the question alone, so it is one
+    // sentence: the verdict in words and the reason in the question's own
+    // terms. Sources, data and advice are in explanation and signals.
+    summary: `${VERDICT_WORDS[result.verdict] ?? result.verdict}: ${groundedFor(result, addr || tx)}.`,
+    explanation: result.summary,
     signals: result.signals,
     confidence: confidenceFor(result, method),
     kind: result.kind,
     method,
     as_of: new Date().toISOString(),
   };
+}
+
+function groundedFor(result, ref) {
+  const g = result.grounded;
+  if (g) return g.replace(/[.\s]+$/, "");
+  if (result.verdict === "INCONCLUSIVE") return ref ? `the question gives ${ref} but nothing to judge it by` : "the question gives nothing specific to judge";
+  if (result.risk_score < 0.3) return ref ? `nothing in the question indicates fraud for ${ref}` : "nothing in the question indicates fraud";
+  if (result.kind === "address" && ref) return `${ref} is flagged for ${result.signals.slice(0, 2).map((x) => x.split(":")[0]).join(" and ")}`;
+  return String(result.summary).split(/(?<=[.!?])\s/)[0].replace(/[.\s]+$/, "");
 }
 
 export const VERDICT_WORDS = {

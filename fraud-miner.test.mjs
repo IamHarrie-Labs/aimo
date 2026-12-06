@@ -21,7 +21,7 @@ test("fraud miner: lures, advance fees and known schemes", async () => {
   assert.ok(["FRAUD", "LIKELY_FRAUD"].includes((await assessFraud("Your wallet has been suspended. Click here to verify your account and enter your seed phrase to restore access.")).verdict));
   const known = await assessFraud("Is Bitconnect a scam?");
   assert.equal(known.verdict, "FRAUD");
-  assert.match(known.summary, /SEC/);
+  assert.match(known.explanation, /SEC/);
 });
 
 test("fraud miner: look-alike links are flagged and ordinary ones are not", () => {
