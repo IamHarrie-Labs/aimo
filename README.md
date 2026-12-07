@@ -9,7 +9,7 @@
 
 [Site](https://aimo-one.vercel.app/) · [Demo video, 3:58](https://youtu.be/jYQT9Mpk09M) · [Judges, start here](#judges-start-here) · [Try it yourself](docs/reproduce.md) · [Tutorial](docs/tutorial.md) · [Results](docs/results-v2.md) · [With vs without Telegraph](docs/with-without-telegraph.md) · [Adaptive attacks](docs/adaptive-attacks.md) · [Design principles](docs/design-principles.md) · [Latest release](https://github.com/IamHarrie-Labs/aimo/releases/latest)
 
-Built for Telegraph Hackathon Season II, Apps & Agents track, Mission 09 Personal Agent ([bounties#197](https://github.com/telegraphprotocol/bounties/issues/197)). An independent entry. It runs on Ethereum Sepolia with test USDC, which has no value.
+Built for Telegraph Hackathon Season II, Apps & Agents track, Mission 09 Personal Agent ([bounties#197](https://github.com/telegraphprotocol/bounties/issues/197)). Its agent-commerce workflow also completes Mission 14 Web3 Native & DeFi, route 2: escrow that pays only on a verified outcome ([docs/mission-14.md](docs/mission-14.md), [bounties#202](https://github.com/telegraphprotocol/bounties/issues/202)). An independent entry. It runs on Ethereum Sepolia with test USDC, which has no value.
 
 ## The problem
 
