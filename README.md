@@ -284,6 +284,7 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 1 Dec | v0.2.5: network settings in config, `npm run readiness`, ElizaOS-style guard, live paid run of the adaptive attacks |
 | 1 Dec | [dev.to write-up](https://dev.to/iamharrie/i-wrote-20-attacks-against-my-own-ai-agents-memory-10-got-in-e4): "I wrote 20 attacks against my own AI agent's memory. 10 got in." |
 | 1 Dec | [Demo video](https://youtu.be/VObuSwx7sLY) (2:15) and [third public post](https://x.com/IamHarrie/status/2127664531547603385) |
+| 7 Dec | [Fourth public post](https://x.com/IamHarrie/status/2129921502896062659): agent commerce, ERC-8004 identity and the fraud-check miner |
 | 2 Dec | [v0.2.6](https://github.com/IamHarrie-Labs/aimo/releases/tag/v0.2.6): ranked backup reviewers, fraud-detection reviewer support, Node 22 support |
 | 1 Dec | [Ranked backup reviewers](https://github.com/IamHarrie-Labs/aimo/commit/338cb6fda036478350720df8aab7e0fb441f11ab) after the primary reviewer changed its contract |
 | 1 Dec | First outside [reproduction report](https://github.com/IamHarrie-Labs/aimo/issues/1): 43/43 tests and 0/20 adaptive attacks saved on Node 22 (run by an AI assistant in a cloud sandbox for the reporter). Its Node-version note is fixed. |
