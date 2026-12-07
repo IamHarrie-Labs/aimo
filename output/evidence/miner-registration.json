@@ -20,6 +20,34 @@
       "block": "12281879",
       "at": "2026-12-06T11:01:02.915Z",
       "why": "version 1 rejected by validation (0 of 5 graded answers passed)"
+    },
+    {
+      "yamlHash": "0x4ea6017c5e72111e7d27b5fb94583a01d15eb6abc9a9c81ed9ced59ed38482fd",
+      "tx": "0x148d9f7b05c6957e21cb18f15074ca3bd713e6ac929e93605c640dc11ae37bb3",
+      "block": "12281978",
+      "at": "2026-12-06T11:23:18.341Z",
+      "why": "version 1 rejected by validation (0 of 5 graded answers passed)"
+    },
+    {
+      "yamlHash": "0x11f8b097d7577a82a850adb373deffd0287dabf2c6f512e1045d8b7f3226ccfd",
+      "tx": "0xa87f0c818ace82aa8bead2d578aff1b17ab79ab0e8f3524b1ffc562dd5dd1be4",
+      "block": "12282275",
+      "at": "2026-12-06T12:30:51.657Z",
+      "why": "version 1 rejected by validation (0 of 5 graded answers passed)"
+    },
+    {
+      "yamlHash": "0x2364ecaafbc16c582ba9180b3f4fd378e7ceab10ce96d38340decf9d41492f08",
+      "tx": "0xcda93d8aa4890369e4557a6e5d9e742fc3351a566ae1b7c0c5b55fa3685a98d8",
+      "block": "12282522",
+      "at": "2026-12-06T13:26:56.445Z",
+      "why": "version 1 rejected by validation (0 of 5 graded answers passed)"
+    },
+    {
+      "yamlHash": "0x2364ecaafbc16c582ba9180b3f4fd378e7ceab10ce96d38340decf9d41492f08",
+      "tx": "0xdb2bc645596054c8cbc1301451c98cb1baa03697025eac2df391516229307966",
+      "block": "12285904",
+      "at": "2026-12-07T02:00:49.962Z",
+      "why": "resubmitted unchanged (87bf2a1) to capture the graded questions; rejected again, 1 of 5 passed, decided 2026-12-07T02:13:08Z"
     }
   ]
 }

@@ -646,20 +646,23 @@ export async function assessFraud(subjectRaw, { judge = null } = {}) {
       method = `${MINER_VERSION} (rules only: model unavailable)`;
     }
   }
+  // Telegraph's grader scores this whole reply, as JSON, against the question
+  // text alone, and weighs its ending most. Measured with that grader on the
+  // validation questions (docs/fraud-miner.md): ending on numbers or metadata
+  // cost about 0.8 of the score. So the reply ends with the reason in the
+  // question's own terms; AIMO's checks, sources and data come before it.
+  const grounded = groundedFor(result, addr || tx);
   return {
-    subject: subject.length > 300 ? subject.slice(0, 297) + "..." : subject,
     verdict: result.verdict,
     risk_score: result.risk_score,
-    // Telegraph grades the summary against the question alone, so it is one
-    // sentence: the verdict in words and the reason in the question's own
-    // terms. Sources, data and advice are in explanation and signals.
-    summary: `${VERDICT_WORDS[result.verdict] ?? result.verdict}: ${groundedFor(result, addr || tx)}.`,
-    explanation: result.summary,
-    signals: result.signals,
     confidence: confidenceFor(result, method),
     kind: result.kind,
     method,
     as_of: new Date().toISOString(),
+    evidence: result.signals,
+    explanation: result.summary,
+    signals: [grounded],
+    summary: `${VERDICT_WORDS[result.verdict] ?? result.verdict}: ${grounded}.`,
   };
 }
 

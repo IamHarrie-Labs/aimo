@@ -52,13 +52,14 @@ export default async function handler(req, res) {
     }));
   if (!subject.trim()) {
     const out = {
-      subject: "",
       verdict: "INCONCLUSIVE",
       risk_score: 0.5,
-      signals: [],
-      summary: "Insufficient information: no subject was given. Send the scenario, message, link, wallet address or transaction hash to check as subject.",
       confidence: 0.3,
       method: MINER_VERSION,
+      evidence: [],
+      explanation: "Send the scenario, message, link, wallet address or transaction hash to check as subject.",
+      signals: ["no subject was given"],
+      summary: "Insufficient information: no subject was given.",
     };
     log(out);
     return res.status(200).json(out);

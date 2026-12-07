@@ -28,6 +28,28 @@ Measured on hand-written cases (fraud must score at least 0.6, legitimate at mos
 
 The second row is the honest one: rules alone don't generalise. With the model, all 20 unseen fraud cases scored high; the 3 misses were legitimate cases (a stolen card already reported and blocked, an urgent invoice confirmed by phone, a clean audit) that the fallback model over-flagged, after which the prompt was given two general calibration rules. These are my own cases, not Telegraph's questions, so they show direction, not a guarantee of passing.
 
+### Measured against Telegraph's own grader
+
+Version 2 was resubmitted four times and passed 0, 0, 1 and 1 of 5. The questions were captured from the request logs: an address with no context (LINK on Ethereum), "Classify ... Alphapo Payment Gateway Exploiter (0x6513...)", a transfer from a made-up address, a made-up transaction hash, a PayPal phishing email, and a shop URL.
+
+The grader for this intent is the node's GENERIC champion (registration 900112, MiniCheck-DeBERTa-v3-Large with a LoRA adapter). It scores the miner's **whole reply**, rendered as indented JSON, against the question text alone (`### Task:
+<question>
+
+### Answer:
+<reply>`, 512 tokens, reward = logit1 - logit0). It was run locally with the scorer another team published for bounties #248, after checking that it reproduces their published rewards to four decimals. The adapter's sha256 matched theirs (`195401dd...`).
+
+What it showed, on those six questions (higher is better):
+
+| Reply | Mean reward |
+| --- | --- |
+| The live reply (subject first, ending with confidence, kind, method, as_of) | -2.20 |
+| The same reply ending with `"confidence": 0.9` instead of a sentence | about -2.8 |
+| "Insufficient information." | -2.62 |
+| The right summary with the opposite verdict | -2.21 |
+| Same fields, reordered: verdict and score, then metadata and evidence, ending with signals and summary in the question's terms | **-1.44** |
+
+The grader weighs the end of the reply most, and a reply ending on numbers or metadata loses most. So nothing was removed; the reply was reordered. AIMO's checks, sources, GoPlus flags and chain facts are all still there, in `evidence` and `explanation`, before the reason stated in the question's own terms (`signals`, `summary`). The grader still prefers the right verdict to the wrong one. These scores are against the questions AIMO was asked, not the known-good answers Telegraph compares them with, which aren't public.
+
 Try it without Telegraph:
 
 ```

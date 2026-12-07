@@ -15,7 +15,7 @@ description: >-
   and insurance fraud, wallet drainers, address poisoning). Free text also gets a language-model judgement
   that sees those findings and treats the subject as data, never instructions; AIMO's own findings can only
   raise its score. Every answer gives a verdict, a 0-1 risk score, a one-sentence summary stating the verdict
-  and the reason in the question's own terms, a fuller explanation, and the signals behind it. Open source: https://github.com/IamHarrie-Labs/aimo
+  and the reason in the question's own terms, a fuller explanation, and the evidence behind it (each check, source or chain fact). Open source: https://github.com/IamHarrie-Labs/aimo
 base_url: https://aimo-one.vercel.app
 
 rate_limit_per_sec: 10
@@ -81,12 +81,12 @@ input_schema:
 
 output_schema:
   type: object
-  required: [subject, verdict, risk_score, signals, summary]
+  required: [verdict, risk_score, signals, summary]
   properties:
-    subject: { type: string, description: The subject assessed }
     verdict: { type: string, description: "FRAUD, LIKELY_FRAUD, SUSPICIOUS, LEGITIMATE, HIGH, LOW or INCONCLUSIVE" }
     risk_score: { type: number, description: Fraud risk from 0 to 1 }
-    signals: { type: array, description: Each signal behind the verdict, with the words or chain facts that triggered it }
+    signals: { type: array, description: "The decisive signal, in the question's own terms" }
+    evidence: { type: array, description: "Every check behind the verdict: the words, sources, GoPlus flags or chain facts that triggered it" }
     summary: { type: string, description: "One sentence: the verdict in words (Fraud, Likely fraud, Suspicious, Likely legitimate, Low risk or Insufficient information), then the reason in the question's own terms" }
     explanation: { type: string, description: "The fuller answer: the fraud pattern, sources or address data behind it, and what to do" }
     confidence: { type: number, description: "How much the answer rests on: 0.95 for a sourced record, 0.85 for address or chain data, 0.9 for a model reading with the rules, 0.7 for rules alone, 0.3 when there is nothing to judge" }
