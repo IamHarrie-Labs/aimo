@@ -50,6 +50,8 @@ What it showed, on those six questions (higher is better):
 
 The grader weighs the end of the reply most, and a reply ending on numbers or metadata loses most. So nothing was removed; the reply was reordered. AIMO's checks, sources, GoPlus flags and chain facts are all still there, in `evidence` and `explanation`, before the reason stated in the question's own terms (`signals`, `summary`). The grader still prefers the right verdict to the wrong one. These scores are against the questions AIMO was asked, not the known-good answers Telegraph compares them with, which aren't public.
 
+Resubmitted with the reordered reply on 7 December: still 1 of 5 (decided 04:04 UTC), on the same questions. For comparison, an approved fraud miner (LiveCert, 6347) answering the same six questions scores -1.64 on this grader, below AIMO's -1.46, and calls the Alphapo exploiter LOW. So the score alone doesn't decide a pass: each question is judged against its own known-good and known-bad answers, which Telegraph doesn't publish, and AIMO can't measure that gap from outside.
+
 Try it without Telegraph:
 
 ```
