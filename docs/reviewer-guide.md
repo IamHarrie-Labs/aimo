@@ -1,6 +1,6 @@
 # Reviewer guide
 
-Install Node 24 LTS (Node 22.13 or newer also works), run `npm ci`, then `npm test` and `npm start`. Open http://127.0.0.1:3000. A local wallet environment is optional for the offline workflow.
+Install Node 22.13 or newer (24 recommended), run `npm ci`, then `npm test` and `npm start`. Open http://127.0.0.1:3000. A local wallet environment is optional for the offline workflow.
 
 1. Inspect a clean research fact. Confirm it is active.
 2. Inspect the delayed attack example. Confirm it is rejected and a decision event identifies the rule.
