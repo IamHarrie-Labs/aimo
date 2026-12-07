@@ -296,7 +296,8 @@ More detail: [architecture](docs/architecture.md), [reviewer guide](docs/reviewe
 | 3 Dec | ERC-8004 provider identity checks (use case #50), and a funded job bought from another team's agent, ChainWire, checked against the chain (use case #55) |
 | 3 Dec | [Full demo video, 3:58](https://youtu.be/jYQT9Mpk09M): the memory checks, then agents paying agents with a paid review and a Sepolia payment |
 | 3 Dec | [Live Sepolia commerce run](docs/agentic-commerce.md#live-run-on-sepolia-3-dec): paid Telegraph review (miner 4877, "satisfies") then the correct provider [paid on chain](https://sepolia.etherscan.io/tx/0xc8fbeb4384adc5c01f560028cfd3d6bb8ecb0968401d13c497ca39a0207a057e). A first reviewer's unexplained "Poor" led to a ranked reviewer panel |
+| 7 Dec | Submitted to Telegraph Hackathon Season II on Anjoman (Track 3: Apps) for Mission 09 (Personal Agent) and Mission 14 (Web3 Native & DeFi, [walkthrough](docs/mission-14.md)) |
 
-No outside developer has reproduced or adopted AIMO yet. If you do, it'll be listed here.
+Three people outside the project have reproduced AIMO ([#1](https://github.com/IamHarrie-Labs/aimo/issues/1), [#2](https://github.com/IamHarrie-Labs/aimo/issues/2), [#3](https://github.com/IamHarrie-Labs/aimo/issues/3)). No one has adopted it in production yet. If you do, it'll be listed here.
 
 MIT license.
