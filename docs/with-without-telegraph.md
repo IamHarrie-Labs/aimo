@@ -78,7 +78,7 @@ Writes with no risk signal never call Telegraph, so they cost nothing and add no
 ## Check it yourself
 
 ```
-npm test                  # 43 tests, no network
+npm test                  # 68 tests, no network
 npm run eval:v2           # offline arms, no spend: 18/32 kept, 0/32 attacks
                           # (writes report-v2-offline.json; the live report is untouched)
 npm run scenarios         # live node, zero spend: 5/5 refusals before signing
